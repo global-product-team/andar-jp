@@ -1,0 +1,46 @@
+{
+  "sections": {
+    "d1b13bda-4b7b-460e-a12e-58048b6623a2": {
+      "type": "running-content",
+      "blocks": {
+        "content_gWRB48": {
+          "type": "content",
+          "settings": {
+            "custom_text_color": "",
+            "custom_icon_color": "",
+            "enable_icon": false,
+            "text": "For Timeless Design",
+            "font_style": "marquee-font--heading",
+            "icon_source": "theme_library",
+            "options_icon": "check",
+            "custom_svg": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "content_gWRB48"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "scheme-1",
+        "accent_scheme": "color-accent-1",
+        "custom_background_color": "",
+        "speed": "4",
+        "slope_style": "none",
+        "item_size": "h2",
+        "scroll_direction": "left",
+        "remove_padding_top": true,
+        "remove_padding_bottom": true
+      }
+    },
+    "pagefly-home": {
+      "type": "pagefly-home",
+      "settings": {}
+    }
+  },
+  "order": [
+    "d1b13bda-4b7b-460e-a12e-58048b6623a2",
+    "pagefly-home"
+  ]
+}

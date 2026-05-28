@@ -1,0 +1,63 @@
+{% if customer %} 
+    {% assign header_membership_tier = 'Bronze' %}
+    {% for tag in customer.tags %}
+      {% if tag contains 'Diamond' %}
+        {% assign header_membership_tier = 'diamond' %}
+        {% break %}
+      {% elsif tag contains 'Platinum' %}
+        {% assign header_membership_tier = 'platinum' %}
+        {% break %}        
+      {% elsif tag contains 'Gold' %}
+        {% assign header_membership_tier = 'gold' %}
+        {% break %}
+      {% elsif tag contains 'Silver' %}
+        {% assign header_membership_tier = 'silver' %}
+        {% break %}
+      {% endif %}
+    {% endfor %}
+
+    <div class="drawer__membership-wrapper">
+        <a class="drawer__membership-account--cta" href="/account">アカウント</a>
+        <div class="drawer__membership">
+            <div class="drawer__membership-tier drawer__membership-box">
+                <p class="drawer__membership-title">グレード</p>
+                <div class="drawer__membership-value">{{ header_membership_tier }}</div>
+            </div>
+            <div class="drawer__membership-point drawer__membership-box">
+                <div id="stamped-rewards-points-placeholder" style="display: none;"></div>
+                <p class="drawer__membership-title">ポイント</p>
+                <p class="point-block drawer__membership-value"></p>
+            </div>
+        </div>
+    </div> 
+    <script>
+            // 포인트 숫자만 남기기
+            document.addEventListener("DOMContentLoaded",()=>{
+                const getPoint = document.querySelector('.drawer__membership-point #stamped-rewards-points-placeholder');
+
+                let removePointText = setInterval(()=>{
+                    const stampedPointBlock = document.querySelector(".point-block");
+                    const getNum = /[^0-9]/g;
+                    const point = getPoint.textContent.replace(getNum, "");
+                    stampedPointBlock.textContent = point + "P";
+                    if (getPoint.textContent) clearInterval(removePointText);
+                }, 200);
+            });
+    </script>
+
+    <style>
+        #menuDrawer .drawer__header { display: none; }
+        .drawer__membership-wrapper { position: relative; display: flex; gap: 16px; padding: 20px 16px; background: #f9fafb; }
+        .drawer__membership-account--cta { font: var(--font-b4-strong-px); text-decoration: underline; text-underline-offset: 1px; }
+        .drawer__membership { position: relative; display: flex; gap: 32px; }
+        .drawer__membership-tier,
+        .drawer__membership-point { display: flex; gap: 8px; }
+        .drawer__membership-tier { position: relative; }
+        .drawer__membership-tier::after { content: ""; position: absolute; right: -17px; top: 50%; transform: translateY(-50%); display: block; width: 1px; height: 13px; background: #d9dbe0; border-radius: 3px; }
+
+        .drawer__membership-tier .drawer__membership-title,
+        .drawer__membership-point .drawer__membership-title { font: var(--font-b4-px); color: #76787E; margin: 0; }
+        .drawer__membership-tier .drawer__membership-value,
+        .drawer__membership-point .drawer__membership-value { font: var(--font-b4-strong-px); color: #76787E; color: #C86733; text-decoration: underline; }
+    </style>
+{% endif %}

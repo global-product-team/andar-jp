@@ -1,0 +1,347 @@
+<script>
+//=============================================== new 앵커 ======================================================
+window.addEventListener("DOMContentLoaded", ()=> {
+  let productInfoBox = document.querySelector(".product-info-box");
+  let mensStaffReviewSection = document.querySelector(".mens-staff-review");
+  let mainProductSection = document.querySelector(".main-product.section");
+  let similarProEl = document.querySelector(".similar-pro");
+  let similarEl = document.getElementById("similar");
+
+  let hasSimilar = false;
+  if (similarProEl && similarEl) {
+    // similar-pro가 있고, #similar도 있을 때만 검사
+    const hiddenClasses = ["pf-lg-hide", "pf-md-hide", "pf-sm-hide", "pf-hide"];
+    // 숨김 클래스 4개를 모두 가지고 있지 않으면 보이는 것으로 간주
+    hasSimilar = !hiddenClasses.every(cls => similarEl.classList.contains(cls));
+  }
+
+  var newDiv = document.createElement('div');
+  newDiv.className = 'tab-custom-renew';
+
+  // 상세페이지 네비게이션
+  if (!isMensPrd){ // isMensPrd -- main-product.liquid 에 선언됨
+    // 일반 (우먼즈 상품)
+    if (hasSimilar) {
+      newDiv.innerHTML = `
+        <ul class="tab-custom_container">
+          <li class='tabTitle'><a href='#stamped-main-widget'>レビュー</a></li>
+          <li class='tabTitle'><a href='#information'>商品詳細</a></li>
+          <li class='tabTitle'><a href='#similar'>商品着用写真</a></li>
+        </ul>
+      `;
+    } else {
+      newDiv.innerHTML = `
+        <ul class="tab-custom_container">
+          <li class='tabTitle'><a href='#stamped-main-widget'>レビュー</a></li>
+          <li class='tabTitle'><a href='#information'>商品詳細</a></li>
+          <li class='tabTitle'><a href='#recommend'>おすすめアイテム</a></li>
+        </ul>
+      `;
+    }
+  } else {
+    // 맨즈상품 분기 처리 (네비게이션 바)
+    newDiv.innerHTML = `
+    <ul class="tab-custom_container">
+      <li class='tabTitle'><a href='#stamped-main-widget'>レビュー</a></li>
+      <li class='tabTitle'><a href='#mensInformation'>商品詳細</a></li>
+      <li class='tabTitle'><a href='#mensSize'>サイズ</a></li>
+      <li class='tabTitle'><a href='#mensColor'>カラー</a></li>
+    </ul>
+    `;
+  }
+  
+  if (mensStaffReviewSection){
+    mensStaffReviewSection.parentNode.insertBefore(newDiv, mensStaffReviewSection);
+  } else {
+    productInfoBox?.parentNode.insertBefore(newDiv, productInfoBox);
+  }
+
+  // 탭 새로고침시 컨디션
+  let buttonsTab = document.querySelectorAll(".tabTitle a");
+  let lastClickedTabIndex = localStorage.getItem("lastClickedTabIndex") ? localStorage.getItem("lastClickedTabIndex") : 0 ;
+  let tabCustomRenew = document.querySelector(".tab-custom-renew");
+  let tabCustomContainer = document.querySelector(".tab-custom_container");
+
+buttonsTab.forEach((button, index) => {
+  button.addEventListener("click", function (event) {
+    event.preventDefault(); // 기본 동작(해시 이동) 방지
+
+    // 해당 탭의 href 값을 이용하여 섹션의 id를 찾아서 스크롤
+    let targetId = button.getAttribute("href").substring(1); // # 제거
+    let targetSection = document.getElementById(targetId);
+    if (targetSection) {
+      let offsetTop = window.innerWidth <= 767 ? targetSection.offsetTop - 90 : targetSection.offsetTop - 110;
+      window.scrollTo({ top: offsetTop, behavior: 'smooth' });
+    }
+
+    localStorage.setItem("lastClickedTabIndex", index);
+    lastClickedTabIndex = localStorage.getItem("lastClickedTabIndex");
+    
+    if (lastClickedTabIndex && index.toString() === lastClickedTabIndex) {
+      button.classList.add("turnOn");
+    };
+  });
+
+  if (!window.location.hash) {
+    if (index === 0) {
+      button.classList.add("turnOn");
+    } else {
+      button.classList.remove("turnOn");
+    }
+  }
+});
+  
+  // 리뷰 위젯 위치 옮기기 (최상단으로)
+  let stampedMainWidgetBox = document.getElementById('stamped-main-widget');
+  if (productInfoBox) productInfoBox.parentNode.insertBefore(stampedMainWidgetBox, productInfoBox);
+  
+  // 탭바 스크롤
+  window.addEventListener("scroll", function () {
+    // 맨즈 스탭 리뷰 영역 있을 때 -> 스탭 리뷰를 fixed 포인트로
+    let stampedMainWidgetBoxOffsetTop = mensStaffReviewSection ? mensStaffReviewSection.offsetTop - 115 : stampedMainWidgetBox.offsetTop - 115;
+    let informationSection = document.getElementById('information');
+    let informationOffsetTop = informationSection ? informationSection.offsetTop - 115 : 0;
+
+    // 맨즈 앵커 포인트
+    let mensInfoSection = document.getElementById('stamped-main-widget');
+    let mensSizeSection = document.getElementById('mensSize');
+    let mensColorSection = document.getElementById('mensColor');
+    let reviewSectionHeight = 
+      mensStaffReviewSection && stampedMainWidgetBox ? mensStaffReviewSection.clientHeight + stampedMainWidgetBox.clientHeight : stampedMainWidgetBox.clientHeight;
+    let mensInfoSectionOffsetTop = mensInfoSection?.offsetTop - 115 + reviewSectionHeight;
+    let mensSizeSectionOffsetTop = mensSizeSection?.offsetTop - 115;
+    let mensColorSectionOffsetTop = mensColorSection?.offsetTop - 115;
+    // 맨즈 앵커 포인트 종료
+
+    let thirdId = hasSimilar ? 'similar' : 'recommend';
+    let thirdSection = document.getElementById(thirdId);
+    let thirdOffsetTop = thirdSection ? thirdSection.offsetTop - 125 : 0;
+    let stickyHeight = document.querySelector('.header').clientHeight + "px";
+    
+    if (window.scrollY > stampedMainWidgetBoxOffsetTop) {
+      if (window.innerWidth < 1024) {
+        stickyHeight = (parseInt(stickyHeight) - 2) + "px";
+      } else {
+        stickyHeight = (parseInt(stickyHeight) - 1) + "px";
+      }
+      
+      if (window.scrollY > stampedMainWidgetBoxOffsetTop) {
+        if (tabCustomContainer) {
+          tabCustomContainer.style.top = stickyHeight;
+          tabCustomRenew?.classList.add("fixed");
+        }
+      }
+      
+      if (thirdSection){
+        if (window.scrollY < informationOffsetTop ) {
+          buttonsTab.forEach((btn) => {
+            btn.classList.remove("turnOn");
+          });
+          buttonsTab[0]?.classList.add("turnOn");
+        } else if (window.scrollY < thirdOffsetTop) {
+            buttonsTab.forEach((btn) => {
+              btn.classList.remove("turnOn");
+            });
+          buttonsTab[1]?.classList.add("turnOn");
+        } else {
+          buttonsTab.forEach((btn) => {
+            btn.classList.remove("turnOn");
+          });
+          buttonsTab[2]?.classList.add("turnOn");
+        }
+      } else {
+        if (window.scrollY < informationOffsetTop ) {
+          buttonsTab.forEach((btn) => {
+            btn.classList.remove("turnOn");
+          });
+          buttonsTab[0]?.classList.add("turnOn");
+        } else {
+            buttonsTab.forEach((btn) => {
+              btn.classList.remove("turnOn");
+            });
+          buttonsTab[1]?.classList.add("turnOn");
+        } 
+      }
+      
+      // 맨즈 Tab 스크롤 이벤트
+      if (mensInfoSection){
+        if (window.scrollY < mensInfoSectionOffsetTop){
+          buttonsTab.forEach((btn) => {
+            btn.classList.remove("turnOn");
+          });
+          buttonsTab[0]?.classList.add("turnOn");     
+        } else if (window.scrollY >= mensInfoSectionOffsetTop && window.scrollY < mensSizeSectionOffsetTop){
+          buttonsTab.forEach((btn) => {
+            btn.classList.remove("turnOn");
+          });
+          buttonsTab[1]?.classList.add("turnOn");        
+        } else if (window.scrollY >= mensInfoSectionOffsetTop && window.scrollY < mensColorSectionOffsetTop){
+          buttonsTab.forEach((btn) => {
+            btn.classList.remove("turnOn");
+          });
+          buttonsTab[2]?.classList.add("turnOn");        
+        } else if (window.scrollY >= mensColorSectionOffsetTop){
+          buttonsTab.forEach((btn) => {
+            btn.classList.remove("turnOn");
+          });
+          buttonsTab[3]?.classList.add("turnOn");                
+        }
+      };
+      // 맨즈 Tab 스크롤 이벤트 종료
+    } else {
+      tabCustomRenew?.classList.remove("fixed");
+    }
+  });
+});
+
+class tabTabBox {
+  constructor(elementId, callback) {
+    this.elementId = elementId;
+    this.callback = callback;
+    this.timerInterval = 300;
+    this.timeout = 5000; // Set timeout value to 5 seconds
+    this.startTime = Date.now(); // Record start time
+  }
+
+  checkAndExecuteCallback() {
+    let currentTime = Date.now();
+    let elapsedTime = currentTime - this.startTime;
+    if (elapsedTime <= this.timeout) { // Check if elapsed time is less than timeout
+      let targetElement = document.querySelector(this.elementId);
+      if (targetElement) {
+        this.callback();
+      } else {
+        setTimeout(() => this.checkAndExecuteCallback(), this.timerInterval);
+      }
+    } else {
+      console.log("...timeout !!!")
+    }
+  }
+}
+ 
+
+//============================================= 앵커에 review 탭에 리뷰 개수 표시 ===============================================
+
+const tabBarReview = new tabTabBox(".stamped-badge-caption", () => {
+    const tabTitles = document.querySelectorAll('.tabTitle a');
+    const firstTabTitle = tabTitles[0];
+    const lastTabTitle = tabTitles[tabTitles.length - 1];
+    const stampedBadgeCaption = document.querySelector('.stamped-badge-caption');
+    let reviewsCount = stampedBadgeCaption.getAttribute('data-reviews');
+    
+    // 모바일 화면에서 리뷰 개수가 99개를 넘어가면 "99+"로 표시
+    if (window.innerWidth <= 767 && parseInt(reviewsCount) > 99) {
+        reviewsCount = "99+";
+    }
+    // 화면이 768px 이상이고 리뷰 개수가 999개를 넘어가면 "999+"로 표시
+    else if (window.innerWidth > 767 && parseInt(reviewsCount) > 999) {
+        reviewsCount = "999+";
+    }
+
+    if (firstTabTitle){
+      const existingText = firstTabTitle.innerText;
+      firstTabTitle.innerText = existingText + ' ' + reviewsCount;      
+    }
+
+});
+
+tabBarReview.checkAndExecuteCallback();
+
+
+//============================================= 상품 넘버링 ===============================================
+
+    const productNum = new tabTabBox(".ComboProductCard_picky-combo-product-card_2fhN9", () => {
+        const comboProductCards = document.querySelectorAll('.ComboProductCard_picky-combo-product-card_2fhN9');
+
+        comboProductCards.forEach((card, index) => {
+            const swatchButtons = card.querySelectorAll('.ProductSwatchButton_picky-options-ttl_12W2J');
+            const swatchColors = card.querySelectorAll('.ProductSwatchColors_picky-options-ttl_2sH8S');
+
+            swatchButtons.forEach(button => {
+                // [index + 1] 추가
+                const dynamicTag = document.createElement('span');
+                dynamicTag.textContent = `[${index + 1}] `;
+
+                button.appendChild(dynamicTag);
+            });
+
+            swatchColors.forEach(color => {
+                // [index + 1] 추가
+                const dynamicTag = document.createElement('span');
+                dynamicTag.textContent = `[${index + 1}] `;
+
+                color.appendChild(dynamicTag);
+            });
+        });
+    });
+    productNum.checkAndExecuteCallback();
+
+//============================================= mo 상세페이지 리뷰 평점 999+ or 99+ ===============================================
+ const priceLoader = new tabTabBox(".mobile-badge .stamped-badge", () => {
+    let stampedBadge = document.querySelector('.mobile-badge .stamped-badge');
+    let mobileBadge = document.querySelector(".mobile-badge .stamped-starrating");
+    let ratingNum = stampedBadge.getAttribute('data-rating');
+    let newSpan = document.createElement('span');
+    let ratingWrappedSpan = document.createElement('span');
+    ratingWrappedSpan.textContent = '(' + ratingNum + ')';
+    newSpan.appendChild(ratingWrappedSpan);
+    newSpan.classList.add('average-num');
+    mobileBadge.parentNode.insertBefore(newSpan, mobileBadge.nextSibling);
+
+    // 리뷰 개수 999 생성
+    let stampedBadgeCaption = document.querySelector('.mobile-badge .stamped-badge-caption');
+    let reviewsCount = parseInt(stampedBadgeCaption.getAttribute('data-reviews'));
+    let labelText = stampedBadgeCaption.getAttribute('data-label');
+    let revisedReviews = reviewsCount > 999 ? '999+' : reviewsCount; // 변경된 부분
+    stampedBadgeCaption.setAttribute('aria-label', revisedReviews + ' ' + labelText);
+    stampedBadgeCaption.textContent = revisedReviews;    
+});
+
+priceLoader.checkAndExecuteCallback();
+
+// 99+
+window.addEventListener('resize', function() {
+    if (window.innerWidth <= 374) {
+        let stampedBadgeCaption = document.querySelector('.mobile-badge .stamped-badge-caption');
+        let reviewsCount = parseInt(stampedBadgeCaption.getAttribute('data-reviews'));
+        let revisedReviews = reviewsCount > 999 ? '99+' : reviewsCount;
+        stampedBadgeCaption.textContent = revisedReviews;
+    }
+});
+
+
+
+//============================================= pc 상세페이지 좌측 슬라이드 분기 처리 ===============================================  
+ const tumbBox= new tabTabBox(".product-slideshow__thumbnail", () => {
+   var slides = document.querySelectorAll(".product-slideshow__thumbnail .product-slideshow__thumb");
+    if (slides.length < 7) {
+        var nexTbtn = document.querySelector(".product-slideshow__thumbnail .btn-next");
+        var preVbtn = document.querySelector(".carousel--vertical .carousel-controls--outside .btn-prev");
+            nexTbtn.style.visibility = "hidden";
+            preVbtn.style.visibility = "hidden";
+    }
+});
+
+tumbBox.checkAndExecuteCallback();
+
+
+//======================================== 단품 상세페이지에서 색상만 옆에 이름 나타나게 처리 ========================================
+
+const productOptions = document.querySelectorAll('.form__fields.product-option');
+
+productOptions.forEach(productOption => {
+    if (!productOption.classList.contains('Color')) {
+        const variantRadioOptions = productOption.querySelectorAll('.js-variant-radio-option-name');
+        const variantIcons = productOption.querySelectorAll('i');
+
+        variantRadioOptions.forEach(option => {
+            option.style.display = 'none';
+        });
+
+        variantIcons.forEach(icon => {
+            icon.style.display = 'none';
+        });
+    }
+});
+
+</script>

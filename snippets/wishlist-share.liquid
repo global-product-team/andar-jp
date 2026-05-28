@@ -1,0 +1,28 @@
+<div id="wishlist-wrapper">
+  <div class="wishlist-btn">
+    {% render 'hulkapps-wishlist-product-btn' %}
+  </div>
+
+  {%- if enable_share -%}
+    <sht-share-prd-btn class="zi-2 p-relative"
+      data-product-url="{{ product.selected_variant.url | default: product.url | prepend: request.origin }}">
+      
+      <div class="js-web-share-api-container" hidden>
+        <button class="btn btn-icon btn-small btn-secondary--animate js-web-share-api-btn">
+          {% render 'icon-share' %}
+        </button>
+      </div>
+
+      <sht-dtl-exposal>
+        <details class="js-none-web-share-api-container p-relative zi-2">
+          <summary class="btn btn-small btn-icon btn-secondary--animate">
+            {% render 'icon-share' %}
+          </summary>
+          <div class="p-absolute social-share-list">
+            {% render 'product-social-share', product: product %}
+          </div>
+        </details>
+      </sht-dtl-exposal>
+    </sht-share-prd-btn>
+  {%- endif -%}
+</div>

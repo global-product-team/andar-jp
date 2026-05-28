@@ -1,0 +1,65 @@
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const intervalId = setInterval(() => {
+    const shadowHost = document.querySelector("#vs-inpage");
+    if (!shadowHost || !shadowHost.shadowRoot) {
+      console.log("🔎Shadow DOM 감지 대기")
+      return; // 아직 Shadow DOM이 없음
+    }
+
+    const shadowRoot = shadowHost.shadowRoot;
+    const sizeButton = shadowRoot.querySelector("button.open-aoyama-button");
+    const inpageWrap = shadowRoot.querySelector(".inpage-wrapper");
+
+    if (sizeButton) {
+      clearInterval(intervalId);
+      const tooltipBtn = document.querySelector(".tooltip-box");
+
+      if (tooltipBtn) {
+        tooltipBtn.parentElement.style.display = 'block';
+        tooltipBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          sizeButton.click();
+        });
+      } else {
+        console.log("❌ 외부 버튼(.tooltip-box) 없음");
+      }
+    }
+
+    if (inpageWrap){
+      inpageWrap.style.boxShadow = "none";
+      inpageWrap.style.border = "1px solid rgba(217, 219, 224, 1)";
+    }
+
+  }, 500); // 0.5초마다 감지
+
+  // 안전장치: 10초 넘으면 멈추기
+  setTimeout(() => {
+    clearInterval(intervalId);
+    console.warn("⏰ 버츄사이즈 버튼 감지 종료");
+  }, 10000);
+});
+
+
+{% comment %} function reinjectVirtusize() {
+  const legends = document.querySelectorAll('.product-option__name');
+  let targetFieldset = null;
+  legends.forEach(legend => {
+    const span = legend.querySelector('span.h6');
+    if (span && (span.textContent.trim() === 'サイズ' || span.textContent.trim() === 'Size')) {
+      targetFieldset = legend.closest('fieldset');
+    }
+  });
+  if (!targetFieldset) return;
+
+  // 새로 만들지 않고, 기존 wrapper째로 이동
+  const vsWrapper = document.getElementById('virtusize-wrapper-anchor');
+  console.log( vsWrapper,'vsWrapper====>')
+  if (!vsWrapper) return;
+
+  targetFieldset.appendChild(vsWrapper);
+} {% endcomment %}
+</script>
+<style>
+.tooltip-text {display:none;}
+</style>

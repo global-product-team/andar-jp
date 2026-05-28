@@ -1,0 +1,258 @@
+<style> 
+ /* 상세페이지 new 앵커 */
+
+.tab-custom-renew .tab-custom_container { display: flex; justify-content: center; background-color: #fff; position: unset; width: 100%; }
+.tab-custom-renew.fixed .tab-custom_container { background-color: #fff; position: fixed; z-index: 4; border-bottom: 2px solid #C7C8C8; width: 100%; left: 0; }
+  
+.tab-custom-renew .tab-custom_container li { width: 300px; font-size: 18px; text-align: center; margin: 0;  list-style: none !important;  color: #93969D;}
+.tab-custom-renew .tab-custom_container li a { font-weight: 600; color: #93969D; padding-top:18px; padding-bottom:10px; width:100%; display:inline-block;}
+.tab-custom-renew .tab-custom_container .turnOn { border-bottom: 3px solid #8E1F29; color: #8E1F29 !important;}
+.tab-custom-renew .tab-custom_container .turnOn a { color: #8E1F29 !important; }
+.prd-left { max-width: 1460px !important; }
+.prd-left>div { max-width: unset !important; }
+.product-details .product__info-wrapper.fixed>div { position: unset; }
+#stamped-main-widget { margin-top: 0; padding-top: 65px !important; padding-bottom:65px !important; }
+.__pf [style*="--cw"] { padding: 0; }
+.pf-hide {visibility:visible !important;}
+.product-tab-img img {aspect-ratio : 3/4 !important;}
+.des { display: none !important; }
+.prd-left { padding-top: 0 !important; }
+.product-info-box button>.pfa-arrow { content: url("https://cdn.shopify.com/s/files/1/0626/1057/1510/files/Icon_1.png?v=1713861444"); transform: translateY(-50%) rotate(0deg) !important; width: 48px; }
+.product-info-box .pf-anchor[data-active=true] .pfa-arrow:not(.pfa-minus) { transform: translateY(-50%) rotate(180deg) !important; }
+.boost-sd__recommendation .boost-sd__slide .stamped-starrating {display:none;}
+.product-info-box .pf-accordion-wrappe.pf-accordion-show {border-bottom: 1px solid rgb(217, 219, 224);}
+.compare-tab > div:first-child[data-pf-type=TabsMenu] {width:100%;}
+
+@media (min-width:768px) {
+  .tab-custom-renew.fixed .tab-custom_container { border-top: 1px solid rgb(238, 238, 238);}
+}
+@media (max-width:767px) {
+  #stamped-main-widget { padding: 0 !important; }
+  .tab-custom-renew.fixed .tab-custom_container { width: 100%; border-bottom: 1px solid #585A5C; }
+  .tab-custom-renew .tab-custom_container {width: 100%; border-bottom: 1px solid #585A5C; }
+  .product-info-box button>.pfa-arrow { width: 24px; }
+  .tab-custom-renew .tab-custom_container li {font-size:13px;}
+  .tab-custom-renew .tab-custom_container li a { font-weight: 600; color: #93969D; padding-top:5px; padding-bottom:5px; width:100%; display:inline-block;}
+}
+@media (min-width:500px) {
+.size-right-box_child {width:100% !important;}
+}
+
+/* 맨즈상품 분기처리 (앵커) */
+{%- liquid 
+  assign is_mens_prd = false
+  if product.tags contains 'men'
+    assign is_mens_prd = true
+  endif
+%}
+{% if is_mens_prd %}
+  @media (max-width:399px) {
+    .tab-custom-renew .tab-custom_container li:first-child a {
+        width: 108px;
+    }
+    .tab-custom-renew .tab-custom_container li:nth-child(2) a {
+        width: 96px;
+    }
+  }
+{% endif %}
+
+
+  /* 아코디언 내부 css  */
+
+  .size-popup_box {display:none;}
+  .size-popup_box.on {display:block; position:fixed; left:50%; top:50%; transform:translate(-50%,-50%); z-index:14 !important;}
+
+  .overlay-back { position: fixed; z-index: 13 !important; max-width: 100%; opacity: 0; visibility: hidden; inset: 0px; }
+  .overlay-back.on { overflow: hidden; visibility: visible; opacity: 1;  left: 0; top: 0; width: 100vw; height: 100%; display: flex; justify-content: flex-end; background-color: rgba(0, 0, 0, .6); transition: ease .2s;}
+  
+  .pf-accordion-show { border-bottom: 1px solid rgb(214, 216, 221); }
+  .mini-color.show { border: 3px solid #000; }
+  .mini-color.show img { display: block; }
+  .none-space { cursor: pointer; }
+  
+  .mini-color { border: none; }
+  .mini-color img { display: none; }
+  .color-tab-img { display: none; }
+  .color-tab-img.show { display: block !important; }
+  .size-grey {background-color:#F6F6F6 !important;}
+  .orange-tab .inner-tab[data-pf-type=TabHeader2] { background-color: #F8F8F8; border-right: 2px solid #DCDCDC; color:#000;}
+  .orange-tab .inner-tab[data-pf-type=TabHeader2]:last-of-type { border-right: none; }
+  .orange-tab .inner-tab[data-pf-type=TabHeader2][data-pf-tab-active=true] { background-color: #C86733 !important; color: #fff; }
+  .bzzspx { color: #7D7D7D; font-size: 14px; }
+  .orange-tab>div:first-child { width: fit-content; border: 2px solid #DCDCDC; }
+  .size-right-box_child > div {border-right: 1px solid rgb(222, 222, 223);}
+  .size-right-box_child > div:last-of-type { border-right: none;}
+  .size-category > div {border-bottom: 1px solid rgb(222, 222, 223);}
+  .size-category > div:last-of-type {border-bottom: none;}
+  .size-popup_box .sozai {max-height: 700px; overflow-y: auto; margin-top: 0px;}
+  @media (min-width:768px) {
+  .sozai::-webkit-scrollbar { width: 10px; }
+  .sozai::-webkit-scrollbar-thumb {  background-color: rgba(0, 0, 0, .5); border-radius: 10px; background-clip: padding-box; border: 3px solid transparent;}
+  .sozai::-webkit-scrollbar-track { background-color:#F1F1F1; border:none; }
+  }
+  @media (max-width:767px) {
+    .orange-tab .inner-tab[data-pf-type=TabHeader2] { background-color: #F8F8F8; border-right: 1px solid #DCDCDC; }
+    .orange-tab>div:first-child { width: fit-content; border: 1px solid #DCDCDC; }
+    .mini-color.show { border: 2px solid #000; }
+    .size-table td, .size-table th, .size-two-table td, .size-two-table th {width:unset;}
+    .size-popup_box .non-popup {width:17px !importnat; height:17px !important;}
+    .size-popup_box .sozai {overflow-y: auto; max-width: 300px; margin-top: 0px; max-height:485px !important; width:100%; height:100%;}
+     /* body.on {overflow:hidden !important;}
+     body {overflow:unset;} */
+   .sozai::-webkit-scrollbar { display:none; }
+    .sozai {  -ms-overflow-style: none; }
+    .custom-scrollbar { position: absolute; top: 0; right: 0; width: 4px; height: 100%; background-color: #ffffff; border-radius: 10px; }
+    .custom-scrollbar .thumb { width: 100%; background-color: rgba(0, 0, 0, .5); border-radius: 10px; position: relative; cursor: pointer; }
+  }
+
+
+
+  /* 탭 */
+  /* .product-details .product__info-wrapper.fixed>div {position:unset; width:unset !important; margin-left:unset !important; top:unset !important; max-height:unset !important; } */
+</style>
+<script>
+  // ==========================================아코디언 컬리칩 탭==============================================================
+
+//부모요소에 color-parnet 없을때 -> 처음 만들었을때는 color-parnet 이라는 클래스 없었지만, 해당 요소 사용한 상세페이지가 있어서 분기 
+   document.addEventListener("DOMContentLoaded", function () {
+    const colorParents = document.querySelectorAll(".color-parnet");
+
+    if (colorParents.length === 0) {
+      const tabTitles = document.querySelectorAll(".mini-color");
+      const tabDeses = document.querySelectorAll(".color-tab-img");
+
+      tabTitles.forEach((title, index) => {
+        title.addEventListener("click", () => {
+          // 모든 탭의 클래스를 초기화
+          tabTitles.forEach(title => {
+            title.classList.remove("show");
+          });
+          tabDeses.forEach(des => {
+            des.classList.remove("show");
+            des.style.display = "none";
+          });
+
+          // 현재 클릭된 탭과 매칭되는 인덱스를 찾아 해당 탭을 보여줌
+          title.classList.add("show");
+          tabDeses[index].classList.add("show");
+          tabDeses[index].style.display = "block"; // display를 block으로 설정
+        });
+      });
+    }
+  });
+
+
+  
+//부모요소에 color-parnet 있을때 즉 컬러칩 탭 영역이 2개 이상이 될 경우
+ document.addEventListener("DOMContentLoaded", function () {
+    const colorParents = document.querySelectorAll(".color-parnet");
+
+    colorParents.forEach(parent => {
+      const tabTitles = parent.querySelectorAll(".mini-color");
+      const tabDeses = parent.querySelectorAll(".color-tab-img");
+
+      tabTitles.forEach((title, index) => {
+        title.addEventListener("click", () => {
+          // 모든 탭의 클래스를 초기화
+          tabTitles.forEach(title => {
+            title.classList.remove("show");
+          });
+          tabDeses.forEach(des => {
+            des.classList.remove("show");
+            des.style.display = "none";
+          });
+
+          // 현재 클릭된 탭과 매칭되는 인덱스를 찾아 해당 탭을 보여줌
+          title.classList.add("show");
+          tabDeses[index].classList.add("show");
+          tabDeses[index].style.display = "block"; // display를 block으로 설정
+        });
+      });
+    });
+  });
+
+// ========================================== 아코디언 내부 팝업 ================================================================
+  document.addEventListener("DOMContentLoaded", function () {
+      const body = document.querySelector("body");
+      const sizePopUpBoxNodes = document.querySelectorAll(".size-popup_box");
+      const overlayBackNodes = document.querySelectorAll('.overlay-back');
+      const sizePopUpCloaseBtnNodes = document.querySelectorAll('.size-popup_btn');
+      const nonPopUpNodes = document.querySelectorAll(".non-popup");
+      const nonSpaceNodes = document.querySelectorAll(".none-space");
+    
+      function dimOn() {
+        body.classList.add('on');
+        body.style.overflow='hidden';
+        overlayBackNodes.forEach(overlay => overlay.classList.add('on'));
+      }
+
+      function dimOff() {
+        body.classList.remove('on');
+        body.style.overflow='auto';
+        overlayBackNodes.forEach(overlay => overlay.classList.remove('on'));     
+      }
+  
+      function showPopup(index) {
+        sizePopUpBoxNodes[index].classList.add('on');
+        dimOn();
+      }
+    
+      function nonePopup(index) {
+        sizePopUpBoxNodes[index].classList.remove('on');
+        dimOff();
+      }
+        
+      function backNonePopup() {
+        sizePopUpBoxNodes.forEach(box => box.classList.remove('on'));
+        dimOff();
+      }
+
+      sizePopUpCloaseBtnNodes.forEach((btn, index) => {
+        btn.addEventListener('click', () => showPopup(index));
+      });
+      
+      nonSpaceNodes.forEach(noneBox => {
+        noneBox.addEventListener("click", backNonePopup);
+      });
+      
+      overlayBackNodes.forEach(dim => {
+        dim.addEventListener("click", backNonePopup);
+      });
+
+  });
+  
+
+
+// ========================================== 모바일 팝업 스크롤 보이도록 ================================================================
+document.addEventListener('DOMContentLoaded', function () {
+  if (window.innerWidth <= 767) {
+    const contents = document.querySelectorAll('.size-popup_container .sozai');
+    const thumbs = document.querySelectorAll('.size-popup_container .custom-scrollbar .thumb');
+
+    contents.forEach((content, index) => {
+      const thumb = thumbs[index];
+
+      const updateThumb = () => {
+        const contentHeight = content.scrollHeight;
+        const containerHeight = content.clientHeight;
+        const thumbHeight = Math.max(containerHeight / contentHeight * containerHeight, 30);
+        thumb.style.height = `${thumbHeight}px`;
+
+        const scrollTop = content.scrollTop;
+        const thumbPosition = scrollTop / contentHeight * containerHeight;
+        thumb.style.transform = `translateY(${thumbPosition}px)`;
+      };
+      
+      window.addEventListener('resize', updateThumb);
+      content.addEventListener('scroll', updateThumb);
+      document.querySelectorAll('.size-popup_btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+       updateThumb();
+  });
+});
+      updateThumb();
+    });
+  }
+});
+
+</script>

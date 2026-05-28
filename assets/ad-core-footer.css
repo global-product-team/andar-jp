@@ -1,0 +1,116 @@
+.ad-footer { background: #fff; border: 1px solid #ddd; }
+.ad-footer ul, .ad-footer li { padding: 0; margin: 0; }
+.ad-footer li { list-style: none; }
+.ad-footer > .page-width { position: relative; display: flex; flex-direction: column; gap: 80px; padding: 100px 150px 120px; }
+.ad-footer .footer__top { display: flex; gap: 60px; font: var(--font-b4-px); }
+.ad-footer .footer-contact { display: flex; flex-direction: column; gap: 6px; }
+.ad-footer .footer-contact__title { margin: 0; color: #5B5D63; width: 170px; }
+.ad-footer .footer-contact__flex { display: flex; }
+.ad-footer .footer-contact__chat { position: relative; display: inline-flex; border-radius: 2px; align-items: center; justify-content: center; background: #e8eaed; padding: 4px 10px 4px 28px; cursor: pointer; }
+.ad-footer .footer-contact__chat span { font: var(--font-caption-px); }
+.ad-footer .footer-contact__chat span::before { content: ""; position: absolute; left: 10px; top: 50%; transform: translateY(-50%); display: block; width: 10px; height: 10px; background: url(https://cdn.shopify.com/s/files/1/0626/1057/1510/files/Frame_3415.png?v=1775619141) no-repeat; background-size: cover; }
+
+.ad-footer .footer-contact__info { color: #5B5D63; }
+.ad-footer .footer-contact__info a { text-decoration: underline; }
+.ad-footer .footer-contact__info .divider { margin: 0 16px; }
+.ad-footer .footer-contact__notice { display: flex; flex-direction:column; gap: 8px; margin-left: 16px; }
+.ad-footer .footer-contact__notice li { position: relative; display: inline-block; color: #76787e; }
+.ad-footer .footer-contact__notice li::before { content: ""; position: absolute; left: -14px; top: 50%; transform: translateY(-50%); display: block; width: 4px; height: 4px; background: #76787e; border-radius: 50%; }
+
+.ad-footer .footer-company-info-wrap .divider { padding: 0 10px; }
+.ad-footer .footer-company-info-wrap .footer-company-info-title { display: block; font: var(--font-b4-px); color: #5B5D63; margin: 0 0 12px; }
+.ad-footer .footer-company-info-wrap .company-address,
+.ad-footer .footer-company-info-wrap .company-boss, 
+.ad-footer .footer-company-info-wrap .mailto-info,
+.ad-footer .footer-company-info-wrap .security-manager { font: var(--font-b4-px); color: #76787E; margin: 0; display: flex; }
+.ad-footer .footer-company-info-wrap .security-manager { margin: 0 0 12px; }
+.ad-footer .footer-company-info-wrap .company-address { margin: 0 0 12px; }
+.ad-footer .footer-company-info-wrap .company-boss { margin: 0 0 12px; }
+.ad-footer .footer-company-info-wrap .company-title { text-decoration: underline; text-decoration-thickness: .5px; text-underline-offset: 2px; }
+.ad-footer .footer-company-info-wrap .mailto-info a { text-decoration: underline; text-decoration-thickness: .5px; text-underline-offset: 2px; }
+
+.footer__bottom { position: relative; display: block; font-size: 14px; cursor: default; }
+.ad-footer .logo_wrap { position: relative; display: flex; }
+.ad-footer .logo_wrap img { display: inline-block; }
+.ad-footer .logo_wrap span { font-weight: 500; font-size: 20px; margin-left: 6px; }
+.ad-footer .logo_wrap img:nth-child(2) { width: 90px; }
+
+.ad-footer .nav { display: flex; justify-content: space-between; }
+.ad-footer .nav > ul { position: relative; display: flex; justify-content: space-between; }
+.ad-footer .nav .nav-right__inner { position: relative; display: flex; gap: 120px; }
+.ad-footer .nav .nav-right__inner .right-sns__title,
+.ad-footer .nav .nav-right__inner .right-service__title { padding: 0; margin: 0; font: var(--font-b4-strong-px); color: #5B5D63; }
+.ad-footer .nav .nav-right__inner .right-service__list,
+.ad-footer .nav .nav-right__inner .right-sns__list,
+.ad-footer .nav .nav-right__inner .right-info__list { gap: 12px; display: flex; flex-direction: column; margin: 12px 0 0; color: #76787E; }
+.ad-footer .nav .nav-right__inner .right-info__list { margin: 0; }
+
+.ad-footer .noMenuBox { width: 100%; }
+.ad-footer .menu_link { position: relative; display: block; }
+.ad-footer .menu_link.how-to-use { display: none; }
+
+@media (max-width:1640px) {
+  .ad-footer .nav .nav-right__inner { gap: 30px; }
+  .ad-footer .nav .nav-right__inner .right-service__list, .ad-footer .nav .nav-right__inner .right-sns__list, .ad-footer .nav .nav-right__inner .right-info__list { white-space: nowrap; }
+}
+
+@media (min-width: 769px) {
+  .mo-only { display: none !important; }
+  .allMenu .mo-only { display: block !important; }
+}
+
+@media (max-width: 768px) {
+  .pc-only { display: none !important; }
+  .ad-footer > .page-width { flex-direction: column; padding: 40px 16px 60px; gap: 40px; }
+  .ad-footer .footer__top { flex-direction: column; gap: 32px; }
+  .ad-footer .logo_wrap { justify-content: center; }
+  .ad-footer .logo_wrap svg { width: 86px; }
+  .ad-footer .footer-contact__flex { flex-direction: column; gap: 16px; }
+  .ad-footer .footer-contact { gap: 8px; }
+  .ad-footer .footer-contact__chat { width: 155px; }
+  .ad-footer .footer-contact__info .divider { display: none; }
+  .ad-footer .mail-address__box { display: block; margin: 0 0 8px; }
+  .ad-footer .footer-contact__notice { flex-direction: column; gap: 8px; }
+
+  .ad-footer .nav { flex-direction: column; }
+  .ad-footer .nav > ul { flex-wrap: wrap; }
+  .ad-footer .noMenuBox { width: 100%; }
+  .ad-footer .noMenuBox .sns-list { margin-top: 15px; }
+
+  .ad-footer .footer-contact__notice li::before { background: #0F0F10; }
+
+  .ad-footer .footer-company-info-wrap .footer-company-info-title { font: var(--font-b3-px); margin: 0; transition: all .5s; }
+  .ad-footer .footer-how-to-usde-title { font: var(--font-b3-px); }
+
+  .ad-footer .menu_link { width: 100%; }
+  .ad-footer .menu_link.how-to-use { display: block; }
+  .ad-footer .menu_link:nth-child(2):after, .ad-footer .menu_link:nth-child(3):after { content: ""; position: relative; display: block; width: 100%; height: 1px; background: #d9dbe0; }
+
+  .ad-footer .menu_link > a { position: relative; display: block; width: 100%; margin-bottom: 0px; }
+  .ad-footer .footer__bottom .footer-company-info-title, .ad-footer .footer__bottom .footer-how-to-usde-title { position: relative; display: block; }
+
+  .ad-footer .footer__bottom .footer-company-info-title:after,
+  .ad-footer .footer__bottom .footer-how-to-usde-title:after { content: ""; position: absolute; right: 0; top: 50%; transform: translateY(-50%); display: block; width: 14px; height: 14px; background: url("https://cdn.shopify.com/s/files/1/0626/1057/1510/files/Icons_3.png?v=1774230818") no-repeat; background-size: cover; transition: all .3s; }
+
+  .ad-footer .footer-company-info-wrap .company-address { margin: 0 0 22px; }
+  .ad-footer .footer-company-info-wrap .company-address,
+  .ad-footer .footer-company-info-wrap .security-manager { gap: 8px; flex-direction: column; margin: 0 0 8px; }
+  
+
+  .ad-footer .footer-company-info-wrap .company-boss { flex-direction: column; gap: 8px; margin: 0 0 24px; }
+
+  .ad-footer .footer__bottom .on .footer-company-info-title:after,
+  .ad-footer .footer__bottom .on .footer-how-to-usde-title:after { transform: translateY(-50%) rotate(45deg); }
+
+  .footer-company-info-wrap > ul, .menu_link.how-to-use ul { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; }
+  .menu_link.how-to-use { font: var(--font-b4-px); color: #76787E; }
+  .menu_link.how-to-use ul { display: flex; flex-direction: column; gap: 8px; }
+  .footer__bottom .footer-company-info-wrap { margin: 0; padding: 0 0 24px; border-bottom: 1px solid #D9DBE0; }
+  .footer__bottom .footer-company-info-wrap ul li { padding-top: 24px; }
+  .ad-footer .footer__bottom .footer-how-to-usde-title { padding: 24px 0; color: #5B5D63;  }
+  .menu_link.how-to-use ul li:last-child { padding: 0 0 24px; }
+
+  .ad-footer .footer__bottom .sns-box { position: relative; gap: 40px; margin: 40px 0 0; justify-content: center; align-items: center; }
+  .ad-footer .sns-box .sns-list { width: 24px; }
+  
+}

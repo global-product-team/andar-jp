@@ -1,0 +1,113 @@
+<style>
+    .common-fxied__container { position: fixed; right: 30px; bottom: 30px; display: block; z-index:20; opacity: 1; visibility: visible; transition: all .5s; }
+    .common-fxied__container.deactive { opacity: 0; visibility: hidden; }
+    .common-fxied__container .fixed-top__box { width: 44px; height: 44px; margin: 0 0 4px; }
+    .common-fxied__container .fixed-top__box .fixed-top__btn { width: 100%; height: 100%; cursor: pointer; opacity: 1; visibility: visible; transition: all .5s; box-shadow: 0 0 16px 0 rgba(0, 0, 0, 0.10); border-radius: 16px; }
+    .common-fxied__container .fixed-top__box .fixed-top__btn.deactive { opacity: 0; visibility: hidden; }
+    .common-fxied__container .fixed-line__box { width: 44px; height: 44px; cursor: pointer; margin: 0 0 4px; }
+    .common-fxied__container .fixed-chat__box { width: 44px; height: 44px; cursor: pointer; }
+    .chat-active { display: none; box-shadow: 0 0 16px 0 rgba(0, 0, 0, 0.10); border-radius: 16px; }
+
+    .fixed-chat__box { opacity: 0; visibility: hidden; transition: opacity .3s ease; }
+    .fixed-chat__box.show { opacity: 1; visibility: visible;}
+
+    /* 채널 톡 버튼 숨김 */
+    #ch-plugin-entry { display: none; }
+
+    {% comment %} #ch-plugin-entry { display: none; } {% endcomment %}
+
+    @media (max-width: 767px) {
+        .common-fxied__container { bottom: 16px; right: 12px; }
+        .common-fxied__container .fixed-top__box { width: 40px; height: 40px; }
+        .common-fxied__container .fixed-line__box { width: 40px; height: 40px; }
+        .common-fxied__container .fixed-chat__box { width: 40px; height: 40px; }
+        .chat-active { display: none !important; }
+    }
+</style>
+
+<div class="common-fxied__container">
+
+    <div class="fixed-top__box">
+        <div class="fixed-top__btn">
+            <img src="https://cdn.shopify.com/s/files/1/0626/1057/1510/files/top_2.png?v=1775642843" width="auto" height="auto" alt="scroll top button">
+        </div>
+    </div>
+
+    <div class="fixed-line__box">
+        <a href="https://line.me/R/ti/p/@941jukpa" target="_blank">
+            <img src="https://cdn.shopify.com/s/files/1/0626/1057/1510/files/line_1.png?v=1775638550" width="auto" height="auto" alt="line friend button">
+        </a>
+    </div>
+
+    <div class="fixed-chat__box">
+        <img class="chat-default" src="https://cdn.shopify.com/s/files/1/0626/1057/1510/files/channel_talk_4.png?v=1775724517" alt="chat open">
+        <img class="chat-active" src="https://cdn.shopify.com/s/files/1/0626/1057/1510/files/channel_talk_5.png?v=1775724517" alt="chat close">
+    </div>
+</div>
+
+<script>
+    const topBtns = document.querySelectorAll('.fixed-top__btn');
+
+    topBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+            });
+        });
+    });
+
+    function handleScroll() {
+        const isTop = window.scrollY <= 0;
+
+        topBtns.forEach(btn => {
+            if (isTop) {
+                btn.classList.add('deactive');
+            } else {
+                btn.classList.remove('deactive');
+            }
+        });
+    }
+    handleScroll();
+    window.addEventListener('scroll', handleScroll);
+
+    document.addEventListener("DOMContentLoaded", function () {
+        function fixedChatHandler() {
+            const chatBox = document.querySelector(".fixed-chat__box");
+            const defaultBtn = chatBox.querySelector(".chat-default");
+            const activeBtn = chatBox.querySelector(".chat-active");
+
+            setTimeout(() => {
+                chatBox.classList.add("show");
+            }, 1000);
+
+            let isOpen = false;
+
+            const isMobile = window.innerWidth <= 767;
+
+            chatBox.addEventListener("click", function () {
+
+                if (isMobile) {
+                    window.ChannelIO('showMessenger');
+                    return;
+                }
+
+                isOpen = !isOpen;
+
+                if (isOpen) {
+                    window.ChannelIO('showMessenger');
+
+                    defaultBtn.style.display = "none";
+                    activeBtn.style.display = "block";
+                } else {
+                    window.ChannelIO('hideMessenger');
+
+                    defaultBtn.style.display = "block";
+                    activeBtn.style.display = "none";
+                }
+            });
+        }
+
+        fixedChatHandler();
+    });
+</script>

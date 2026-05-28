@@ -1,0 +1,331 @@
+<!-- 비회원 가입 유도 모달창 -->
+<div id="nonmember-login-prompt-modal" class="modal__overlay" style="display: none;">
+    <div class="modal__content">      
+      <div id="close-nonmember-modal" class="modal__close">
+        <img src="https://cdn.shopify.com/s/files/1/0626/1057/1510/files/btn_close.svg?v=1742955660" alt="close-button" class="modal__close__button-pc" width="20" height="20" />
+        <img src="https://cdn.shopify.com/s/files/1/0626/1057/1510/files/Drag_handle.svg?v=1742972289" alt="close-button" class="modal__close__button-mo" width="20" height="20" />
+      </div>
+      <h2 class="modal__sub-title ">非会員購入時、逃してしまう</h2>
+      <p class="modal__title1">LINE連携 IDでログイン時</p>
+      <p class="modal__title2" style="color:#06C755; padding-right:5px;">LINEメンバーシップ</p><p class="modal__title2">特典適用</p>
+      <div class="signup-benefit__wrapper">
+        <img src="https://cdn.shopify.com/s/files/1/0626/1057/1510/files/1_99f20750-fec3-4683-b971-3a8ce6a7b098.jpg?v=1744158144" alt="login_benefit_banner" />
+        <!--div class="signup-benefit__text">
+            <p><span style="font-size:14px; font-weight:500;">LINE</span><span>初回友だち</span></p>
+            <p><strong>1,000円割引</strong></p>
+        </div-->
+      </div>
+      <div class="modal-button__wrapper">
+        <div class="modal-main__button">
+            <a class="modal-main__button-item login_redirect" href="/account/login" style="background-color:black;" data-source="cartModalLoginRedirectUrl"
+              >アカウントをお持ちの方はこちら
+            </a>
+            <a
+              class="modal-main__button-item socialplus-login-button-link line-logo__button login_redirect"
+              data-source="cartModalSignupRedirectUrl"
+              href="https://andar-jp.com/apps/socialplus/signup/providers/line?success_callback_url=https%3A%2F%2Fandar-jp.com%2Fcart&failure_callback_url=https%3A%2F%2Fandar-jp.com%2Faccount%2Fregister%3Fnon_member_purchase%3Dtrue&locale=ja"
+              data-bss-pl="active"
+              style="background-color:#06c755;"
+              >会員登録してLINE特典を受け取る
+            </a>
+        </div>
+            <div class="login__notice">
+                <img src="https://cdn.shopify.com/s/files/1/0626/1057/1510/files/error.svg?v=1742955660" alt="notice-icon" width="12" height="12" />
+                <p>会員登録/ログインしてもカートはそのまま維持されます</p>
+            </div>
+        <div class="modal-sub__button">
+            <a class="modal-sub__button-item login_redirect" data-source="cartModalSubSignupRedirectUrl" href="/account/register"
+                >一般会員登録</a
+            >
+            <div class="diveder-line"></div>
+            <button class="modal-sub__button-item" type="submit" name="checkout" form="cartForm">非会員で購入する</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+<style>
+    .modal__overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 9999;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.6);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        }
+
+    .modal__content {
+        background: #fff;
+        width: 540px;
+        height: 690px;
+        border-radius: 12px;
+        text-align: center;
+        box-sizing: border-box;
+        position: relative;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        transition: transform 0.5s ease;
+    }
+
+    .modal__sub-title {
+        font-size: 18px;
+        font-weight:500;
+        padding-top:40px;
+        line-height:1;
+        margin-bottom:18px;
+    }
+
+    .modal__title1 {
+        font-size: 24px;
+        font-weight:500;
+        line-height:1;
+        margin-bottom:10px;
+    }
+
+    .modal__title2 {
+        display:inline-block;
+        font-size: 24px;
+        font-weight:500;
+        line-height:1;
+    }
+
+    #close-nonmember-modal {
+        width : 100%;
+        padding : 15px 0 10px;
+        text-align : right;
+    }
+
+    .modal__close__button-pc {
+        margin-right:30px;        
+        cursor:pointer;
+        display:inline-block;
+    }
+
+    .modal__close__button-mo {
+        display:none;
+    }
+
+    .signup-benefit__wrapper {
+        display:flex;
+        flex-direction: column;
+        width:100%;
+        padding: 50px 50px;
+        margin:0;        
+    }
+
+    .signup-benefit__text {
+        margin-top: 10px;
+    }
+
+    .signup-benefit__text * {
+        padding:0;
+        margin:0;
+    }
+
+    .login__notice {
+        display: flex;
+        justify-content:center;
+        margin-bottom:20px;
+    }
+
+    .login__notice p {
+        color: #999999;
+        font-size: 13px;       
+    }
+
+    .modal-button__wrapper {    
+        display:flex;
+        flex-direction:column;
+        padding:0 50px;
+    }
+    
+    .modal-main__button {
+        display:flex;
+        flex-direction:column;
+        width:100%;
+    }
+
+    .modal-main__button-item {
+        height:50px;
+        width:100%;
+        display:flex;
+        align-items:center;
+        justify-content:center;        
+        color:white;
+        font-size:14px;
+        font-weight:400 !important;
+        margin-bottom:12px;
+    }
+
+    .modal-sub__button {    
+        display:flex;
+        justify-content:center;
+        align-items:center;
+    }
+
+    .modal-sub__button-item {    
+        color: #757575;
+        font-size: 13px;
+        cursor:pointer;
+        background-color:white;
+        border:none;
+        font-weight:400 !important;
+        line-height:1.4em;
+    }
+
+    .modal-sub__button .diveder-line {
+        width: 1px;
+        height: 12px;
+        margin: 0 16px;
+        border-right:1px solid #E5E5E5;
+        display:inline-block;
+    }
+
+    @media screen and (max-width: 768px) {
+        #close-nonmember-modal {
+            padding: 0 0 18px;
+            text-align:center;
+        }
+
+        .modal__content {
+            position:absolute;
+            bottom:0;
+            border-radius: 12px 12px 0 0;
+            width: 100%;
+            height: unset;
+            padding-bottom:40px;
+        }
+
+        .modal__close__button-pc {
+            display:none;
+        }
+
+        .modal__close__button-mo {
+            display:inline-block;
+            width:52px;
+        }
+
+        .modal__sub-title {
+            font-size:16px;
+            padding-top:0px;
+        }
+
+        .modal__title1 {
+            font-size:20px;            
+        }
+        
+        .modal__title2 {
+            font-size:20px;
+            margin-bottom:30px;
+        }
+        
+        .signup-benefit__wrapper {
+            padding: 0 20px 30px;
+        }
+
+        .benefit__item p {
+            font-size:12px;
+        }
+
+        .benefit__item img {
+            width:27vw;
+        }
+        
+        .modal-button__wrapper {
+            padding: 0 20px;
+        }
+
+        .login__notice p {
+            font-size:12px;
+        }
+
+        .login__notice {
+            margin-top:4px;
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const modal = document.getElementById('nonmember-login-prompt-modal');
+        const openBtn = document.querySelector('.nonmember-purchase__button');
+        const closeBtn = document.querySelector('#close-nonmember-modal .modal__close__button-pc');
+
+        // 위임 방식으로 버튼 클릭 이벤트 처리
+        document.addEventListener('click', function (e) {
+            // 버튼을 클릭했을 때만 실행 (버튼이 동적으로 생성되어도 OK!)
+            if (e.target.closest('.nonmember-purchase__button')) {
+                e.preventDefault();
+                modal.style.display = 'flex';
+            }
+
+            // 모달 바깥쪽 클릭 시 닫기
+            if (e.target === modal) {
+                modal.style.display = 'none';   
+            }
+        });
+
+        // 닫기 버튼은 한 번만 바인딩해도 OK
+        if (closeBtn) {
+            closeBtn.addEventListener('click', function () {
+            modal.style.display = 'none';
+            });
+        }
+    });
+
+    // 라인 회원가입 성공 시 장바구니로 리다이렉트
+    window.addEventListener('DOMContentLoaded', function() {
+        const linkElement = document.querySelector('.socialplus-login-button-link');
+        if (linkElement) {
+            let href = linkElement.getAttribute('href');
+            href = href.replace(/success_callback_url=[^&]+/, 'success_callback_url=https%3A%2F%2Fandar-jp.com%2Fcart');
+            linkElement.setAttribute('href', href);
+        }
+    });
+
+    //스크롤 시 닫기게 (MO)
+    document.addEventListener('DOMContentLoaded', function () {
+        const modal = document.getElementById('nonmember-login-prompt-modal');
+        const modalContent = modal.querySelector('.modal__content');
+        const closeBar = document.getElementById('close-nonmember-modal');
+    
+        let startY = 0;
+        let endY = 0;
+        const threshold = 50;
+    
+        if (closeBar) {
+            closeBar.addEventListener('touchstart', (e) => {
+                startY = e.touches[0].clientY;
+                modalContent.style.transition = 'none'; 
+            });
+    
+            closeBar.addEventListener('touchmove', (e) => {
+                endY = e.touches[0].clientY;
+                const delta = endY - startY;
+                if (delta > 0) {
+                    modalContent.style.transform = `translateY(${delta}px)`;
+                }
+            });
+    
+            closeBar.addEventListener('touchend', () => {
+                const delta = endY - startY;
+                if (delta > threshold) {
+                    // 슬라이드 아래로
+                    modalContent.style.transition = 'transform 0.5s ease';
+                    modalContent.style.transform = `translateY(100%)`;
+                    setTimeout(() => {
+                        modal.style.display = 'none';
+                        modalContent.style.transform = 'translateY(0)';
+                    }, 300);
+                } else {
+                    // 원위치
+                    modalContent.style.transition = 'transform 0.2s ease';
+                    modalContent.style.transform = 'translateY(0)';
+                }
+            });
+        }
+    });
+</script>

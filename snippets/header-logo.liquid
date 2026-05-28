@@ -1,0 +1,66 @@
+{%- if request.page_type == 'index'
+  and section.settings.enable_transparent
+  and section.settings.logo_transparent != blank
+-%}
+  {%- assign header_transparent_logo_css = ' header-logo--transparent' -%}
+  {%- capture logo_transparent -%}
+    <img srcset="{{ section.settings.logo_transparent | image_url: width: section.settings.logo_width }}, {{ section.settings.logo_transparent | image_url: width: image_size_2x }} 2x" src="{{ section.settings.logo | image_url: width: 400 }}" loading="lazy" class="header__logo-img logo logo--transparent" width="{{ section.settings.logo_transparent.width }}" height="{{ section.settings.logo_transparent.height }}" alt="{{ section.settings.logo_transparent.alt | default: shop.name | escape }}">
+  {%- endcapture -%}
+{%- endif -%}
+<div class="header-logo {{ header_transparent_logo_css }}">
+  {%- if request.page_type == 'index' -%}
+    <h1 class="header__heading m-zero wb-break-word visually-hidden">
+      {{ section.settings.logo.alt | default: shop.name | escape }}
+    </h1>
+  {%- endif -%}
+  <a
+    href="{{ routes.root_url }}"
+    aria-label="{{ section.settings.logo.alt | default: shop.name | escape }}"
+    class="renewal-logo header__logo-link m-zero js-header-logo-link d-block h4 p-relative wb-break-word"
+  >
+    {%- if section.settings.logo != blank -%}
+      {%- assign image_size_2x = section.settings.logo_width | times: 2 | at_most: 5760 -%}
+      <img
+        srcset="{{ section.settings.logo | image_url: width: section.settings.logo_width }}, {{ section.settings.logo | image_url: width: image_size_2x }} 2x"
+        src="{{ section.settings.logo | image_url: width: 400 }}"
+        loading="lazy"
+        class="header__logo-img logo__main-logo logo"
+        width="{{ section.settings.logo.width }}"
+        height="{{ section.settings.logo.height }}"
+        alt="{{ section.settings.logo.alt | default: shop.name | escape }}"
+      >
+      {{ logo_transparent }}
+    {%- else -%}
+      <span class="header__heading m-zero wb-break-word">{{ shop.name }}</span>
+    {%- endif -%}
+  </a>
+  <a
+    href="{{ routes.root_url }}"
+    class="typo-logo header__logo-link m-zero js-header-logo-link d-block h4 p-relative wb-break-word"
+  >
+    <img src="https://cdn.shopify.com/s/files/1/0626/1057/1510/files/logo.svg?v=1676483181" alt="andar-logo">
+  </a>
+</div>
+
+<style>
+  /* 240619 모바일 스크롤에 따라 헤더 로고 이미지 변경 */
+  @media screen and (max-width: 1024px) {
+      /* .header-logo a img { display: none; } */
+     /* .header-logo a {display: block; margin: 0 auto; width: 58px; height: 40px; background-image: url("https://cdn.shopify.com/s/files/1/0626/1057/1510/files/mo_header_logo_black.svg?v=1718766683"); background-size: 58px auto; background-position: center; background-repeat: no-repeat;} */
+     /* .header-wrapper.fixed .header-logo a { width: 80px; height: 24px; background-image: url("https://cdn.shopify.com/s/files/1/0626/1057/1510/files/logo.svg?v=1676483181"); background-size: 80px auto; } */
+   }
+</style>
+
+<script>
+  /* 240619 헤더 스크롤 인식 */
+  const header = document.querySelector('.shopify-section.header-wrapper');
+  const headerHeight = header.getBoundingClientRect().height;
+
+  document.addEventListener('scroll', () => {
+    if (window.scrollY > headerHeight) {
+      header.classList.add('fixed');
+    } else {
+      header.classList.remove('fixed');
+    }
+  });
+</script>

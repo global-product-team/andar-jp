@@ -1,0 +1,172 @@
+:root {
+  /* ============== design system token START ============== */
+  /* color */
+  --color-black: #0F0F10;
+  --color-white: #ffffff;
+  --color-point: #C86733; 
+  --color-accent: #8E1F29;
+
+  --color-text-muted:   #93969D;
+  --color-text-light:   #76787E;
+  --color-text-medium:  #5B5D63;
+  --color-text-point:  #8E1F29;
+
+  --color-bg-surface:  #F9FAFB;
+  --color-bg-light:  #F2F4F6;
+  --color-bg-medium: #E8EAED;
+  --color-bg-dimmed:  rgba(0, 0, 0, 0.5);
+
+  --color-border-muted: #E8EAED;
+  --color-border-light: #D9DBE0;
+  --color-border-medium: #C8CBD2;
+  --color-border-strong: #76787E;
+
+
+
+
+  /* font family */
+  --font-family-default: "Gilroy", "NotoSansJP", -apple-system, BlinkMacSystemFont, sans-serif !important;
+
+
+  /* font letter-spacing */
+  --font-ls-0: 0; 
+  --font-ls-05: 0.05em; 
+  --font-ls-15: 0.15em;
+
+  /* font line-height */
+  --font-lh-1: 1;
+  --font-lh-2: 1.2;
+  --font-lh-3: 1.3;
+  --font-lh-4: 1.4;
+  --font-lh-5: 1.5;
+  
+
+  /* font weight */
+  --font-normal: 400;
+  --font-strong: 500; 
+
+  /* font */
+  --font-d1-size: var(--vw32_1400);
+  --font-d1-px-size: 32px;
+
+  --font-h1-size: var(--vw28_1400);
+  --font-h1-px-size: 28px;
+  --font-h2-size: var(--vw24_1400);
+  --font-h2-px-size: 24px;
+
+  --font-b1-size: var(--vw20_1400);
+  --font-b1-px-size: 20px;
+  --font-b2-size: var(--vw16_1400);
+  --font-b2-px-size: 16px;
+  --font-b3-size: var(--vw15_1400);
+  --font-b3-px-size: 15px;
+  --font-b4-size: var(--vw14_1400);
+  --font-b4-px-size: 14px;
+
+
+  --font-caption-size: var(--vw12_1400);
+  --font-caption-px-size: 12px;
+}
+
+
+@media (max-width: 768px){
+  :root {
+    /* font 반응형 MO */
+    --font-d1-size: var(--vw24_360);
+    --font-d1-px-size: 24px;
+
+    --font-h1-size: var(--vw20_360);
+    --font-h1-px-size: 20px;
+    --font-h2-size: var(--vw18_360);
+    --font-h2-px-size: 18px;
+  
+    --font-b1-size: var(--vw16_360);
+    --font-b1-px-size: 16px;
+    --font-b2-size: var(--vw15_360);
+    --font-b2-px-size: 15px;
+    --font-b3-size: var(--vw14_360);
+    --font-b3-px-size: 14px;
+    --font-b4-size: var(--vw13_360);
+    --font-b4-px-size: 13px;
+
+    --font-caption-size: var(--vw11_360);
+    --font-caption-px-size: 11px;
+  }
+}
+/* ============== design system token END ============== */
+
+/* ============== 사용 프리셋 START ============== */
+:root {
+  --font-d1: var(--font-strong) var(--font-d1-size)/var(--font-lh-3) var(--font-family-default); /* 32 ||||||| 24 */
+  --font-d1-px: var(--font-strong) var(--font-d1-px-size)/var(--font-lh-3) var(--font-family-default); /* 32 ||||||| 24 */
+
+  --font-h1: var(--font-normal) var(--font-h1-size)/var(--font-lh-3) var(--font-family-default); /* 28 ||||||| 20 */
+  --font-h1-px: var(--font-normal) var(--font-h1-px-size)/var(--font-lh-3) var(--font-family-default); /* 28 ||||||| 20 */
+  --font-h2: var(--font-normal) var(--font-h2-size)/var(--font-lh-3) var(--font-family-default); /* 24 ||||||| 18  */
+  --font-h2-px: var(--font-normal) var(--font-h2-px-size)/var(--font-lh-3) var(--font-family-default); /* 24 ||||||| 18  */
+  --font-h2-strong: var(--font-strong) var(--font-h2-size)/var(--font-lh-3) var(--font-family-default); /* 24 ||||||| 18  */
+  --font-h2-strong-px: var(--font-strong) var(--font-h2-px-size)/var(--font-lh-3) var(--font-family-default); /* 24 ||||||| 18  */
+
+
+  --font-b1: var(--font-normal) var(--font-b1-size)/var(--font-lh-3) var(--font-family-default); /* 20 ||||||| 16  */
+  --font-b1-px: var(--font-normal) var(--font-b1-px-size)/var(--font-lh-3) var(--font-family-default); /* 20 ||||||| 16  */
+  --font-b1-strong: var(--font-strong) var(--font-b1-size)/var(--font-lh-3) var(--font-family-default); /* 20 ||||||| 16  */
+  --font-b1-strong-px: var(--font-strong) var(--font-b1-px-size)/var(--font-lh-3) var(--font-family-default); /* 20 ||||||| 16  */
+
+  --font-b2: var(--font-normal) var(--font-b2-size)/var(--font-lh-3) var(--font-family-default); /* 16 ||||||| 15  */
+  --font-b2-px: var(--font-normal) var(--font-b2-px-size)/var(--font-lh-3) var(--font-family-default); /* 16 ||||||| 15  */
+  --font-b2-strong: var(--font-strong) var(--font-b2-size)/var(--font-lh-3) var(--font-family-default); /* 16 ||||||| 15  */
+  --font-b2-strong-px: var(--font-strong) var(--font-b2-px-size)/var(--font-lh-3) var(--font-family-default); /* 16 ||||||| 15  */
+
+  --font-b3: var(--font-normal) var(--font-b3-size)/var(--font-lh-3) var(--font-family-default); /* 15 ||||||| 14 */
+  --font-b3-px: var(--font-normal) var(--font-b3-px-size)/var(--font-lh-3) var(--font-family-default); /* 15 ||||||| 14 */
+  --font-b3-strong: var(--font-strong) var(--font-b3-size)/var(--font-lh-3) var(--font-family-default); /* 15 ||||||| 14 */
+  --font-b3-strong-px: var(--font-strong) var(--font-b3-px-size)/var(--font-lh-3) var(--font-family-default); /* 15 ||||||| 14 */
+
+  --font-b4: var(--font-normal) var(--font-b4-size)/var(--font-lh-3) var(--font-family-default); /* 14 ||||||| 13 */
+  --font-b4-px: var(--font-normal) var(--font-b4-px-size)/var(--font-lh-3) var(--font-family-default); /* 14 ||||||| 13 */
+  --font-b4-strong: var(--font-strong) var(--font-b4-size)/var(--font-lh-3) var(--font-family-default); /* 14 ||||||| 13 */
+  --font-b4-strong-px: var(--font-strong) var(--font-b4-px-size)/var(--font-lh-3) var(--font-family-default); /* 14 ||||||| 13 */
+
+
+  --font-caption: var(--font-normal) var(--font-caption-size)/var(--font-lh-3) var(--font-family-default); /* 12 ||||||| 11 */
+  --font-caption-px: var(--font-normal) var(--font-caption-px-size)/var(--font-lh-3) var(--font-family-default); /* 12 ||||||| 11 */
+}
+
+/* body 추가한 이유 : header,footer에도 적용하려고 */
+#main .font-d1, #main .font-d1 span, body .font-d1  { font: var(--font-d1); letter-spacing: var(--font-ls-0); }
+#main .font-d1-px, #main .font-d1-px span, body .font-d1-px{ font: var(--font-d1-px); letter-spacing: var(--font-ls-0); }
+
+#main .font-h1, #main .font-h1 span, body .font-h1  { font: var(--font-h1); letter-spacing: var(--font-ls-0); }
+#main .font-h1-px, #main .font-h1-px span, body .font-h1-px{ font: var(--font-h1-px); letter-spacing: var(--font-ls-0); }
+#main .font-h2, #main .font-h2 span, body .font-h2{ font: var(--font-h2); letter-spacing: var(--font-ls-0); }
+#main .font-h2-px, #main .font-h2-px span, body .font-h2-px{ font: var(--font-h2-px); letter-spacing: var(--font-ls-0); }
+#main .font-h2-strong, #main .font-h2-strong span, body .font-h2-strong{ font: var(--font-h2-strong); letter-spacing: var(--font-ls-0); }
+#main .font-h2-strong-px, #main .font-h2-strong-px span, body .font-h2-strong-px{ font: var(--font-h2-strong-px); letter-spacing: var(--font-ls-0); }
+
+
+#main .font-b1, #main .font-b1 span, body .font-b1 { font: var(--font-b1); letter-spacing: var(--font-ls-0); }
+#main .font-b1-px, #main .font-b1-px span, body .font-b1-px { font: var(--font-b1-px); letter-spacing: var(--font-ls-0); }
+#main .font-b1-strong, #main .font-b1-strong span, body .font-b1-strong { font: var(--font-b1-strong); letter-spacing: var(--font-ls-0); }
+#main .font-b1-strong-px, #main .font-b1-strong-px span, body .font-b1-strong-px { font: var(--font-b1-strong-px); letter-spacing: var(--font-ls-0); }
+
+#main .font-b2, #main .font-b2 span, body .font-b2 { font: var(--font-b2); letter-spacing: var(--font-ls-0); }
+#main .font-b2-px, #main .font-b2-px span, body .font-b2-px { font: var(--font-b2-px); letter-spacing: var(--font-ls-0); }
+#main .font-b2-strong, #main .font-b2-strong span, body .font-b2-strong { font: var(--font-b2-strong); letter-spacing: var(--font-ls-0); }
+#main .font-b2-strong-px, #main .font-b2-strong-px span, body .font-b2-strong-px { font: var(--font-b2-strong-px); letter-spacing: var(--font-ls-0); }
+
+#main .font-b3, #main .font-b3 span, body .font-b3 { font: var(--font-b3); letter-spacing: var(--font-ls-0); }
+#main .font-b3-px, #main .font-b3-px span, body .font-b3-px { font: var(--font-b3-px); letter-spacing: var(--font-ls-0); }
+#main .font-b3-strong, #main .font-b3-strong span, body .font-b3-strong { font: var(--font-b3-strong); letter-spacing: var(--font-ls-0); }
+#main .font-b3-strong-px, #main .font-b3-strong-px span, body .font-b3-strong-px { font: var(--font-b3-strong-px); letter-spacing: var(--font-ls-0); }
+
+#main .font-b4, #main .font-b4 span, body .font-b4 { font: var(--font-b4); letter-spacing: var(--font-ls-0); }
+#main .font-b4-px, #main .font-b4-px span, body .font-b4-px { font: var(--font-b4-px); letter-spacing: var(--font-ls-0); }
+#main .font-b4-strong, #main .font-b4-strong span, body .font-b4-strong { font: var(--font-b4-strong); letter-spacing: var(--font-ls-0); }
+#main .font-b4-strong-px, #main .font-b4-strong-px span, body .font-b4-strong-px { font: var(--font-b4-strong-px); letter-spacing: var(--font-ls-0); }
+
+
+#main .font-caption, #main .font-caption span, body .font-caption { font: var(--font-caption); letter-spacing: var(--font-ls-0); }
+#main .font-caption-px, #main .font-caption-px span, body .font-caption-px { font: var(--font-caption-px); letter-spacing: var(--font-ls-0); }
+
+

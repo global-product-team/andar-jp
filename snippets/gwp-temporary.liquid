@@ -1,0 +1,238 @@
+{% if cart != empty %}
+<button type="button" class="gwp-toggle-btn">
+  <div class="gwp-condition-msg">
+    <p>
+      <img
+        class="gift-icon"
+        src="https://cdn.shopify.com/s/files/1/0626/1057/1510/files/featured_seasonal_and_gifts.svg?v=1750841569"
+        alt="Select your free gift"
+      >
+      更に<span class="gwp-amount highlight">円</span>お買い上げいただくと、
+    </p>
+    <p>
+      <span class="gwp-tier-label highlight">【[GIFT] シグネチャーロゴクルーソックス】</span>
+      <span class="gwp-label2">を無料贈呈！</span>
+    </p>
+  </div>
+
+  <p class="gwp-receive-text">
+    <img
+      class="gift-icon"
+      src="https://cdn.shopify.com/s/files/1/0626/1057/1510/files/featured_seasonal_and_gifts.svg?v=1750841569"
+      alt="Select your free gift"
+    >
+    <span class="highlight">ギフトを自動でプレゼント！</span>
+  </p>
+
+  <p class="notice-text">
+    ※最終決済金額が条件を満たす場合、注文書に自動追加され同梱発送されます。
+  </p>
+</button>
+{% endif %}
+
+<script>
+  function updateGwpToggleButton(totalYen) {
+    const toggleBtn = document.querySelector('.gwp-toggle-btn');
+    const conditionMsg = document.querySelector('.gwp-condition-msg');
+    const amountSpans = document.querySelectorAll('.gwp-amount');
+    const receiveEl = document.querySelector('.gwp-receive-text');
+    const receiveText = document.querySelector('.gwp-receive-text span');
+
+    if (!toggleBtn || !conditionMsg || !receiveEl || !receiveText) return;
+
+    if (totalYen === 0) {
+      toggleBtn.style.display = 'none';
+      return;
+    }
+
+    toggleBtn.style.display = 'flex';
+
+    if (totalYen >= 14000) {
+      conditionMsg.style.display = 'none';
+      receiveEl.style.display = 'flex';
+      receiveText.textContent = 'ギフトを自動でプレゼント！';
+      return;
+    }
+
+    const remain = 14000 - totalYen;
+
+    amountSpans.forEach(span => {
+      span.textContent = `${remain.toLocaleString()}円`;
+    });
+
+    conditionMsg.style.display = 'flex';
+    receiveEl.style.display = 'none';
+  }
+
+  function fetchCartAndUpdateGwpToggleButton() {
+    fetch('/cart.js')
+      .then(res => res.json())
+      .then(cart => {
+        const totalYen = Math.round(cart.items_subtotal_price / 100);
+        updateGwpToggleButton(totalYen);
+      })
+      .catch(err => {
+        console.error('[GWP] cart fetch failed:', err);
+      });
+  }
+
+  document.addEventListener('DOMContentLoaded', fetchCartAndUpdateGwpToggleButton);
+
+  (function interceptCartRequests() {
+    const originalFetch = window.fetch;
+
+    window.fetch = async function (...args) {
+      const response = await originalFetch.apply(this, args);
+
+      try {
+        const url = args[0];
+
+        if (
+          typeof url === 'string' &&
+          (
+            url.includes('/cart/add') ||
+            url.includes('/cart/change') ||
+            url.includes('/cart/update') ||
+            url.includes('/cart/clear')
+          )
+        ) {
+          fetchCartAndUpdateGwpToggleButton();
+        }
+      } catch (e) {
+        console.error('[GWP] cart intercept error', e);
+      }
+
+      return response;
+    };
+  })();
+</script>
+
+<style>
+  .gwp-toggle-btn {
+    background: #faf0eb;
+    border: none !important;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5px;
+    padding: 10px 0;
+    cursor: pointer;
+  }
+
+  .gwp-toggle-btn .gwp-condition-msg {
+    color: #212326;
+    font-size: 15px;
+    font-weight: 400 !important;
+    line-height: 21px;
+    margin: 0 !important;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .gwp-toggle-btn .gift-icon {
+    width: 24px;
+    height: 24px;
+    margin-right: 8px;
+  }
+
+  .gwp-toggle-btn .gwp-condition-msg p {
+    font-size: 15px;
+    margin: 0 !important;
+    line-height: 21px;
+    display: inline-block;
+    align-items: center;
+    white-space: nowrap;
+  }
+
+  .gwp-toggle-btn .notice-text {
+    color: #777777;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 19.6px;
+    margin: 0 !important;
+  }
+
+  .gwp-toggle-btn .gwp-condition-msg .gwp-label2 {
+    font-size: 15px;
+    margin: 0 !important;
+    line-height: 21px;
+  }
+
+  .gwp-toggle-btn .gwp-condition-msg .highlight {
+    font-size: 15px;
+    color: #E55427;
+    font-weight: 600;
+    line-height: 21px;
+  }
+
+  .gwp-toggle-btn .gwp-condition-msg:has(.gwp-tier-label.highlight) p {
+    display: flex;
+    justify-content: center;
+  }
+
+  .gwp-toggle-btn .gwp-receive-text {
+    color: #E55427;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 21px;
+    margin: 0 !important;
+    display: none;
+    align-items: center;
+  }
+
+  @media screen and (max-width: 768px) {
+    .gwp-toggle-btn {
+      height: unset;
+      padding: 8px 5px 12px;
+      margin-top: 8px;
+      gap: 6px;
+    }
+
+    .gwp-toggle-btn .gwp-condition-msg {
+      font-size: 13px;
+      line-height: 15px;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .gwp-toggle-btn .gwp-condition-msg:has(.gwp-tier-label.highlight) p {
+      display: block;
+    }
+
+    .gwp-toggle-btn .gwp-condition-msg p {
+      font-size: 13px;
+      line-height: 13px;
+      display: unset;
+      white-space: normal;
+    }
+
+    .gwp-toggle-btn .notice-text {
+      font-size: 10px;
+      line-height: 10px;
+    }
+
+    .gwp-toggle-btn .gwp-condition-msg .gwp-label2 {
+      font-size: 13px;
+      line-height: 13px;
+    }
+
+    .gwp-toggle-btn .gwp-condition-msg .highlight {
+      font-size: 13px;
+      line-height: 13px;
+    }
+
+    .gwp-toggle-btn .gwp-receive-text {
+      font-size: 13px;
+      line-height: 13px;
+    }
+
+    .gwp-toggle-btn .gift-icon {
+      width: 20px;
+      height: 20px;
+      margin-right: 2px;
+    }
+  }
+</style>

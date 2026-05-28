@@ -1,0 +1,806 @@
+
+{% if section.settings.section_id.size > 0 %}
+  <!-- PageFlyGlobalSection -->
+  {% render 'pagefly-main-js' %}
+  {% render 'pagefly-main-css' %}
+  {% include section.settings.section_id %}
+{% else %}
+  
+    {% if request.design_mode %}
+      <style>.pf-ph{font-size:14px!important;background:#fafafa;padding:20px;text-align:center;border:1px solid #f0f0f0;border-radius:4px;margin:15px}.pf-ph span{display:block;background:#e6f7ff;padding:8px 15px;border:1px solid #91d5ff}</style>
+      <div class="pf-ph">
+        <h3>PageFly Section</h3>
+        <span>No section selected. Please select your section from the list</span>
+      </div>
+    {% endif %}
+  
+{% endif %}
+
+{% schema %}
+{
+  "name": "PageFly Section",
+  "settings": [
+    {
+      "id": "section_id",
+      "type": "select",
+      "label": "Sections",
+      "options": [
+        {
+          "label": "Select section",
+          "value": ""
+        },
+        {
+          "label": "Accodion template[to be delete]",
+          "value": "pf-e6a2bdfe"
+        },
+        {
+          "label": "Section Special",
+          "value": "pf-13e832f3"
+        },
+        {
+          "label": "컬러 영역 포함 섹션",
+          "value": "pf-e56b3361"
+        },
+        {
+          "label": "Men's Cata Banner",
+          "value": "pf-9ed2f520"
+        },
+        {
+          "label": "브라탑",
+          "value": "pf-4c5ee609"
+        },
+        {
+          "label": "올데이 브라탑",
+          "value": "pf-02a095bb"
+        },
+        {
+          "label": "브라패드",
+          "value": "pf-29d2bc5b"
+        },
+        {
+          "label": "브/실 올데이핏 crm 단서조항",
+          "value": "pf-69966a9d"
+        },
+        {
+          "label": "vip 올데이핏 crm 단서조항",
+          "value": "pf-77e5d6f2"
+        },
+        {
+          "label": "웥턱",
+          "value": "pf-45b4b632"
+        },
+        {
+          "label": "원턱 컬러",
+          "value": "pf-5537cf01"
+        },
+        {
+          "label": "에어리윈 맥와",
+          "value": "pf-fc41e480"
+        },
+        {
+          "label": "리브드 니트 랩스타일 롱슬리브",
+          "value": "pf-e3a7994a"
+        },
+        {
+          "label": "신초우 캠페인 - 우먼즈 신년 속옷 단서조항",
+          "value": "pf-563700e1"
+        },
+        {
+          "label": "신초우 캠페인 - 우먼즈 신년 출근복 단서조항",
+          "value": "pf-d43ac95c"
+        },
+        {
+          "label": "신초우 캠페인 - 우먼즈 신년 운동복 단서조항",
+          "value": "pf-335278e2"
+        },
+        {
+          "label": "상시용 브릿지 타이머",
+          "value": "pf-b2991faf"
+        },
+        {
+          "label": "신초우 캠페인 - 성인의 날 단서조항",
+          "value": "pf-4eb540e8"
+        },
+        {
+          "label": "신초우 캠페인 - 브라&피치탑 하키쿠라베 단서조항",
+          "value": "pf-aca46488"
+        },
+        {
+          "label": "신초우 캠페인 - 주말 GWP 단서조항",
+          "value": "pf-f56f4461"
+        },
+        {
+          "label": "마무 타이머",
+          "value": "pf-c5f507ed"
+        },
+        {
+          "label": "연말연시 - 맨즈 단서조항",
+          "value": "pf-ef81aa34"
+        },
+        {
+          "label": "쿠폰",
+          "value": "pf-ac276f9e"
+        },
+        {
+          "label": "연말연시 이벤트 영역",
+          "value": "pf-642ee3a3"
+        },
+        {
+          "label": "연말연시 라인 섹션",
+          "value": "pf-3c53564c"
+        },
+        {
+          "label": "기모 레깅스 얼리버드 단서조항",
+          "value": "pf-b2fb89aa"
+        },
+        {
+          "label": "쿠폰 혜택",
+          "value": "pf-f8ef025a"
+        },
+        {
+          "label": "쿠폰 영역",
+          "value": "pf-afa817f8"
+        },
+        {
+          "label": "연말연시 - 후쿠부쿠로 단서조항",
+          "value": "pf-654a8942"
+        },
+        {
+          "label": "고호비 GWP 영역",
+          "value": "pf-81e4b2f3"
+        },
+        {
+          "label": "고호비 맨즈 단서조항 영역",
+          "value": "pf-f9d436e5"
+        },
+        {
+          "label": "고호비 단서조항 영역",
+          "value": "pf-ae477c7f"
+        },
+        {
+          "label": "쿠폰 ",
+          "value": "pf-d14c24ec"
+        },
+        {
+          "label": "랭킹배너",
+          "value": "pf-71b1c6bc"
+        },
+        {
+          "label": "쿠폰 영역",
+          "value": "pf-e3824d0e"
+        },
+        {
+          "label": "유로센스 기모",
+          "value": "pf-25c73fd0"
+        },
+        {
+          "label": "에어리윈 기모 맥시",
+          "value": "pf-c36dd8e9"
+        },
+        {
+          "label": "맨즈 사이즈 템플릿",
+          "value": "pf-38f08fc7"
+        },
+        {
+          "label": "맨즈 컬러 템플릿",
+          "value": "pf-a10a6443"
+        },
+        {
+          "label": "12/6 심리스",
+          "value": "pf-c3a540f4"
+        },
+        {
+          "label": "신규 슬라이드",
+          "value": "pf-e1a3d79f"
+        },
+        {
+          "label": "에어웜 지니",
+          "value": "pf-815f8c82"
+        },
+        {
+          "label": "기모 샤론 부츠컷",
+          "value": "pf-447ed01e"
+        },
+        {
+          "label": "올데이핏 팬티",
+          "value": "pf-ec773172"
+        },
+        {
+          "label": "컬러 영역",
+          "value": "pf-86d1b5e4"
+        },
+        {
+          "label": "블랙 프라이데이 주말 쿠폰 추가",
+          "value": "pf-86fd4090"
+        },
+        {
+          "label": "릴레어 기모 스트링 포켓 레깅스",
+          "value": "pf-2d8b2f9a"
+        },
+        {
+          "label": "에어데님 와이드",
+          "value": "pf-35c767c0"
+        },
+        {
+          "label": "에어데님 부츠컷",
+          "value": "pf-e309ba4e"
+        },
+        {
+          "label": "에어리핏 스탠다드핏 롱슬리브 맨즈 인포",
+          "value": "pf-2a430e15"
+        },
+        {
+          "label": "에어리핏 스탠다드핏 롱슬리브 맨즈 사이즈",
+          "value": "pf-b74d6e77"
+        },
+        {
+          "label": "에어리핏 스탠다드핏 롱슬리브 우먼즈",
+          "value": "pf-7a90bde2"
+        },
+        {
+          "label": "어반액티브 맨즈 슬랙스 (일반/6포켓) 인포",
+          "value": "pf-48c8fc2b"
+        },
+        {
+          "label": "어반액티브 맨즈 슬랙스 (일반/6포켓) 스탭코디",
+          "value": "pf-2cfef18b"
+        },
+        {
+          "label": "어반액티브 맨즈 슬랙스 (일반/6포켓) 사이즈",
+          "value": "pf-4bb194dd"
+        },
+        {
+          "label": "어반액티브 우먼즈",
+          "value": "pf-612a2228"
+        },
+        {
+          "label": "에어윈드 맨즈 조거팬츠 사이즈",
+          "value": "pf-e9f6fb50"
+        },
+        {
+          "label": "에어윈드 맨즈 조거팬츠 스탭코디",
+          "value": "pf-b1914614"
+        },
+        {
+          "label": "에어윈드 맨즈 조거팬츠 인포",
+          "value": "pf-0cccc354"
+        },
+        {
+          "label": "에어윈드 조거팬츠 우먼즈",
+          "value": "pf-ce113fbf"
+        },
+        {
+          "label": "마일드무스 맨즈 셋업 사이즈",
+          "value": "pf-356441b7"
+        },
+        {
+          "label": "마일드무스 맨즈 릴렉스핏 맨투맨 info",
+          "value": "pf-49c98735"
+        },
+        {
+          "label": "마일드무스 맨즈 릴렉스핏 맨투맨 size",
+          "value": "pf-44a51c31"
+        },
+        {
+          "label": "에어리핏 기모 카라 집업",
+          "value": "pf-0b5b9584"
+        },
+        {
+          "label": "에어리윈 기모 맥시 와이드 레깅스",
+          "value": "pf-cf0b9222"
+        },
+        {
+          "label": "마일드무스 맨즈 와이드 팬츠 상품착용사진",
+          "value": "pf-6175bd46"
+        },
+        {
+          "label": "마일드무스 맨즈 와이드 팬츠 컬러",
+          "value": "pf-04487c62"
+        },
+        {
+          "label": "마일드무스 맨즈 와이드 팬츠 사이즈",
+          "value": "pf-52a883bf"
+        },
+        {
+          "label": "마일드무스 맨즈 와이드 팬츠 인포",
+          "value": "pf-16ca6fed"
+        },
+        {
+          "label": "마일드무스 맨즈 와이드 팬츠 스탭코티",
+          "value": "pf-e9703dcd"
+        },
+        {
+          "label": "우먼즈 마일드무스 와이드 팬츠",
+          "value": "pf-46c00466"
+        },
+        {
+          "label": "에어리핏 약기모 슬림핏",
+          "value": "pf-bbf80a93"
+        },
+        {
+          "label": "맨즈 드로즈 사이즈",
+          "value": "pf-1ee3c183"
+        },
+        {
+          "label": "에어리핏 맨즈 약기모 폴로 롱슬리브 info",
+          "value": "pf-9f879e00"
+        },
+        {
+          "label": "에어리핏 맨즈 약기모 폴로 롱슬리브 size",
+          "value": "pf-ace47a0c"
+        },
+        {
+          "label": "에어리핏 맨즈 약기모 폴로 롱슬리브 color",
+          "value": "pf-dbed446a"
+        },
+        {
+          "label": "어반액티브 맨즈 약기모 슬랙스 info",
+          "value": "pf-418460f2"
+        },
+        {
+          "label": "어반액티브 맨즈 약기모 슬랙스 size",
+          "value": "pf-6a72e4bf"
+        },
+        {
+          "label": "어반액티브 맨즈 약기모 슬랙스 color",
+          "value": "pf-b6acb9b2"
+        },
+        {
+          "label": "어반액티브 맨즈 약기모 슬랙스 스태프 코디",
+          "value": "pf-1faa44d2"
+        },
+        {
+          "label": "맨즈 클래식 삭스",
+          "value": "pf-7a862985"
+        },
+        {
+          "label": "기모 세미 와이드 카고 상품착용사진",
+          "value": "pf-d72d8190"
+        },
+        {
+          "label": "에어리윈 기모 맥시 와이드 레깅스",
+          "value": "pf-f1fff213"
+        },
+        {
+          "label": "드림컴포트 셋업 상품착용사진",
+          "value": "pf-441905a1"
+        },
+        {
+          "label": "상품착용사진 슬라이드",
+          "value": "pf-9398bade"
+        },
+        {
+          "label": "AI 네이티브컷 - 맨즈 마무 와이드팬츠+집업",
+          "value": "pf-0b27ae6d"
+        },
+        {
+          "label": "AI 네이티브컷 - 맨즈 마무 와이드팬츠+맨투맨",
+          "value": "pf-1c2f98a8"
+        },
+        {
+          "label": "AI 네이티브컷 - 폴로 셔츠/슬랙스",
+          "value": "pf-91f67a4c"
+        },
+        {
+          "label": "뉴 에어리핏 롱슬리브",
+          "value": "pf-5809596f"
+        },
+        {
+          "label": "폴로 롱 + 슬랙스 스태프",
+          "value": "pf-f1b0ea7d"
+        },
+        {
+          "label": "AI 네이티브컷 - 숏 슬리브/조거 팬츠",
+          "value": "pf-b0a9eb0f"
+        },
+        {
+          "label": "어반액티브 슬랙스 컬러",
+          "value": "pf-79377243"
+        },
+        {
+          "label": "어반액티브 슬랙스 사이즈",
+          "value": "pf-789ca5a9"
+        },
+        {
+          "label": "어반액티브 슬랙스 상세카피",
+          "value": "pf-ec6c26f1"
+        },
+        {
+          "label": "맨즈 아코디언 사이즈",
+          "value": "pf-cbbbc830"
+        },
+        {
+          "label": "맨즈 아코디언 상세 설명",
+          "value": "pf-679d32c0"
+        },
+        {
+          "label": "MENS_SIZE",
+          "value": "pf-37bcf657"
+        },
+        {
+          "label": "마일드무스 와이드팬츠",
+          "value": "pf-ae08fbd4"
+        },
+        {
+          "label": "에어리핏 롱슬리브",
+          "value": "pf-ab3109f4"
+        },
+        {
+          "label": "MENS_STAFF_SECTION",
+          "value": "pf-3f416b08"
+        },
+        {
+          "label": "마일드무스 크롭 맨투맨",
+          "value": "pf-689d1625"
+        },
+        {
+          "label": "에어리윈 시그니처 레깅스 상세",
+          "value": "pf-5f04b844"
+        },
+        {
+          "label": "마일드무스 후디 상세",
+          "value": "pf-535dabd7"
+        },
+        {
+          "label": "무료반품 아코디언 단서조항",
+          "value": "pf-fc716ca0"
+        },
+        {
+          "label": "accordion tabmenu",
+          "value": "pf-f23a6a1f"
+        },
+        {
+          "label": "후디 모델컷",
+          "value": "pf-89914589"
+        },
+        {
+          "label": "후디 집업 모델컷",
+          "value": "pf-82fdbee1"
+        },
+        {
+          "label": "마일드무스 상품 착용 사진 하단 슬라이드",
+          "value": "pf-25980696"
+        },
+        {
+          "label": "floating button",
+          "value": "pf-d56a900e"
+        },
+        {
+          "label": "에어리핏 오버핏 숏슬리브 상세",
+          "value": "pf-c12b95f0"
+        },
+        {
+          "label": "영역 기간 전환",
+          "value": "pf-61adeb9e"
+        },
+        {
+          "label": "timer",
+          "value": "pf-2914d56a"
+        },
+        {
+          "label": "coupon copy (image)",
+          "value": "pf-3d2914d5"
+        },
+        {
+          "label": "아이스무스 조거팬츠 상세",
+          "value": "pf-edf84b52"
+        },
+        {
+          "label": "에어리브드 레깅스",
+          "value": "pf-23a56518"
+        },
+        {
+          "label": "best-recommend-section",
+          "value": "pf-f414d1b4"
+        },
+        {
+          "label": "에어스트 3.5부 상세",
+          "value": "pf-37139670"
+        },
+        {
+          "label": "플로팅버튼",
+          "value": "pf-c5b504c0"
+        },
+        {
+          "label": "에어리핏 스탠다드핏",
+          "value": "pf-271ab314"
+        },
+        {
+          "label": "코튼라이트",
+          "value": "pf-e9091285"
+        },
+        {
+          "label": "에어로코튼 오버핏",
+          "value": "pf-5cf6649f"
+        },
+        {
+          "label": "맥시 상페",
+          "value": "pf-be1830bd"
+        },
+        {
+          "label": "MO 상품 슬라이드",
+          "value": "pf-788ef974"
+        },
+        {
+          "label": "andar24SS",
+          "value": "pf-f817b489"
+        },
+        {
+          "label": "new 24 banner",
+          "value": "pf-38cd04b5"
+        },
+        {
+          "label": "blog post list",
+          "value": "pf-d88e6211"
+        },
+        {
+          "label": "상품 슬라이드",
+          "value": "pf-a7f2c4e6"
+        },
+        {
+          "label": "floating Btn (new)",
+          "value": "pf-cf36b9ff"
+        },
+        {
+          "label": "컬렉션 슬라이드 기능",
+          "value": "pf-c2f9b9bf"
+        },
+        {
+          "label": "화보 구경하기 [상품 3개]",
+          "value": "pf-33b523c5"
+        },
+        {
+          "label": "레깅스 실착 슬라이드",
+          "value": "pf-c4f8897c"
+        },
+        {
+          "label": "레깅스 비교표",
+          "value": "pf-073349ab"
+        },
+        {
+          "label": "NEW 상세 아코디언 - 단품 [ 11 / 4 ]",
+          "value": "pf-0ea2cd63"
+        },
+        {
+          "label": "블로그 랜딩",
+          "value": "pf-9ea0eec0"
+        },
+        {
+          "label": "1 - Leggings Banner - 2024-10-22 14:32:4",
+          "value": "pf-b89c4642"
+        },
+        {
+          "label": "타이머",
+          "value": "pf-3c325908"
+        },
+        {
+          "label": "상단 플로팅 버튼",
+          "value": "pf-f8fdf97d"
+        },
+        {
+          "label": "컬렉션 - 슬라이드 영역",
+          "value": "pf-ba4de113"
+        },
+        {
+          "label": "라인멤버십안내(브릿지)",
+          "value": "pf-0f3b8bfa"
+        },
+        {
+          "label": "라인아코디언",
+          "value": "pf-fa4805d1"
+        },
+        {
+          "label": "세트 상세 아코디언",
+          "value": "pf-6ae3d836"
+        },
+        {
+          "label": "엠버서더 영역",
+          "value": "pf-038404f0"
+        },
+        {
+          "label": "화보 구경하기 [상품 3개 이상] - 불러오기모드",
+          "value": "pf-7daec4a7"
+        },
+        {
+          "label": "화보 구경하기 [상품 3개] - 불러오기",
+          "value": "pf-6463313d"
+        },
+        {
+          "label": "에어리핏 핏가이드",
+          "value": "pf-f61138c2"
+        },
+        {
+          "label": "blog(delete)",
+          "value": "pf-e2ea3c5c"
+        },
+        {
+          "label": "착압표",
+          "value": "pf-26ce91db"
+        },
+        {
+          "label": "하단 플로팅 버튼 (컬렉션)",
+          "value": "pf-8243f875"
+        },
+        {
+          "label": "타이머(Timer)",
+          "value": "pf-5e5629bd"
+        },
+        {
+          "label": "브릿지 슬라이드 영역",
+          "value": "pf-cacb8a12"
+        },
+        {
+          "label": "color section (구상페)",
+          "value": "pf-7b5d80a6"
+        },
+        {
+          "label": " 상세 아코디언",
+          "value": "pf-922d49f3"
+        },
+        {
+          "label": "타이머",
+          "value": "pf-7bfed87c"
+        },
+        {
+          "label": "banner sync",
+          "value": "pf-226e8033"
+        },
+        {
+          "label": "bra-top",
+          "value": "pf-21f012d0"
+        },
+        {
+          "label": "not delete",
+          "value": "pf-da2d73ed"
+        },
+        {
+          "label": "copy vr",
+          "value": "pf-e9a45d59"
+        },
+        {
+          "label": "화보 구경하기 [상품 3개 이상]",
+          "value": "pf-16883a3d"
+        },
+        {
+          "label": "old-accordian",
+          "value": "pf-045a1329"
+        },
+        {
+          "label": "new_colorchip",
+          "value": "pf-90d55b66"
+        },
+        {
+          "label": "Floating Btn",
+          "value": "pf-2bd29b0e"
+        },
+        {
+          "label": "size info 하단",
+          "value": "pf-4aac3b95"
+        },
+        {
+          "label": "sizetip-brapad",
+          "value": "pf-ced682a4"
+        },
+        {
+          "label": "size tip",
+          "value": "pf-d873058e"
+        },
+        {
+          "label": "prd-nav-컬러",
+          "value": "pf-866560c5"
+        },
+        {
+          "label": "prd-nav-사이즈",
+          "value": "pf-a80d8634"
+        },
+        {
+          "label": "product 하단",
+          "value": "pf-2aa869df"
+        },
+        {
+          "label": "size info",
+          "value": "pf-e7a515eb"
+        },
+        {
+          "label": "슬랙스",
+          "value": "pf-6cee15cd"
+        },
+        {
+          "label": "폴로",
+          "value": "pf-8281daa1"
+        },
+        {
+          "label": "풀",
+          "value": "pf-fa881f09"
+        },
+        {
+          "label": "컬러칩",
+          "value": "pf-de178ed3"
+        },
+        {
+          "label": "set color",
+          "value": "pf-e88a2e6f"
+        },
+        {
+          "label": "230330_에어쿨링 지니 시그니처 레깅스",
+          "value": "pf-0ff8ebc5"
+        },
+        {
+          "label": "main section",
+          "value": "pf-9a2ed2a5"
+        },
+        {
+          "label": "main product",
+          "value": "pf-e018a848"
+        },
+        {
+          "label": "롤링",
+          "value": "pf-8de17c0b"
+        },
+        {
+          "label": "product_color",
+          "value": "pf-5fe236c2"
+        },
+        {
+          "label": "product_slide",
+          "value": "pf-7c8f5e04"
+        },
+        {
+          "label": "Product review",
+          "value": "pf-fc77d69a"
+        },
+        {
+          "label": "pagefly collection banner",
+          "value": "pf-6d951b01"
+        },
+        {
+          "label": "slide",
+          "value": "pf-43f4b9ee"
+        },
+        {
+          "label": "8.2부",
+          "value": "pf-509046bb"
+        },
+        {
+          "label": "guide",
+          "value": "pf-e4661659"
+        },
+        {
+          "label": "템플릿",
+          "value": "pf-9d238eb7"
+        },
+        {
+          "label": "yoga",
+          "value": "pf-07144f91"
+        },
+        {
+          "label": "collection banner",
+          "value": "pf-c9a70c73"
+        },
+        {
+          "label": "review",
+          "value": "pf-0846419a"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": "Find and edit your section on the [section listing](https://andar-japan.myshopify.com/admin/apps/pagefly/sections)"
+    },
+    {
+      "type": "paragraph",
+      "content": "To add block to a section, please use the App Block element on PageFly section editor."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "PageFly Section"
+    }
+  ]
+}
+{% endschema %}

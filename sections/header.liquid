@@ -1,0 +1,996 @@
+{{ 'ad-core-header.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'ad-core-header.js' | asset_url }}" defer></script>
+
+{%- liquid
+  capture header_logo
+    render 'header-logo'
+  endcapture
+
+  assign logo_position = ' logo-position--' | append: section.settings.logo_position
+  assign menu_style = ' menu--horizontal'
+
+  if section.settings.enable_drawer
+    assign menu_style = ' menu--drawer'
+    assign logo_position = ''
+  endif
+
+  if request.page_type == 'index'
+    if section.settings.enable_transparent
+      assign header_transparent = ' header--transparent'
+      assign sticky_header = ' is-header-transparent p-absolute top-0 left-0 w-100'
+      unless section.settings.enable_use_text_color
+        assign header_text_invert = ' header--text-invert'
+      endunless
+    endif
+  endif
+
+  capture icon_search
+    render 'icon-search'
+  endcapture
+
+  capture icon_chevron_down
+    render 'icon-chevron-down', class: ''
+  endcapture
+-%}
+
+{%- # if shop.customer_accounts_enabled -%}
+  <!-- 헤더 로그인 아이콘 -->
+  {%- capture user_account -%}
+  {% assign wishlist_url = '/apps/advanced-wishlist' %}
+  {% unless customer %}
+    {% assign wishlist_url = '/account/login' %}
+  {% endunless %}
+
+  {% if request.page_type == 'index' %}
+    <div class="header__icon header__icon--wishlist pc_hidden">
+      <a href="{{ wishlist_url }}" class="btn btn-plain btn-large btn-icon header__link" aria-label="Wishlist" style="padding-bottom: 3px;">
+        <img class="wishlist_icon-black" src="https://cdn.shopify.com/s/files/1/0626/1057/1510/files/Vector_6.png?v=1773908672" alt="wishlist" width="24" height="24">
+        <img class="wishlist_icon-white" src="https://cdn.shopify.com/s/files/1/0626/1057/1510/files/heart_white.svg?v=1758594258" alt="wishlist" width="24" height="24">
+      </a>
+    </div>
+  {% else %}
+    <div class="header__icon header__icon--wishlist pc_hidden">
+      <a href="{{ wishlist_url }}" class="btn btn-plain btn-large btn-icon header__link" aria-label="Wishlist" style="padding-bottom: 3px;">
+        <img src="https://cdn.shopify.com/s/files/1/0626/1057/1510/files/Vector_6.png?v=1773908672" alt="wishlist" width="24" height="24">
+      </a>
+    </div>
+  {% endif %}
+
+  <div class="header__icon header__icon--account">
+    {%- if customer -%}
+      <a aria-label="{{ 'customer.account_fallback' | t }}" href="{{ routes.account_url }}" class="btn btn-plain btn-large btn-icon header__account header__link" aria-label="{{ customer.first_name }}" title="{{ customer.first_name }}">
+        {%- render 'icon-user' -%}
+      </a>
+      {%- capture user_account_drawer_customer -%}
+        <span class="customer_info">{{ customer.name }}</span>
+        <a aria-label="{{ 'customer.account_fallback' | t }}" href="{{ routes.account_url }}" class="btn btn-link btn-small" title="{{ customer.name }}">
+          {{ 'customer.account.view_account' | t }}
+        </a>
+      {%- endcapture -%}
+    {%- else -%}
+      <!-- 로그인 X -->
+      <a aria-label="{{ 'customer.log_in' | t }}" href="{{ routes.account_login_url }}" class="btn btn-plain btn-large btn-icon header__link login_redirect" data-source="headerLoginIcon">
+        {%- render 'icon-account' -%}
+      </a>
+      {%- capture user_account_drawer_guest -%}
+        {{ 'customer.your_account' | t }}
+        <a aria-label="{{ 'customer.log_in' | t }}" href="{{ routes.account_login_url }}" class="btn btn-link btn-small">
+          {{ 'customer.log_in' | t }}
+        </a>
+      {%- endcapture -%}
+    {%- endif -%}
+  </div>
+{%- endcapture -%}
+
+{%- capture user_account_drawer -%}
+    <div class="header__icon--account d-flex middle-xs mb-16">
+      {{ user_account_drawer_customer }}
+      {{ user_account_drawer_guest }}
+    </div>
+  {%- endcapture -%}
+{%- # endif -%}
+
+{%- capture header_search -%}
+<div class="header__icon mo_hidden header__icon--search d-block-lg {{ section.settings.logo_position | replace: 'top-center', 'ml-12 ml-md-0' | replace: section.settings.logo_position, '' }}">
+    <a href="{{ routes.search_url }}" data-js-file-id="component-predictive-search-js-file" data-js-file="{{ 'component-predictive-search.js' | asset_url }}" onclick="event.preventDefault();" aria-label="{{ 'accessibility.search' | t }}" class="btn btn-plain btn-large btn-icon btn-search js-search-open-trigger" role="button" aria-haspopup="dialog">
+      {{ icon_search }}
+    </a>
+  </div>
+{%- endcapture -%}
+{% liquid
+  if settings.cart_type == 'drawer'
+    render 'cart-drawer'
+  endif
+%}
+ <sht-sticky-header class="{{ sticky_header }}" data-is-enabled="{{ section.settings.enable_sticky_header }}">
+  <sht-header class="js-header section-header p-relative" data-ui-component="Header Section">
+    <header
+      class="header ctnr{{ header_transparent }}{{ header_text_invert }}{{ menu_style }}{{ logo_position }} middle-xs p-relative zi-4"
+      style="--logo-width-desktop: {{ section.settings.logo_width | append: 'px' }};--logo-width-mobile: {{ section.settings.logo_width_mobile | append: 'px' }};"
+    >
+      <div>
+        {% unless section.settings.enable_drawer %}
+          {% if section.settings.logo_position == 'top-center' %}
+            {{ header_search }}
+          {% endif %}
+        {% endunless %}
+        <div class="header__logo d-flex middle-xs">
+          <sht-menu-drwer-opner
+            class="d-block header__icons {{ section.settings.enable_drawer | default: 'd-none-lg' | replace: true, '' }}"
+            hidden
+          >
+            <button type="button" aria-expanded="false" aria-label="{{ 'accessibility.toggle_navigation' | t }}" aria-controls="menuDrawer" class="btn btn-large btn-icon btn-plain js-menu-drawer-trigger">
+              {%- render 'icon-hamburger-menu', class: 'icon-hamburger' -%}
+            </button>
+          </sht-menu-drwer-opner>
+
+          <div class="pc_hidden moblieSearch header__icon header__icon--search d-block-lg {{ section.settings.logo_position | replace: 'top-center', 'ml-12 ml-md-0' | replace: section.settings.logo_position, '' }}">
+            <!-- <a herf='javascript:0' onclick='searchClickFn()' class='moblieSearchBtn'> -->
+            <a herf="javascript:0" class="moblieSearchBtn">
+              {{ icon_search }}
+            </a>
+          </div>
+
+          {{ header_logo }}
+          <div class="mainpageMoLog">
+            <a href="/">
+              {% render 'andar-logo' %}
+            </a>
+          </div>
+        </div>
+        <!-- header Navigation -->
+        <div class="header__menu d-flex fd-column js-menu-drawer-content">
+          <!-- 헤더 리뉴얼 -->
+          <nav class="header__nav js-header-navigation flex-1 w-100 renewalNav mo_hidden">
+              <ul class="menu menuStyleBox">
+                {% for link in section.settings.menu.links %}
+                  <li class="menu-link">
+                    <a href="{{ link.url }}">
+                      <div>{{ link.title }}</div>
+                    </a>
+
+                    {% if link.links.size > 0 %}
+                      <ul class="menu dropdown-child">
+                        {% for child_link in link.links %}
+                          <li class="menu-link two">
+                            <a class="two-depth"  data-name="{{ child_link.title }}" href="{{ child_link.url }}">{{ child_link.title }}</a>
+                            {% if child_link.links.size > 0 %}
+                              <ul class="menu dropdown-grandchild">
+                                {% for grandchild_link in child_link.links %}
+                                  <li class="menu-link">
+                                    <a href="{{ grandchild_link.url }}" data-name="{{ grandchild_link.title }}">{{ grandchild_link.title }}</a>
+                                  </li>
+                                {% endfor %}
+                              </ul>
+                            {% endif %}
+                          </li>
+                        {% endfor %}
+                      </ul>
+                    {% endif %}
+                  </li>
+                {% endfor %}
+              </ul>
+            </nav>
+          <!-- 헤더 리뉴얼 -->
+          <!-- mo - 헤더 리뉴얼 -->
+          <nav class="header__nav js-header-navigation flex-1 w-100 pc_hidden">
+            <!-- 햄버거 배너 -->
+            <ul class="main__menu m-zero ls-none menuStyleBox">
+              {% if section.settings.collection_list
+                and section.settings.enable_header_collection
+                and section.settings.header_collection_title
+              %}
+                <li class="menu__item menu-collection menu__item-megamenu">
+                  <sht-menu-header>
+                    <details data-level="1">
+                      <summary
+                        class="menu__link menu__link-lv1 h4 m-zero d-flex between-xs middle-xs"
+                        aria-expanded="false"
+                        aria-controls="menuHeaderCollection"
+                      >
+                        <div>{{ section.settings.header_collection_title | escape }}</div>
+                        {{ icon_chevron_down }}
+                      </summary>
+                      <div class="menu-dropdown mega-menu-wrapper w-100">
+                        <ul
+                          class="header-collection-list d-grid m-zero ls-none gap-1 pt-12 pb-16 p-zero"
+                          id="menuHeaderCollection"
+                          style="--gtc-equal: 2"
+                        >
+                          {% for collection in section.settings.collection_list %}
+                            <li class="header-collection__item o-hidden">
+                              {% render 'card-collection', collection: collection, media_ratio: '1/1' %}
+                            </li>
+                          {% endfor %}
+                        </ul>
+                      </div>
+                    </details>
+                  </sht-menu-header>
+                </li>
+              {% endif %}
+              {% for link in section.settings.menu.links %}
+                {% assign mega_menu = false %}
+                {% for block in section.blocks %}
+                  {% liquid
+                    assign mega_menu_name = block.settings.menu_item_name | downcase
+                    assign link_anchor_name = link.title | downcase
+                    if mega_menu_name == link_anchor_name and section.settings.enable_drawer == false
+                      assign mega_menu = true
+                      assign promo_block = block
+                    endif
+                  %}
+                {% endfor %}
+                <div class="menu__item-wrapper">
+                  <li class="menu__item {{ mega_menu | default: '' | replace: 'true', 'menu__item-megamenu' }} p-relative">
+
+                    {%- if link.links.size > 0 -%}
+                      <sht-menu-header>
+                        <div data-level="1">
+                          <div class="menu__link menu__link-lv1" aria-expanded="false" aria-controls="menuHeaderMenuList-{{ forloop.index }}">
+                            <div>{{ link.title }}</div>
+                            <img class="arrow-right" src="https://cdn.shopify.com/s/files/1/0626/1057/1510/files/Icons_2.png?v=1773972614" alt="arrow-icon" >
+                          </div>
+                          
+                          <div class="menu__link-lv2__box">
+                            <ul class="mega-menu__submenu" id="menuHeaderMenuList-{{ forloop.index }}">
+                              {%- for childlink in link.links -%}
+                                <li class="menu__item">
+                                  {%- if childlink.links != blank -%}
+                                    <div class="menu__grandchild">
+                                      <a href="{{ childlink.url }}" class="menu__link menu__link-lv2">
+                                        {{- childlink.title -}}
+                                      </a>
+                                    </div>
+                                    <!--div data-level="2">
+                                      <div class="menu__link">
+                                        {{ childlink.title }}
+                                      </div>
+                                      <ul class="mega-menu__grandchild menu-dropdown__grandchild" role="menu">
+                                        {{ grand_child_menu }}
+                                      </ul>
+                                    </div-->
+                                  {%- else -%}
+                                    <a href="{{ childlink.url }}" class="menu__link menu__link-lv2">
+                                      {{- childlink.title -}}
+                                    </a>
+                                  {%- endif -%}
+                                </li>
+                              {%- endfor -%}
+                            </ul>
+                          </div>
+                          
+                        </div>
+                      </sht-menu-header>
+                    {%- else -%}
+                      <a href="{{ link.url }}" class="menu__link menu__link-lv1 {{ link.current | default: '' | replace: 'true', 'menu__link--active' }}">
+                        {{- link.title -}}
+                      </a>
+                    {%- endif -%}
+                  </li>
+                </div>
+              {%- endfor -%}
+            </ul>
+          </nav>
+          
+          <div class="drawer-banner__box">
+            {%- if section.settings.eventbanner1img -%}
+              <div class="drawer-banner">
+                <a href="{{  section.settings.eventbanner1_link.url }}">
+                  <img src="{{section.settings.eventbanner1img |  img_url: 'master'}}" alt="" width="auto" height="auto">
+                </a>
+                <a href="{{  section.settings.eventbanner1_link.url }}">
+                  <p class="drawer-banner__title">{{ section.settings.eventbanner1title }}</p>
+                </a>
+              </div>
+            {%- endif -%}
+          </div>
+
+        </div>
+        <!-- end Header Navigation -->
+        <!-- Header Icons Right -->
+        <div class="header__icons header__icons--right d-flex end-xs middle-xs {{ section.settings.logo_position | replace: 'top-center', '' | replace: section.settings.logo_position, 'ml-12' }}">
+          <p class="promoChat"><span>会員登録時の特典</span></p>
+          <a class="header__icon mo_hidden" href="{% if customer %}/apps/advanced-wishlist{% else %}/account/login{% endif %}">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12.5 20L11.5124 19.1335C10.0293 17.8202 8.80272 16.6917 7.83283 15.748C6.86293 14.8042 6.09436 13.9642 5.52709 13.228C4.95983 12.492 4.56354 11.8205 4.33821 11.2136C4.11274 10.6068 4 9.99105 4 9.36637C4 8.12705 4.42813 7.08945 5.28439 6.25358C6.14081 5.41786 7.2039 5 8.47368 5C9.25479 5 9.99295 5.17829 10.6882 5.53488C11.3834 5.89147 11.9873 6.40284 12.5 7.069C13.0127 6.40284 13.6166 5.89147 14.3118 5.53488C15.0071 5.17829 15.7452 5 16.5263 5C17.7961 5 18.8592 5.41786 19.7156 6.25358C20.5719 7.08945 21 8.12705 21 9.36637C21 9.99105 20.8873 10.6068 20.6618 11.2136C20.4365 11.8205 20.0402 12.492 19.4729 13.228C18.9056 13.9642 18.1385 14.8042 17.1714 15.748C16.2045 16.6917 14.9766 17.8202 13.4876 19.1335L12.5 20ZM12.5 18.2301C13.9316 16.9729 15.1096 15.8953 16.0342 14.9972C16.9588 14.0994 17.6895 13.3193 18.2263 12.6571C18.7632 11.9948 19.136 11.4068 19.3447 10.8928C19.5535 10.3791 19.6579 9.87025 19.6579 9.36637C19.6579 8.49309 19.3596 7.76537 18.7632 7.18318C18.1667 6.601 17.4211 6.30991 16.5263 6.30991C15.8198 6.30991 15.1668 6.50552 14.5673 6.89675C13.968 7.28812 13.4934 7.83254 13.1435 8.52999H11.8565C11.5008 7.82686 11.0247 7.28106 10.4282 6.8926C9.83175 6.50414 9.18023 6.30991 8.47368 6.30991C7.58461 6.30991 6.84042 6.601 6.24109 7.18318C5.64177 7.76537 5.34211 8.49309 5.34211 9.36637C5.34211 9.87025 5.44649 10.3791 5.65526 10.8928C5.86404 11.4068 6.23684 11.9948 6.77368 12.6571C7.31053 13.3193 8.04123 14.098 8.96579 14.9931C9.89035 15.8882 11.0684 16.9672 12.5 18.2301Z" fill="#0F0F10"/>
+            </svg>
+          </a>  
+          {{ header_search }}
+          {{ user_account }}
+          <div class="header__icon header__icon--cart">
+            {%- liquid
+              capture header_cart_status
+                render 'header-cart-status', cart: cart
+              endcapture
+            -%}
+            <a
+              role="button"
+              href="{{ routes.cart_url }}"
+              onclick="event.preventDefault();try { window.shtCartDrawer.openDrawer(this); } catch(err) { window.location.assign('{{ routes.cart_url }}');}"
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-controls="shtCartDrawer"
+              class="js-header-cart-status-btn btn btn-plain btn-large btn-icon p-relative"
+              id="headerCartStatus"
+            >
+              {{- header_cart_status -}}
+            </a>
+          </div>
+          <div class="allMenuContainer mo_hidden">
+            <a href="javascript:0" class="js-all-menu-toggle">
+              <svg class="allMenuOpen" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <mask id="path-1-inside-1_3033_232" fill="white">
+                  <path d="M20.3999 15.9607H3.6001V14.5603H20.3999V15.9607ZM20.3999 9.49976H3.6001V8.09937H20.3999V9.49976Z"/>
+                </mask>
+                <path d="M20.3999 15.9607V17.3607H21.7999V15.9607H20.3999ZM3.6001 15.9607H2.2001V17.3607H3.6001V15.9607ZM3.6001 14.5603V13.1603H2.2001V14.5603H3.6001ZM20.3999 14.5603H21.7999V13.1603H20.3999V14.5603ZM20.3999 9.49976V10.8998H21.7999V9.49976H20.3999ZM3.6001 9.49976H2.2001V10.8998H3.6001V9.49976ZM3.6001 8.09937V6.69937H2.2001V8.09937H3.6001ZM20.3999 8.09937H21.7999V6.69937H20.3999V8.09937ZM20.3999 15.9607V14.5607H3.6001V15.9607V17.3607H20.3999V15.9607ZM3.6001 15.9607H5.0001V14.5603H3.6001H2.2001V15.9607H3.6001ZM3.6001 14.5603V15.9603H20.3999V14.5603V13.1603H3.6001V14.5603ZM20.3999 14.5603H18.9999V15.9607H20.3999H21.7999V14.5603H20.3999ZM20.3999 9.49976V8.09976H3.6001V9.49976V10.8998H20.3999V9.49976ZM3.6001 9.49976H5.0001V8.09937H3.6001H2.2001V9.49976H3.6001ZM3.6001 8.09937V9.49937H20.3999V8.09937V6.69937H3.6001V8.09937ZM20.3999 8.09937H18.9999V9.49976H20.3999H21.7999V8.09937H20.3999Z" fill="#0F0F10" mask="url(#path-1-inside-1_3033_232)"/>
+              </svg>
+
+              <svg class="allMenuClose" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13.0908 11.9951L18.7785 17.6845C19.0738 17.9798 19.0738 18.4617 18.7785 18.7726C18.4833 19.0835 18.0015 19.068 17.6907 18.7726L12.0029 13.0833L6.31514 18.7726C6.01988 19.068 5.53812 19.068 5.22732 18.7726C4.91651 18.4773 4.93205 17.9954 5.22732 17.6845L10.9151 11.9951L5.22732 6.30576C4.93205 6.01041 4.93205 5.52852 5.22732 5.21763C5.38272 5.06218 5.5692 5 5.77123 5C5.97326 5 6.15974 5.07772 6.31514 5.21763L12.0029 10.907L17.6907 5.21763C17.8461 5.06218 18.0326 5 18.2346 5C18.4367 5 18.6231 5.07772 18.7785 5.21763C19.0738 5.51298 19.0738 5.99486 18.7785 6.30576L13.0908 11.9951Z" fill="#0F0F10"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+        <!-- end Header Icons Right -->
+      </div>
+    </header>
+    {%- render 'predictive-search', class: 'header-search o-hidden d-block p-fixed top-0 w-100 left-0 h-100v zi-9' -%}
+  </sht-header>
+  {% render 'cart-notification-panel' %}
+</sht-sticky-header> 
+
+{% comment %} 완전 원본 header {% endcomment %}
+{% comment %} <sht-sticky-header class="js-sticky-header d-block {{ sticky_header }} {{ bg_transparent }} color-{{ section.settings.color_scheme }} {% if section.settings.enable_drawer %}header-menu--drawer {% else %}header-menu{% endif %}" data-header-sticky="{{ section.settings.header_sticky }}">
+  <sht-header class="js-header section-header d-block p-relative{{ header_transparent }} {{ header_text_invert }} zi-4" data-ui-component="Header Section" data-enable-drawer="{{ section.settings.enable_drawer }}" data-enable-hover="{{ section.settings.open_child_menu_by }}">
+    <div class="header-blur js-header-blur"></div>
+    <header class="header ctnr {{ menu_style }}{{ logo_position }} middle-xs p-static logo-mobile--{{ section.settings.logo_position_on_mobile }}" style="--logo-width-desktop: {{ section.settings.logo_width | append: 'px' }};--logo-width-mobile: {{ section.settings.logo_width_mobile | append: 'px' }};{{ style_menu_item }}">
+      {% unless section.settings.enable_drawer %}
+        {% if section.settings.logo_position == 'top-center' %}
+          {{ header_search |  replace: 'icon-search-position', 'icon-search--top-center' }}
+        {% endif %}
+      {% endunless %}
+      <div class="header__logo d-flex middle-xs">
+        <sht-menu-drwer-opner class="d-block header__icons {{ section.settings.enable_drawer | default: 'd-none-lg' | replace: true, '' }}" hidden>
+          <button type="button" aria-expanded="false" aria-label="{{ 'accessibility.toggle_navigation' | t }}" aria-controls="menuDrawer" class="btn btn-large btn-icon btn-plain mr-12 js-menu-drawer-trigger">
+            {%- render 'icon-hamburger-menu', class: 'icon-hamburger' -%}
+          </button>
+        </sht-menu-drwer-opner>
+        {{ header_logo }}
+      </div>
+      <div class="header__menu d-flex fd-column js-menu-drawer-content">
+        <nav class="header__nav js-header-navigation flex-1 w-100">
+          <ul class="main__menu m-zero ls-none">
+            {% for block in section.blocks %}
+              {% case block.type %}
+                {% when 'collections_menu' %}
+                  {%- liquid
+                    assign lg = 12.0 | divided_by : block.settings.items_per_row_on_desktop
+                    if section.settings.enable_drawer == true
+                      assign lg = 6
+                    endif
+                  -%}
+                  {% if block.settings.header_collection_title != blank %}
+                    <li class="menu__item menu-collection menu__item-megamenu {{ settings.apply_font_weight }}" style="--font-weight-level: {{ settings.font_weight }};">
+                      <sht-menu-header {% if section.settings.enable_drawer != true %} data-menu-dropdown-type="Megamenu" {% endif %}>
+                        <details data-level="1">
+                          <summary class="menu__link menu__link-lv1 h4 m-zero d-flex between-xs middle-xs" aria-expanded="false" aria-controls="menuHeaderCollection">
+                            {{ block.settings.header_collection_title | escape }}
+                            {{ icon_chevron_down }}
+                          </summary>
+                          <div class="menu-dropdown mega-menu-wrapper  w-100 oy-scroll disable-scrollbars js-mega-menu-wrapper">
+                            <ul class="menu-collection__list {{ settings.enable_content_max_width | replace: true, 'ctnr' | replace: false, '' }} rw ls-none pt-12 pb-16 p-zero r-gap-2x" id="menuHeaderCollection">
+                              {% for collection in block.settings.collection_list %}
+                                <li class="clm o-hidden" style="--w-xs:6;--w-lg:{{- lg -}};">
+                                  {% render 'card-collection', collection: collection, media_ratio: settings.collection_image_ratio, show_product_count: settings.show_product_count, overlay_opacity: settings.overlay_opacity, section: section, is_first: false, style_card: block.settings.style_card %}
+                                </li>
+                              {% endfor %}
+                            </ul>
+                          </div>
+                        </details>
+                      </sht-menu-header>
+                    </li>
+                  {% endif %}
+              {% endcase %}
+            {% endfor %}
+
+            {% for link in section.settings.menu.links %}
+              {% assign mega_menu = false %}
+              {% for block in section.blocks %}
+                {% case block.type %}
+                  {% when 'mega_menu' %}
+                    {% liquid
+                      assign mega_menu_name = block.settings.menu_item_name | downcase | strip
+                      assign link_anchor_name = link.title | downcase | strip
+                      if mega_menu_name == link_anchor_name and section.settings.enable_drawer == false
+                        assign mega_menu = true
+                        assign promo_block = block
+                      endif
+                    %}
+                  {% endcase %}
+              {% endfor %}
+              <li class="menu__item{{ mega_menu | default: '' | replace: 'true', ' menu__item-megamenu' }} p-relative {{ settings.apply_font_weight }}" style="--delay: {{ forloop.index | plus: 1 | times: 0.05 }}s; --font-weight-level: {{ settings.font_weight }};">
+                {%- if link.links.size > 0 -%}
+                  <sht-menu-header {% if mega_menu and section.settings.enable_drawer != true %} data-menu-dropdown-type="Megamenu" {% endif %}>
+                    <details data-level="1">
+                      <summary class="menu__link menu__link-lv1 h4 m-zero d-flex between-xs middle-xs" aria-expanded="false" aria-controls="menuHeaderMenuList-{{ promo_block.id }}">
+                        {{ link.title }}
+                        {{ icon_chevron_down }}
+                      </summary>
+                      {%- if mega_menu -%}
+                        {%- render 'mega-menu', link: link, promo_block: promo_block, section: section, open_external_link: open_external_link -%}
+                      {% else %}
+                        <ul class="menu-dropdown menu-dropdown-lv2 m-zero ls-none d-flex fd-column" id="menuHeaderMenuList-{{ promo_block.id }}">
+                          <div class="menu-dropdown-blur js-menu-dropdown-blur"></div>
+                          {%- for child_link in link.links -%}
+                            <li class="submenu__item p-relative" style="--delay: {{ forloop.index | times: 0.05 }}s;">
+                              {%- if child_link.links != blank -%}
+                                <details data-level="2">
+                                  <summary class="menu__link menu__link-lv2 between-xs d-flex middle-xs" aria-expanded="false" aria-controls="menuHeaderSubMenuList-{{ forloop.index }}">
+                                    {{ child_link.title }}
+                                    {{ icon_chevron_down }}
+                                  </summary>
+                                  <ul class="menu-dropdown__grandchild menu-dropdown-lv3 m-zero p-zero-md ls-none d-flex fd-column">
+                                    {%- for grandchild_link in child_link.links -%}
+                                      {%- liquid
+
+                                        assign is_external_link = false
+                                        assign link_url = grandchild_link.url
+                                        if link_url contains 'http://' or link_url contains 'https://'
+                                          unless link_url contains request.origin
+                                            assign is_external_link = true
+                                          endunless
+                                        endif
+
+                                        assign target_blank_lv3 = ''
+                                        if is_external_link and open_external_link
+                                          assign target_blank_lv3 = 'target = "_blank"'
+                                        endif
+                                      -%}
+                                      <li class="submenu__item menu__item__grandchild {{ grandchild_link.current | default: '' | replace: 'true', 'menu__item--current' }}"  style="--delay: {{ forloop.index | times: 0.05 }}s;">
+                                        <a href="{{ grandchild_link.url }}" {{ target_blank_lv3 }} class="menu__link d-block {{ grandchild_link.current | default: '' | replace: 'true', 'menu__link--active' }}">{{ grandchild_link.title }}</a>
+                                      </li>
+                                    {%- endfor -%}
+                                  </ul>
+                                </details>
+                              {%- else -%}
+                                {%- liquid
+                                  assign is_external_link = false
+                                  assign link_url = child_link.url
+                                  if link_url contains 'http://' or link_url contains 'https://'
+                                    unless link_url contains request.origin
+                                      assign is_external_link = true
+                                    endunless
+                                  endif
+
+                                  assign target_blank_lv2 = ''
+                                  if is_external_link and open_external_link
+                                    assign target_blank_lv2 = 'target = "_blank"'
+                                  endif
+                                -%}
+                                <a href="{{ child_link.url }}" {{ target_blank_lv2 }} class="menu__link menu__link-lv2 d-block {{ child_link.current | default: '' | replace: 'true', 'menu__link--active' }}">{{ child_link.title }}</a>
+                              {%- endif -%}
+                            </li>
+                          {%- endfor -%}
+                        </ul>
+                      {%- endif -%}
+                    </details>
+                  </sht-menu-header>
+                {%- else -%}
+                  {%- liquid
+                    assign is_external_link = false
+                    assign link_url = link.url
+                    if link_url contains 'http://' or link_url contains 'https://'
+                      unless link_url contains request.origin
+                        assign is_external_link = true
+                      endunless
+                    endif
+
+                    assign target_blank_lv1 = ''
+                    if is_external_link and open_external_link
+                      assign target_blank_lv1 = 'target = "_blank"'
+                    endif
+                  -%}
+                  <a href="{{ link.url }}" {{ target_blank_lv1 }} class="menu__link menu__link-lv1 h4 m-zero d-block {{ link.current | default: '' | replace: 'true', 'menu__link--active' }}">{{ link.title }}</a>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+      </div>
+      <div class="header__menu-mobile d-none-md">
+        {{ header_logo }}
+      </div>
+      <div class="header__icons header__icons--right d-flex fw-wrap end-xs middle-xs {{ section.settings.logo_position | replace: 'top-center', '' | replace: section.settings.logo_position, 'ml-12' }}">
+        {% unless section.settings.enable_drawer %}
+          {% if section.settings.logo_position != 'top-center' %}
+            {{ header_localization }}
+          {% endif %}
+        {% endunless %}
+        {{ header_search }}
+        {{ user_account }}
+        <div class="header__icon header__icon--cart">
+          {%- liquid
+            capture header_cart_status
+              render 'header-cart-status', cart: cart
+            endcapture
+          -%}
+          <a role="button" href="{{ routes.cart_url }}" onclick="event.preventDefault();try { window.shtCartDrawer.openDrawer(this); } catch(err) { window.location.assign('{{ routes.cart_url }}');}" aria-haspopup="true" aria-expanded="false" aria-controls="shtCartDrawer" class="js-header-cart-status-btn btn btn-plain btn-large btn-icon p-relative icon__header" id="headerCartStatus">{{ header_cart_status }}</a>
+        </div>
+      </div>
+    </header>
+  </sht-header>
+  {% render 'cart-notification-panel' %}
+</sht-sticky-header> {% endcomment %}
+<!-- Menu Drawer -->
+<sht-menu-drwer
+  aria-hidden="true"
+  id="menuDrawer"
+  class="js-menu-drawer drawer drawer--left no-focus-visible"
+  hidden
+  tabindex="-1"
+>
+  <div class="drawer__overlay js-menu-drawer-overlay js-drawer-overlay"></div>
+  <div class="drawer__wrapper oy-scroll js-menu-drawer-wrapper js-drawer-wrapper">
+    <div class="drawer__header d-flex middle-xs between-xs p-sticky top-0 zi-2">
+      <button
+        class="drawer__btn-close js-menu-drawer-btn-close js-drawer-btn-close btn btn-plain btn-small btn-icon"
+        type="button"
+        aria-label="{{ 'accessibility.close' | t }}"
+      >
+        {%- render 'icon-close' -%}
+      </button>
+      {%- if customer -%}
+        <!--div class="customerinfo">
+          こんにちは、<a href="{{ routes.account_url }}">
+            <span>{{ customer.name }}!</span>
+            <img
+              src="https://cdn.shopify.com/s/files/1/0626/1057/1510/files/Group_64_833c7a58-b4b5-474a-9750-c4fd26a8db45.svg?v=1750908265"
+              alt="go account page button"
+            >
+          </a>
+        </div-->
+
+      {%- else -%}
+        <!-- 모바일메뉴 로그인/회원가입 버튼 (비회원) -->
+        <div class="guest-menu">
+          <p>会員様なら送料・返品交換が無料</p>
+          <a href="{{ routes.account_login_url }}" class="login_redirect" data-source="menuLogin">ログイン</a>
+        </div>
+      {%- endif -%}
+    </div>
+
+   {% render 'header__membership-review' %}   
+    <div class="drawer__body flex-1">
+      
+      <!--- 안뜨고 있는 부분 / 여기 안에 mo에서 js-header-navigation 삽입돼서 노출되어야함 -->
+      <div class="js-menu-drawer-body menu-drawer"></div>
+        {%- if section.settings.sideBanner_img != blank -%}
+          <span class="drawer_line"></span>
+          <div class="drawerbannerWrap">
+            <h3>EVENT</h3>
+            <a href="{{section.settings.sideBanner_link }}">
+              {{ section.settings.sideBanner_img | image_url: width: 2048 | image_tag }}
+              <h1>{{ section.settings.sideBanner_title }}</h1>
+              <p>{{ section.settings.sideBanner_text }}</p>
+            </a>
+          </div>
+        {%- endif -%}
+        <div class="header-extra-info hide-empty p-relative" style="--delay: .7s;">
+          {%- if section.settings.enable_contact %}
+            {% render 'contact',
+              classes: 'header__contact pt-16 mt-16 pb-32',
+              header_style: 'mb-16 mb-sm-24',
+              contact_class: 'r-gap-12'
+            %}
+          {%- endif -%}
+          <div class="hidden-empty pt-16 mt-12">
+            {{ user_account_drawer }}
+            {%- if section.settings.show_language_selector or section.settings.show_currency_selector -%}
+              <div class="header__localization d-flex gap-16 fw-wrap">
+                {%- if section.settings.show_language_selector and localization.available_languages.size > 1 -%}
+                  <sht-localization
+                    class="d-flex fg-1"
+                    data-js-file-id="component-language-switcher-js-file"
+                    data-js-file="{{ 'component-language-switcher.js' | asset_url }}"
+                    data-section-id="shopify-section-language-switcher"
+                    data-url="{{ routes.root_url }}?section_id=language-switcher"
+                  >
+                    <button
+                      type="button"
+                      class="js-language-switcher-btn btn-localization fs-body d-flex between-xs middle-xs w-100 ta-left field__text field--focus field--hover"
+                    >
+                      {{ localization.language.endonym_name | capitalize }}
+                      {{ icon_chevron_down }}
+                    </button>
+                  </sht-localization>
+                {% endif %}
+                {%- if section.settings.show_currency_selector and localization.available_countries.size > 1 -%}
+                  <sht-localization
+                    class="d-flex fg-1"
+                    data-js-file-id="component-country-switcher-js-file"
+                    data-js-file="{{ 'component-country-switcher.js' | asset_url }}"
+                    data-section-id="shopify-section-country-switcher"
+                    data-url="{{ routes.root_url }}?section_id=country-switcher"
+                  >
+                    <button
+                      type="button"
+                      class="js-country-switcher-btn btn-localization fs-body d-flex between-xs middle-xs w-100 ta-left field__text field--focus field--hover"
+                    >
+                      {{ localization.country.name }} ({{ localization.country.currency.iso_code }}
+                      {{ localization.country.currency.symbol }})
+                      {{ icon_chevron_down }}
+                    </button>
+                  </sht-localization>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+            {%- if section.settings.enable_social -%}
+              {% render 'socials', classes: 'header__social-list mt-24 gap-16' %}
+            {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</sht-menu-drwer>
+<!-- Menu Drawer -->
+
+{% comment %} PC 메뉴 {% endcomment %}
+<div class="allMenu" style="display:none;">
+  <div>
+    <ul class="menu data">
+      {% for link in section.settings.menu.links %}
+        <li class="menu-link category {% if forloop.first %}active{% endif %}">
+          <a class="one-depth bigcate" href="{{ link.url }}" data-name="{{ link.title | strip_html | escape }}">{{ link.title }}</a>
+          <div class="depth-view-all__box">
+            <a href="{{ link.url }}" class="depth-view-all">{{ link.title }} 全てを見る</a>
+          </div>
+
+          {% if link.links.size > 0 %}
+            <ul class="menu dropdown-child">
+              {% for child_link in link.links %}
+                <li class="menu-link two">
+                  <a class="two-depth"  data-name="{{ child_link.title }}" href="{{ child_link.url }}">{{ child_link.title }}</a>
+                  {% if child_link.links.size > 0 %}
+                    <ul class="menu dropdown-grandchild">
+                      {% for grandchild_link in child_link.links %}
+                        <li class="menu-link">
+                          <a href="{{ grandchild_link.url }}" data-name="{{ grandchild_link.title }}">{{ grandchild_link.title }}</a>
+                        </li>
+                      {% endfor %}
+                    </ul>
+                  {% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+    <div class="banner__wrap">
+      <div class="event__banner">
+        <!-- 이밴트 배너1 -->
+        {%- if section.settings.eventbanner1img -%}
+          <div class="first">
+            <a href="{{  section.settings.eventbanner1_link.url }}">
+              <img src="{{section.settings.eventbanner1img |  img_url: 'master'}}" alt="">
+            </a>
+            <a href="{{  section.settings.eventbanner1_link.url }}">
+              <p class="event__title">{{ section.settings.eventbanner1title }}</p>
+              <p>{{ section.settings.eventbanner1text }}</p>
+            </a>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% render 'mobileHeaderSlide' %}
+
+<script type="application/ld+json">
+  {"@context": "http://schema.org","@type": "Organization","name": {{- shop.name | json -}},{%- if section.settings.logo -%}"logo": {{ section.settings.logo | image_url: width: section.settings.logo.width | prepend: "https:" | json }},{%- endif -%}"sameAs": [{{ settings.social_twitter_link | json }},{{ settings.social_facebook_link | json }},{{ settings.social_pinterest_link | json }},{{ settings.social_instagram_link | json }},{{ settings.social_tiktok_link | json }},{{ settings.social_tumblr_link | json }},{{ settings.social_snapchat_link | json }},{{ settings.social_youtube_link | json }},{{ settings.social_vimeo_link | json }}],"url": {{ request.origin | append: page.url | json }}}
+</script>
+
+{%- if request.page_type == 'index' -%}
+  {% assign potential_action_target = request.origin | append: routes.search_url | append: '?q={search_term_string}' %}
+  <script type="application/ld+json">
+    {"@context": "http://schema.org","@type": "WebSite","name": {{ shop.name | json }},"potentialAction": {"@type": "SearchAction","target": {{ potential_action_target | json }},"query-input": "required name=search_term_string"},"url": {{ request.origin | append: page.url | json }}}
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.header.name",
+  "class": "js-section-header header-wrapper p-relative zi-5",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:general.settings.headers.header_general.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_drawer",
+      "label": "t:sections.header.settings.enable_drawer.label",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sticky_header",
+      "label": "t:sections.header.settings.enable_sticky.label",
+      "info": "t:sections.header.settings.enable_sticky.info",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:general.settings.headers.header_layout.content"
+    },
+    {
+      "type": "select",
+      "id": "logo_position",
+      "options": [
+        {
+          "value": "middle-left",
+          "label": "t:sections.header.settings.menu_position.options__1.label"
+        },
+        {
+          "value": "top-left",
+          "label": "t:sections.header.settings.menu_position.options__3.label"
+        },
+        {
+          "value": "middle-center",
+          "label": "t:sections.header.settings.menu_position.options__4.label"
+        },
+        {
+          "value": "top-center",
+          "label": "t:sections.header.settings.menu_position.options__2.label"
+        }
+      ],
+      "default": "middle-left",
+      "label": "t:sections.header.settings.menu_position.label"
+    },
+    {
+      "type": "header",
+      "content": "t:general.settings.headers.header_logo.content"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "t:general.settings.image.label"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "label": "t:general.settings.logo_width_desktop.label",
+      "min": 40,
+      "max": 200,
+      "step": 10,
+      "default": 140,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "logo_width_mobile",
+      "label": "t:general.settings.logo_width_mobile.label",
+      "min": 40,
+      "max": 140,
+      "step": 10,
+      "default": 70,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.header.settings.headers.header_navigation.content"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "default": "main-menu",
+      "label": "t:general.settings.menu.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.header.settings.headers.header_collection.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_header_collection",
+      "label": "t:sections.header.settings.collection.label",
+      "info": "t:sections.header.settings.collection.info",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "header_collection_title",
+      "label": "t:general.settings.heading.label",
+      "default": "Shop"
+    },
+    {
+      "type": "collection_list",
+      "id": "collection_list",
+      "label": "t:general.settings.selected_collections.label",
+      "info": "t:sections.header.settings.select_collections.info",
+      "limit": 6
+    },
+    {
+      "type": "header",
+      "content": "t:general.settings.headers.header_currency_selector.content",
+      "info": "t:general.settings.headers.header_currency_selector.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_currency_selector",
+      "label": "t:general.settings.show_currency_selector.label",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:general.settings.headers.header_language_selector.content",
+      "info": "t:general.settings.headers.header_language_selector.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_language_selector",
+      "label": "t:general.settings.show_language_selector.label",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:general.settings.headers.header_contact_information.content",
+      "info": "t:general.settings.headers.header_contact_information.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_contact",
+      "label": "t:general.settings.enable_contact.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_social",
+      "label": "t:general.settings.enable_social.label",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.header.settings.headers.header_transparent.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_transparent",
+      "label": "t:sections.header.settings.header_transparent.enable_transparent.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_use_text_color",
+      "label": "t:sections.header.settings.header_transparent.enable_use_text_color.label",
+      "default": false
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_transparent",
+      "label": "t:general.settings.logo_image.label",
+      "info": "t:sections.header.settings.header_transparent.logo_transparent.info"
+    }
+
+     ,{
+      "type": "header",
+      "content": "side menu Benner"
+    },
+    {
+      "type": "header",
+      "content": "햄버거 배너"
+    },
+      {
+      "type": "image_picker",
+      "id": "sideBanner_img",
+      "label": "햄버거 배너 이미지"
+    },
+    {
+      "type": "url",
+      "id": "sideBanner_link",
+      "label": "햄버거 배너 링크"
+    },
+    {
+      "type": "text",
+      "id": "sideBanner_title",
+      "label": "햄버거 배너 타이틀",
+      "default": "title"
+    },
+    {
+      "type": "textarea",
+      "id": "sideBanner_text",
+      "label": "햄버거 배너 텍스트",
+      "default": "text"
+    }
+
+
+,{
+      "type": "header",
+      "content": "mega menu Benner"
+    },
+    {
+      "type": "header",
+      "content": "메가메뉴 배너"
+    },
+      {
+      "type": "image_picker",
+      "id": "eventbanner1img",
+      "label": "메가메뉴 배너"
+    },
+    {
+      "type": "url",
+      "id": "eventbanner1_link",
+      "label": "메가메뉴 배너 링크"
+    },
+    {
+      "type": "text",
+      "id": "eventbanner1title",
+      "label": "메가메뉴 배너 타이틀",
+      "default": "title"
+    }
+  ],
+
+  "blocks": [
+    {
+      "name": "t:sections.header.blocks.mega_menu.name",
+      "type": "mega_menu",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:sections.header.blocks.mega_menu.settings.paragraph.content"
+        },
+        {
+          "type": "text",
+          "id": "menu_item_name",
+          "label": "t:sections.header.blocks.mega_menu.settings.menu_item_name.label",
+          "info": "t:sections.header.blocks.mega_menu.settings.menu_item_name.info"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.header.blocks.mega_menu.settings.headers.promotional_content_1.content"
+        },
+        {
+          "type": "image_picker",
+          "id": "primary_image",
+          "label": "t:general.settings.image.label",
+          "info": "t:sections.header.blocks.mega_menu.settings.image.info"
+        },
+        {
+          "type": "text",
+          "id": "primary_heading",
+          "label": "t:general.settings.heading.label",
+          "default": "Heading"
+        },
+        {
+          "type": "url",
+          "id": "primary_link",
+          "label": "t:general.settings.link.label"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.header.blocks.mega_menu.settings.headers.promotional_content_2.content"
+        },
+        {
+          "type": "image_picker",
+          "id": "secondary_image",
+          "label": "t:general.settings.image.label",
+          "info": "t:sections.header.blocks.mega_menu.settings.image.info"
+        },
+        {
+          "type": "text",
+          "id": "secondary_heading",
+          "label": "t:general.settings.heading.label",
+          "default": "Heading"
+        },
+        {
+          "type": "url",
+          "id": "secondary_link",
+          "label": "t:general.settings.link.label"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+

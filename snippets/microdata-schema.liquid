@@ -1,0 +1,259 @@
+<!-- breadcrumb 스키마 (공통) -->
+{%- unless template == 'index' or template == 'cart' -%}
+    <script type="application/ld+json" id="breadcrumb-schema__andar">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "@id": "{{ shop.url }}{{ request.path }}#breadcrumb",
+        "itemListElement": [{
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "{{ shop.url }}/"
+        }
+        {%- if request.page_type == 'product' -%}
+            {%- if collection -%}
+            ,{
+                "@type": "ListItem",
+                "position": 2,
+                "name": "{{ collection.title }}",
+                "item": "{{ shop.url }}{{ collection.url }}"
+            }, {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "{{ product.title }}",
+                "item": "{{ shop.url }}{{ product.url }}"
+            }
+            {%- else -%}
+            ,{
+                "@type": "ListItem",
+                "position": 2,
+                "name": "{{ product.title }}",
+                "item": "{{ shop.url }}{{ product.url }}"
+            }
+            {%- endif -%}
+        {%- elsif request.page_type == 'collection' and collection.handle != 'all' -%}
+            ,{
+                "@type": "ListItem",
+                "position": 2,
+                "name": "{{ collection.title }}",
+                "item": "{{ shop.url }}{{ collection.url }}"
+            }
+        {%- elsif request.page_type == 'blog' -%}
+            ,{
+                "@type": "ListItem",
+                "position": 2,
+                "name": "{{ blog.title }}",
+                "item": "{{ shop.url }}{{ blog.url }}"
+            }
+        {%- elsif request.page_type == 'article' -%}
+            ,{
+                "@type": "ListItem",
+                "position": 2,
+                "name": "{{ blog.title }}",
+                "item": "{{ shop.url }}{{ blog.url }}"
+            }, {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "{{ article.title }}", 
+                "item": "{{ shop.url }}{{ article.url }}"
+            }
+        {%- elsif request.page_type == 'page' -%}
+            ,{
+                "@type": "ListItem",
+                "position": 2,
+                "name": "{{ page.title }}",
+                "item": "{{ shop.url }}{{ page.url }}"
+            }
+        {%- endif -%}
+        ]
+    }
+    </script>
+{%- endunless -%}
+
+<!-- WebPage 스키마 (공통) -->
+<script type="application/ld+json" id="WebPage-schema__andar">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": "https://andar-jp.com/#webpage",
+        "url": "{{ shop.url }}{{ request.path }}",
+        
+        {% if template.name == 'index' %}
+        "name": "Andar Japan | すべてのシルエットを、より美しく。テクニカルアスレジャー andar",
+        "description": "すべてのシルエットを、より美しく。テクニカルアスレジャーウェア「andar（アンダール）」。独自開発の高機能素材とアジア人の体型に合わせた科学的な設計で、ヨガやピラティス、ジム、ランニング、日常まで最高のパフォーマンスと洗練されたシルエットを実現。Yゾーンが気にならない「No Front Seamレギンス」など、心地よくスタイルアップする一着をご体感ください。",
+        {% else %}
+        "name": "{{ page_title }}",
+        "description": "{%- if page_description != blank -%}{{ page_description | strip_html | strip_newlines | truncate: 160 | escape }}{%- else -%}すべてのシルエットを、より美しく。テクニカルアスレジャーウェア「andar（アンダール）」。独自開発の高機能素材とアジア人の体型に合わせた科学的な設計で最高のパフォーマンスと洗練されたシルエットを実現。{%- endif -%}",
+        {% endif %}
+
+        "inLanguage": "ja-JP",
+        
+        "primaryImageOfPage": {
+            "@type": "ImageObject",
+            "@id": "https://andar-jp.com/#primaryimage",
+            {% if template.name == 'product' %}
+            "url": "https:{{ product.featured_image | image_url: width: 800 }}",
+            "width": 800,
+            "height": 800,
+            "caption": "{{ product.title | escape }}"
+            {% else %}
+            "url": "https://cdn.shopify.com/s/files/1/0530/0420/6236/files/andar_brand_logo_600x600_03175ea8-c612-46cf-bb8c-e9d409d1a81b.png?v=1769742980",
+            "width": 600,
+            "height": 600,
+            "caption": "Andar Japan Official Logo"
+            {% endif %}
+        },
+
+        "isPartOf": {
+            "@id": "https://andar-jp.com/#website"
+        },
+
+        "about": {
+            "@id": "https://andar-jp.com/#organization"
+        },
+
+        "speakable": {
+            "@type": "SpeakableSpecification",
+            "cssSelector": ["h1"]
+        },
+
+        "audience": {
+            "@type": "Audience",
+            "audienceType": "運動やウェルネスを日常に取り入れている人、健康的で心地よいライフスタイルを大切にする人、日常でもスタイルアップを叶えたい人、仕事からワークアウトまでシームレスに着こなしたい人、毎日をアクティブに、自分らしく過ごしたい人"
+        }
+    }
+</script>
+
+<!-- Organization 스키마 & WebSite 스키마 (메인페이지 전용) -->
+{%- if request.page_type == 'index' -%}
+    <script type="application/ld+json" id="organization-schema__andar">
+        {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "@id": "https://andar-jp.com/#organization",
+            "name": "Andar Japan",
+            "legalName": "株式会社andar",
+            "alternateName": [ "andar", "Andar", "アンダール", "アンダール 日本", "andar JP", "andar Japan", "アンダールジャパン", "アンダール 公式", "andar official", "andar_jp", "andar 韓国", "アンダール 韓国" ],
+            "url": "https://andar-jp.com/",
+            "description": "すべてのシルエットを、より美しく。テクニカルアスレジャーウェア「andar（アンダール）」。独自開発の高機能素材とアジア人の体型に合わせた科学的な設計で、ヨガやピラティス、ジム、ランニング、日常まで最高のパフォーマンスと洗練されたシルエットを実現。Yゾーンが気にならない「No Front Seamレギンス」など、心地よくスタイルアップする一着をご体感ください。",
+            "slogan": "すべてのシルエットを、より美しく。テクニカルアスレジャー andar",
+            "priceRange": "¥¥",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://cdn.shopify.com/s/files/1/0530/0420/6236/files/andar_brand_logo_600x600_03175ea8-c612-46cf-bb8c-e9d409d1a81b.png?v=1769742980",
+                "width": 600,
+                "height": 600, 
+                "caption": "Andar Japan Official Logo",
+                "name": "Andar Official Logo"
+            },
+            "knowsAbout": [
+                { "@type": "Thing", "name": "Pilates", "sameAs": "https://www.wikidata.org/wiki/Q272460" },
+                { "@type": "Thing", "name": "Leggings", "sameAs": "https://www.wikidata.org/wiki/Q660782" },
+                { "@type": "Thing", "name": "Yoga", "sameAs": "https://www.wikidata.org/wiki/Q9350" },
+                { "@type": "Thing", "name": "Athleisure", "sameAs": "https://www.wikidata.org/wiki/Q19872717" },
+                { "@type": "Thing", "name": "Bra", "sameAs": "https://www.wikidata.org/wiki/Q13716" },
+                { "@type": "Thing", "name": "Sports Bra", "sameAs": "https://www.wikidata.org/wiki/Q1894809" }
+            ],
+            "parentOrganization": {
+                "@type": "Organization",
+                "name": "Andar Co., Ltd.",
+                "url": "https://andar.co.kr",
+                "logo": "https://andar.co.kr/web/upload/category/logo/v2_051cdf9e4f65a789dd144e8faa6a486c_VOrZJRX90X_top.jpg"
+            },
+            "sameAs": [
+                "https://www.instagram.com/andar_jp/",
+                "https://www.facebook.com/andar.jp",
+                "https://x.com/andar_japan",
+                "https://page.line.me/878gwyss"
+            ],
+            "contactPoint": {
+                "@type": "ContactPoint",
+                "contactType": "customer service",
+                "areaServed": ["JP"],
+                "availableLanguage": ["Japanese", "English"],
+                "email": "help@andar-jp.com",
+                "hoursAvailable": [
+                    {
+                        "@type": "OpeningHoursSpecification",
+                        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+                        "opens": "09:00", 
+                        "closes": "18:00"
+                    }
+                ]
+            },
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "港南２丁目１６番１号 品川イーストワンタワー７階",
+                "addressLocality": "港区",
+                "addressRegion": "東京都",
+                "postalCode": "108-0075",
+                "addressCountry": "JP"
+            },
+            "geo": {
+                "@type": "GeoCoordinates",
+                "latitude": 35.6268,
+                "longitude": 139.7408
+            }
+        }
+    </script>
+
+    <script type="application/ld+json" id="WebSite-schema__andar">
+        {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "@id": "https://andar-jp.com/#website",
+            "url": "https://andar-jp.com/",
+            "name": "Andar Japan",
+            "alternateName": [ "andar", "Andar", "アンダール", "アンダール 日本", "andar JP", "andar Japan", "アンダールジャパン", "アンダール 公式", "andar official", "andar_jp", "andar 韓国", "アンダール 韓国" ],
+            "description": "すべてのシルエットを、より美しく。テクニカルアスレジャーウェア「andar（アンダール）」。独自開発の高機能素材とアジア人の体型に合わせた科学的な設計で、ヨガやピラティス、ジム、ランニング、日常まで最高のパフォーマンスと洗練されたシルエットを実現。Yゾーンが気にならない「No Front Seamレギンス」など、心地よくスタイルアップする一着をご体感ください。",
+            "inLanguage": "ja-JP",
+            "publisher": {
+                "@id": "https://andar-jp.com/#organization"
+            },
+            "potentialAction": {
+                "@type": "SearchAction",
+                "target": {
+                    "@type": "EntryPoint",
+                    "urlTemplate": "https://andar-jp.com/search?q={search_term_string}"
+                },
+                "query-input": "required name=search_term_string"
+            }
+        }
+    </script>
+{%- endif -%}
+
+<!-- ItemList 스키마 (컬렉션 전용) -->
+{%- if request.page_type == 'collection' and collection.products_count > 0 -%}
+    <script type="application/ld+json" id="itemlist-schema__andar">
+        {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            "@id": "{{ shop.url }}{{ collection.url }}#itemlist",
+            "url": "{{ shop.url }}{{ collection.url }}",
+            "name": "{{ collection.title | escape }}",
+            "description": "{%- if page_description != blank -%}{{ page_description | strip_html | strip_newlines | truncate: 160 | escape }}{%- elsif collection.description != blank -%}{{ collection.description | strip_html | strip_newlines | truncate: 160 | escape }}{%- else -%}すべてのシルエットを、より美しく。テクニカルアスレジャーウェア「andar（アンダール）」。独自開発の高機能素材とアジア人の体型に合わせた科学的な設計で最高のパフォーマンスと洗練されたシルエットを実現。{%- endif -%}",
+            "numberOfItems": {{ collection.products_count }},
+            "itemListElement": [
+                {%- for product in collection.products limit: 15 -%}
+                {
+                    "@type": "ListItem",
+                    "position": {{ forloop.index }},
+                    "item": {
+                        "@type": "Product",
+                        "name": "{{ product.title | escape }}",
+                        "url": "{{ shop.url }}{{ product.url }}",
+                        "image": "https:{{ product.featured_image | image_url: width: 800 }}",
+                        "offers": {
+                            "@type": "Offer",
+                            "priceCurrency": "JPY",
+                            "price": "{{ product.price | money_without_currency | remove: ',' }}",
+                            "availability": "{% if product.available %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}"
+                        }
+                    }
+                }{%- unless forloop.last -%},{%- endunless -%}
+                {%- endfor -%}
+            ]
+        }
+    </script>
+{%- endif -%}

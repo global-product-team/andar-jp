@@ -1,0 +1,60 @@
+<style> 
+#similar:not(:has(.swiper-slide)) {
+  display: none !important;
+}
+  #similar .pf-hide{visibility: visible !important;}
+.__pf [style*="--cw"] { padding: 0; }
+.swiper-button-prev, .swiper-container-rtl .swiper-button-next { background-image: none !important; }
+.swiper-button-next, .swiper-container-rtl .swiper-button-prev { background-image: none !important; }
+.similar-pro-box .swiper-pagination { background-color: #D9DBE0; }
+.similar-pro-box .swiper-pagination-progressbar .swiper-pagination-progressbar-fill { background-color: #212326; }
+.swiper-button-next, .swiper-button-prev {top:35%;}
+@media (min-width:1025px) {
+  .product-thirdover .swiper-slide { max-width: 422px !important; }
+}
+</style>
+
+<script>
+
+  /* 스와이퍼 3개 이상 */
+   document.addEventListener('DOMContentLoaded', function() {
+    var swiper1 = new Swiper('.product-thirdover', {
+        spaceBetween: 17,
+        slidesPerView: 3,
+        slidesOffsetBefore: 0,
+        slidesOffsetAfter: 0,
+        loop: false,
+        navigation: {
+            nextEl: ".similar-pro-box .swiper-button-next",
+            prevEl: ".similar-pro-box .swiper-button-prev",
+        },
+        pagination: {
+            el: ".similar-pro-box .swiper-pagination",
+            type: 'progressbar',
+        },
+        breakpoints: {
+            1025: {
+                spaceBetween: 10,
+                slidesPerView: 1.15,
+            },
+        }
+    });
+}); 
+
+
+  document.addEventListener('DOMContentLoaded', function() {
+    if (document.querySelectorAll('.inner-des').length === 0) {
+        var fakeNextElements = document.querySelectorAll('.similar-pro-box .swiper-button-next');
+        var fakePrevElements = document.querySelectorAll('.similar-pro-box .swiper-button-prev');
+        
+        fakeNextElements.forEach(function(element) {
+            element.style.top = '45%';
+        });
+        
+        fakePrevElements.forEach(function(element) {
+            element.style.top = '45%';
+        });
+    }
+});
+
+</script>

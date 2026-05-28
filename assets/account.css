@@ -1,0 +1,141 @@
+#recover:target {
+  display: block;
+}
+#recover:target ~ #login {
+  display: none;
+}
+.account__header {
+  margin-block-end: calc(var(--spacing) * 4);
+}
+.address {
+  border-block-start: 1px solid var(--color-divider);
+  padding-block: 32px;
+  padding-inline: 0;
+}
+tfoot tr:last-child .t-td:before {
+  color: var(--color-normal-text);
+}
+.bill-address {
+  border-block-end: 1px solid var(--color-divider);
+}
+.customer-order .s-content > p {
+  padding-block-end: calc(var(--spacing) * 4);
+  margin: 0;
+  color: var(--color-light-text);
+}
+.customer-order table tfoot tr {
+  border: none;
+}
+@media (max-width: 768px) {
+  .t-tr {
+    border-block-start: 1px solid var(--color-divider);
+    border-bottom: none;
+    display: block;
+  }
+  .t-td {
+    display: flex;
+    justify-content: space-between;
+  }
+  .t-td:before {
+    content: attr(data-name);
+    color: var(--color-light-text);
+    margin-inline-end: 20px;
+  }
+  th,
+  td {
+    padding-block: 8px;
+    padding-inline: 0px;
+  }
+  .t-thead {
+    display: none;
+  }
+  .customer-order tfoot .t-td:first-of-type {
+    display: none;
+  }
+  .customer-order tbody tr:last-child {
+    padding-block-end: 16px;
+    border-block-end: 1px solid var(--color-divider);
+    margin-block-end: 16px;
+  }
+  .customer-order tfoot .tf-tr:last-child {
+    border-block-end: 1px solid var(--color-divider);
+    padding-block-end: 24px;
+    display: block;
+  }
+  .customer-order__position {
+    text-align: end;
+  }
+  .account__header {
+    margin-block-end: 0;
+  }
+}
+@media (min-width: 769px) {
+  .t-tr {
+    border-block-end: 1px solid var(--color-divider);
+  }
+  .account-adress .address {
+    padding-block: 48px;
+    padding-inline: 0;
+  }
+  .customer-order tfoot .tf-tr:first-child .t-td {
+    padding-block-start: 32px;
+  }
+}
+
+/* Theme Update Custom CSS - HeeJun [ 26/03/25 ] */
+
+.pc__only { display: block; }
+.mo__only { display: none; }
+.account__container { position: relative; padding: 60px 10px 150px; }
+#login { position: relative; display: block; max-width: 400px; margin: 0 auto; }
+
+#login .login__sub-title { font-size: 18px; margin: 0 0 20px; text-align: center; }
+#login .login__sub-title strong { font-size: 30px; font-weight: 700; padding: 12px 0 0; display: block; line-height: 1.4em; letter-spacing: -1px; }
+#login .login__explanline { position: relative; display: block; margin: 20px auto 0; text-align: center; }
+#login .login__explanline .explanline__item { list-style: none; font-size: 13px; }
+#login .login__explanline .explanline__list { list-style: none; font-size: 13px; color: #999; display: block; }
+
+#login .login__line-wrap { padding: 25px 0 50px; }
+#login .login__line-wrap .socialplus-login-button-link { font-size: 15px; display: flex; justify-content: center; align-items: center; width: 100%; background: #06c755; color: #fff; text-align: center; padding: 11px 0; }
+#login .login__line-wrap .socialplus-login-button-wrapper-last { margin: 0; max-width: unset; }
+#login .login__line-wrap .socialplus-login-button-link img { margin: 0 7px 0 0; }
+
+#login .login__text-divider { display: flex; align-items: center; color: #999; font-size: 16px; padding-bottom: 30px; margin: 0; }
+#login .login__text-divider::before,
+#login .login__text-divider::after { content: ""; height: 1px; background-color: #333; flex-grow: 1; background: #ddd; }
+
+#login .login__text-divider::before { margin-right: 3rem; }
+#login .login__text-divider::after { margin-left: 3rem; }
+
+#login #customer_login label { display: none;}
+#login #customer_login input { border: 1px solid rgba(9, 12, 38, .12); border-radius: 0; font-size: 15px; height: 44px; }
+#login #customer_login input:focus { border: 1px solid #000; }
+#login #customer_login input::placeholder { color: rgba(9, 12, 38, .35); }
+
+#login .id-input__wrap { position: relative; display: block; margin: 0 0 16px; }
+#login .password-input__wrap { position: relative; display: block; margin: 0 0 24px; }
+#login .login__btn { position: relative; display: block; width: 100%; text-align: center; background: #000; color: #fff; border: 0; font-size: 15px; height: 50px; margin: 0 0 24px; }
+#login .login__btn .btn-primary__content { line-height: 1; }
+
+#login .login-help-wrap { display: flex; align-items: center; justify-content: center; gap: 25px; }
+#login .login-help-wrap .create-account-bt { margin: 0; padding: 0; text-decoration: unset; }
+
+#recover label { display: none; }
+#recover input { border: 1px solid rgba(9, 12, 38, .12); border-radius: 0px; font-size: 15px; height: 44px; }
+#recover input:focus { border: 1px solid #000; }
+#recover input::placeholder { color: rgba(9, 12, 38, .35); }
+
+#recover { max-width: 400px; margin: 0 auto; padding: 120px 0 80px; }
+#recover .s-header { padding: 0; margin: 0 0 40px; }
+#recover .s-header h2 { font-size: 25px; font-weight: 700; margin-bottom: 15px; color: #000; line-height: 1.3em;  }
+#recover .s-header p  { font-size: 15px color: #333 }
+#recover .recover-info-btn-wrap { display: flex; align-items: center; justify-content: center; flex-direction: column-reverse; margin-top: 25px; }
+#recover .send-email__btn { width: 155px; height: 50px; text-align: center; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 500; background: #000; color: #fff; margin: 0 0 40px; }
+#recover .recover-info-btn-wrap a { width: 100%; font-size: 13px; text-decoration: none; color: #333; font-weight: 500; margin-top: 0; min-height: auto; padding: 0; }
+
+@media (max-width: 768px) {
+  .pc__only { display: none; }
+  .mo__only { display: block; }
+
+  #login .login__sub-title strong { font-size: 24px; }
+}

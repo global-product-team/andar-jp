@@ -1,0 +1,72 @@
+{
+  "type": "footer",
+  "name": "Footer Group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "menu-0": {
+          "type": "menu",
+          "settings": {
+            "heading": "Shop Celia",
+            "menu": "footer"
+          }
+        },
+        "menu-1": {
+          "type": "menu",
+          "settings": {
+            "heading": "Company",
+            "menu": "footer"
+          }
+        },
+        "menu-2": {
+          "type": "menu",
+          "disabled": true,
+          "settings": {
+            "heading": "Footer menu",
+            "menu": "footer"
+          }
+        },
+        "menu-3": {
+          "type": "menu",
+          "disabled": true,
+          "settings": {
+            "heading": "Footer menu",
+            "menu": "footer"
+          }
+        }
+      },
+      "block_order": [
+        "menu-0",
+        "menu-1",
+        "menu-2",
+        "menu-3"
+      ],
+      "settings": {
+        "color_scheme": "scheme-2",
+        "enable_back_to_top": true,
+        "enable_collapse": false,
+        "remove_padding_top": false,
+        "remove_padding_bottom": false,
+        "logo_width": 110,
+        "heading": "Our Commitment To Society",
+        "description": "<p>Big thanks to <a href=\"https://lanaofficial.vn/\" target=\"_blank\"><span style=\"text-decoration:underline\">Lana Official</span></a> for providing us with their gorgeous product imagery. For genuine purchases of their products, please visit their website.</p>",
+        "contact_heading": "Contact",
+        "show_info": true,
+        "enable_newsletter": true,
+        "newsletter_heading": "Exclusive benefits",
+        "newsletter_description": "<p>Subscribe to get special offers, free giveaways, and once-in-a-lifetime deals</p>",
+        "newsletter_color_background": "#101010",
+        "newsletter_color": "#ffffff",
+        "show_currency_selector": true,
+        "show_language_selector": true,
+        "social_heading": "Follow us",
+        "show_socical_icons": true,
+        "show_payment_methods": true
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

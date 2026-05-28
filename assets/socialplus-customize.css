@@ -1,0 +1,24 @@
+.text-divider {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.text-divider::before,
+.text-divider::after {
+  content: '';
+  height: 1px;
+  background-color: #333;
+  flex-grow: 1;
+}
+.text-divider::before {
+  margin-right: 1rem;
+}
+.text-divider::after {
+  margin-left: 1rem;
+}
+
+.socialplus-form-submit-button.button.btn{
+  color:#fff;
+  border-radius:0;
+  padding:10px 24px;
+}

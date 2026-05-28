@@ -1,0 +1,406 @@
+{%- liquid
+  assign section_id = section.id | md5 | truncate: 12, ''
+  capture icon_chevron_down
+    render 'icon-chevron-down', class: ''
+  endcapture
+  capture icon_chevron_down_with_class
+    render 'icon-chevron-down', class: 'ml-8 fs-0 d-none-md '
+  endcapture
+-%}
+
+<footer class="ad-footer" data-mount="footer-accordion">
+  <div class="page-width">
+    <div class="footer__top">
+      <div class="logo_wrap">
+        <svg width="103" height="69" viewBox="0 0 103 69" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18.1513 57.9346C18.1513 56.5282 17.8098 55.2131 17.1287 53.9929C16.4492 52.7744 15.5165 51.8057 14.3339 51.0904C13.1479 50.3748 11.8395 50.0172 10.407 50.0172C8.95154 50.0172 7.62846 50.3635 6.43102 51.0543C5.23376 51.7469 4.28959 52.6976 3.59855 53.9065C2.90598 55.1136 2.55962 56.4694 2.55962 57.9689C2.55962 59.4243 2.89942 60.7509 3.58219 61.9466C4.26008 63.1439 5.20578 64.0815 6.41468 64.7627C7.62342 65.4437 8.9662 65.7836 10.4444 65.7836C11.8508 65.7836 13.1413 65.4308 14.3125 64.7269C15.487 64.0227 16.4213 63.0737 17.1106 61.8764C17.805 60.6805 18.1513 59.3655 18.1513 57.9346ZM17.9389 64.1645C17.1433 65.3603 16.0864 66.2996 14.7715 66.9791C13.4565 67.6603 12.0157 68 10.4444 68C8.54311 68 6.80015 67.5541 5.21724 66.6639C3.63278 65.772 2.38477 64.5565 1.46843 63.0212C0.555441 61.4842 0.0964355 59.7656 0.0964355 57.8659C0.0964355 55.9873 0.566915 54.2803 1.50618 52.7449C2.44208 51.2078 3.70477 49.9991 5.28938 49.1186C6.87214 48.2398 8.59066 47.8004 10.4446 47.8004C12.0388 47.8004 13.4943 48.1402 14.806 48.8212C16.121 49.5007 17.1663 50.4514 17.9389 51.6701H18.0108V48.2921H20.4741V67.5426H18.0108V64.1645H17.9389Z" fill="#0F0F10" stroke="#0F0F10" stroke-width="0.192857" stroke-miterlimit="10"/>
+          <path d="M33.4243 50.0165C31.595 50.0165 30.133 50.6372 29.0417 51.8821C27.9522 53.125 27.4066 54.7096 27.4066 56.6322V67.5421H24.9432V48.2915H27.4066V50.7548H27.4752C28.0863 49.8174 28.9143 49.0903 29.9598 48.5742C31.0019 48.058 32.147 47.7999 33.3902 47.7999C35.1266 47.7999 36.6326 48.1756 37.9116 48.9255C39.189 49.6769 40.1691 50.7321 40.8502 52.0928C41.5297 53.4552 41.871 55.0265 41.871 56.8088V67.5421H39.4077V56.8088C39.4077 55.4006 39.1496 54.1871 38.6334 53.166C38.1154 52.1451 37.4016 51.3659 36.4854 50.8252C35.5724 50.286 34.5499 50.0165 33.4243 50.0165Z" fill="#0F0F10" stroke="#0F0F10" stroke-width="0.192857" stroke-miterlimit="10"/>
+          <path d="M63.5483 57.9346C63.5483 56.5282 63.2067 55.2131 62.5289 53.9929C61.8462 52.7744 60.9118 51.8057 59.7293 51.0904C58.545 50.3748 57.2366 50.0171 55.8072 50.0171C54.3289 50.0171 52.9911 50.3634 51.7939 51.0543C50.5967 51.7469 49.6573 52.6976 48.9793 53.9065C48.2966 55.1136 47.9567 56.4694 47.9567 57.9689C47.9567 59.4243 48.2966 60.7459 48.9793 61.9303C49.6573 63.1145 50.5967 64.0521 51.7939 64.7447C52.9911 65.4373 54.3405 65.7836 55.8416 65.7836C57.248 65.7836 58.5385 65.4308 59.713 64.7269C60.8841 64.0227 61.8185 63.0737 62.5079 61.8764C63.202 60.6805 63.5483 59.3655 63.5483 57.9346ZM63.3359 64.1645C62.5143 65.3847 61.4426 66.3273 60.1162 66.9971C58.7898 67.6653 57.3639 68 55.8416 68C53.9384 68 52.1973 67.5541 50.6143 66.6639C49.0298 65.772 47.7819 64.5565 46.8655 63.0211C45.9506 61.484 45.4934 59.7655 45.4934 57.8659C45.4934 55.9873 45.9637 54.2804 46.9031 52.7449C47.839 51.2078 49.1017 49.9991 50.6864 49.1186C52.2692 48.2398 53.9876 47.8003 55.8416 47.8003C57.3409 47.8003 58.7621 48.1336 60.0999 48.8017C61.4362 49.4715 62.5141 50.4025 63.3357 51.6H63.4076V41.5002H65.8692V67.5427H63.4076V64.1647L63.3359 64.1645Z" fill="#0F0F10" stroke="#0F0F10" stroke-width="0.192857" stroke-miterlimit="10"/>
+          <path d="M87.7604 57.9346C87.7604 56.5282 87.4189 55.2131 86.7379 53.9929C86.0584 52.7744 85.1255 51.8057 83.9413 51.0904C82.757 50.3748 81.4486 50.0172 80.0162 50.0172C78.5606 50.0172 77.2376 50.3635 76.0402 51.0543C74.8428 51.7469 73.8987 52.6976 73.2076 53.9065C72.515 55.1136 72.1687 56.4694 72.1687 57.9689C72.1687 59.4243 72.5086 60.7509 73.1913 61.9466C73.8691 63.1439 74.8149 64.0815 76.0237 64.7627C77.2325 65.4437 78.5752 65.7836 80.052 65.7836C81.4601 65.7836 82.7505 65.4308 83.9218 64.7269C85.0963 64.0227 86.0307 63.0737 86.7198 61.8764C87.4142 60.6805 87.7604 59.3655 87.7604 57.9346ZM87.548 64.1645C86.7525 65.3603 85.6958 66.2996 84.3807 66.9791C83.0657 67.6603 81.625 68 80.052 68C78.1506 68 76.4094 67.5541 74.8264 66.6639C73.2421 65.772 71.994 64.5565 71.0777 63.0212C70.1645 61.4841 69.7056 59.7655 69.7056 57.8659C69.7056 55.9873 70.1761 54.2804 71.1152 52.7449C72.0511 51.2078 73.3138 49.9991 74.8985 49.1186C76.4813 48.2398 78.1997 47.8004 80.0522 47.8004C81.6481 47.8004 83.1034 48.1402 84.4151 48.8212C85.7301 49.5007 86.7754 50.4514 87.548 51.6701H87.6199V48.2921H90.0833V67.5426H87.6199V64.1645H87.548Z" fill="#0F0F10" stroke="#0F0F10" stroke-width="0.192857" stroke-miterlimit="10"/>
+          <path d="M97.0165 48.2922V51.0707H97.0851C97.5327 50.0402 98.1697 49.2609 99.0046 48.7316C99.8375 48.204 101.002 47.8936 102.507 47.7989V50.4026H102.472C100.734 50.5676 99.3899 51.172 98.4426 52.2158C97.4919 53.2597 97.0167 54.5794 97.0167 56.1755V67.5428H94.5533V48.2922H97.0165Z" fill="#0F0F10" stroke="#0F0F10" stroke-width="0.192857" stroke-miterlimit="10"/>
+          <path d="M52.3197 0C49.5563 0 48.1539 1.26255 46.7896 3.30386C45.4252 5.3452 36.4215 19.8941 35.0469 21.8729C35.0469 21.8729 33.0528 20.7172 30.8032 20.3003C27.5706 19.7018 24.6425 19.9979 24.6425 19.9979C24.6425 19.9979 25.8042 22.5499 28.4288 25.8098C30.6511 28.5701 34.0972 31.298 37.7117 33.2076C42.6135 35.7975 48.4941 37.6471 55.9234 37.6511C61.8713 37.6543 66.5763 35.5492 68.1271 34.6755C71.4269 32.8166 71.8855 31.5829 71.8855 31.5829C71.8855 31.5829 65.4737 35.0789 59.5478 35.2871C53.0392 35.516 50.2442 34.3059 47.2377 32.548C44.5299 30.965 42.4607 28.0907 40.4472 25.8826C39.2723 24.5944 37.2952 23.1957 37.2952 23.1957C37.2952 23.1957 42.2575 21.4432 44.0992 20.3908C46.0435 19.2798 47.8324 17.6164 48.9155 16.0611C50.0991 14.3614 50.6235 12.2632 52.5281 12.2632C54.4491 12.2632 55.0393 14.0517 56.414 15.6972C58.0122 17.6101 59.8808 18.7174 62.193 19.6825C64.574 20.6762 68.5071 21.5169 68.5071 21.5169C68.5071 21.5169 65.7572 22.3226 62.6906 23.8437C58.3384 26.0025 57.2195 27.6629 51.7161 27.6741C49.5706 27.6782 47.5502 27.122 46.1129 26.4971C44.6757 25.8724 42.8426 24.8932 42.8426 24.8932C42.8426 24.8932 45.2832 27.7296 46.5851 28.7224C48.9597 30.5336 51.8549 32.2609 57.7983 32.2357C62.6931 32.2148 67.9186 30.2978 70.3166 28.7363C75.2531 25.5217 77.2838 21.6334 77.9609 19.7693C77.9609 19.7693 75.3851 19.9186 73.7186 20.2241C71.9492 20.5484 69.84 21.1134 69.84 21.1134C69.84 21.1134 59.0186 5.13564 57.7495 3.29685C56.3884 1.32507 54.8193 0 52.3197 0Z" fill="#0F0F10"/>
+        </svg>
+      </div>
+      <div class="footer-contact">
+        <div class="footer-contact__flex">
+          <p class="footer-contact__title">ECHOMARKETING JAPAN</p>
+          <div class="footer-contact__chat"><span>チャットでお問い合わせ</span></div>
+        </div>
+        
+
+        <div class="footer-contact__info pc-only">
+          <span>サポートセンターの営業時間 : 平日 9:00〜17:30</span>
+        </div>
+
+        <div class="footer-contact__info mo-only">
+          <p>サポートセンターの営業時間 : 平日 9:00〜17:30</p>
+        </div>
+
+        <ul class="footer-contact__notice">
+          <li>土・日・韓国の祝日は除く</li>
+          <li>お電話によるサポートは行っておりません。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <nav class="nav">
+        <ul>
+          <li class="menu_link footer-company-info-wrap">
+            <a class="footer-company-info-title"
+              data-dc-action="toggle"
+              data-dc-option-target="next"
+            >
+              会社情報 ｜ 店舗情報（韓国）
+            </a>
+            <ul>
+              <li class="pc-only">
+                <span class="company-address">
+                  〒108-0075 東京都港区港南２丁目１６番 １号品川イーストワンタワー７階 &nbsp (ご返送先は別途ご案内いたします。)
+                </span>
+                <p class="company-boss">
+                  代表者 : Cheol Woong Kim 
+                  <span class="divider">|</span>
+                  法人番号：8010001218814
+                </p>
+                <p class="security-manager">
+                  <span>店舗運営・セキュリティ責任者 : チェ</span>
+                  <span class="divider">|</span>
+                  <a href="https://andar-jp.com/pages/kr-store">
+                    <span class="company-title">店舗情報（韓国）詳細はこちらから</span>
+                  </a>
+                </p>
+
+                <p class="mailto-info">
+                  <span>ご利用に関するお問い合わせ：</span>
+                  <a href="mailto:help@andar-jp.com">help@andar-jp.com</a> 
+                </p>
+
+              </li>
+              <li class="mo-only">
+                <p class="company-address">
+                  <span>〒108-0075 <br></span>
+                  <span>東京都港区港南２丁目１６番 １号品川イーストワンタワー７階<br></span>
+                  <span>(ご返送先は別途ご案内いたします。)<br></span>
+                </p>
+                <p class="company-boss">
+                  <span>代表者 : Cheol Woong Kim</span>
+                  <span>法人番号：8010001218814</span> 
+                </p>
+                <p class="security-manager">
+                  <span>店舗運営・セキュリティ責任者 : チェ</span>
+                  <a href="https://andar-jp.com/pages/kr-store">
+                    <span class="company-title">店舗情報（韓国）詳細はこちらから</span>
+                  </a>
+                </p>
+
+                <p class="mailto-info">
+                  <span>ご利用に関するお問い合わせ：</span>
+                  <a href="mailto:help@andar-jp.com">help@andar-jp.com</a> 
+                </p>
+
+              </li>
+            </ul>
+          </li>
+
+          {% for link in linklists['footer-new'].links %}
+            <li class="menu_link how-to-use">
+              <a
+                class="footer-how-to-usde-title"
+                data-dc-action="toggle"
+                data-dc-option-target="next"
+              >
+                {{ link.title }}
+              </a>
+
+              {% if link.links != blank %}
+                <ul>
+                  {% for child_link in link.links %}
+                    <li>
+                      <a href="{{ child_link.url }}">
+                        {{ child_link.title }}
+                      </a>
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+
+        <div class="nav-right__inner pc-only">
+
+          <div class="right-sns__box">
+            <p class="right-sns__title">SNS</p>
+            <ul class="right-sns__list">
+              <li class="right-sns__item"><a href="https://www.instagram.com/andar_jp">Instagram</a></li>
+              <li class="right-sns__item"><a href="https://www.facebook.com/andar.jp">Facebook</a></li>
+              <li class="right-sns__item"><a href="https://x.com/andar_japan">X</a></li>
+            </ul>
+          </div>
+
+          <div class="right-service__box">
+            <p class="right-service__title">ご利用について</p>
+            <ul class="right-service__list">
+              <li class="right-service__item"><a href="https://andar-jp.com/pages/terms-of-service">利用規約</a></li>
+              <li class="right-service__item"><a href="https://andar-jp.com/pages/shipping">お支払い・配送</a></li>
+              <li class="right-service__item"><a href="https://andar-jp.com/pages/returns-exchanges">交換・返品</a></li>
+            </ul>
+          </div>
+
+          <div class="right-info__box">
+            <ul class="right-info__list">
+              <li class="right-info__item"><a href="https://andar-jp.com/pages/privacy-policy">個人情報保護方針</a></li>
+              <li class="right-info__item"><a href="https://andar-jp.com/pages/tokutei">特定商取引に関する法律に基づく表記</a></li>
+              <li class="right-info__item"><a href="https://andar-jp.com/policies/terms-of-service">Terms of Service</a></li>
+              <li class="right-info__item"><a href="https://andar-jp.com/pages/refund-policy">Refund Policy</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <ul class="sns-box mo-only">
+          <li class="sns-list">
+            <a target="_blank" href="https://www.instagram.com/andar_jp" class="instagram-btn">
+              <img src="https://cdn.shopify.com/s/files/1/0626/1057/1510/files/jt-instagram.png?v=1774231244">
+            </a>
+          </li>
+          <li class="sns-list">
+            <a target="_blank" href="https://www.facebook.com/andar.jp" class="facebook-btn">
+              <img src="https://cdn.shopify.com/s/files/1/0626/1057/1510/files/jt-facebook.png?v=1774231244">
+            </a>
+          </li>
+          <li class="sns-list">
+            <a target="_blank" href="https://x.com/andar_japan" class="twitter-btn">
+              <img src="https://cdn.shopify.com/s/files/1/0626/1057/1510/files/jt-twitter.png?v=1774231244">
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "t:general.footer",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:general.general"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:general.color_scheme",
+      "default": "accent-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_back_to_top",
+      "label": "t:general.enable_back_to_top",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_collapse",
+      "label": "t:general.enable_collapse_on_mobile",
+      "info": "t:general.text_block_collapse_info"
+    },
+    {
+      "type": "header",
+      "content": "t:general.layout"
+    },
+    {
+      "type": "checkbox",
+      "id": "remove_padding_top",
+      "label": "t:general.remove_padding_top",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "remove_padding_bottom",
+      "label": "t:general.remove_padding_bottom",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "t:general.store_information"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "t:general.logo_image"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "label": "t:general.footer_logo_max_width",
+      "min": 40,
+      "max": 240,
+      "step": 10,
+      "unit": "px",
+      "default": 100
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:general.heading",
+      "default": "About our store"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "t:general.description",
+      "default": "<p>This text area can be used to explain your brand's vision and mission to your customers.</p>"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_follow_on_shop",
+      "label": "t:general.show_follow_on_shop",
+      "info": "t:general.show_follow_on_shop_info",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:general.store_contact"
+    },
+    {
+      "type": "text",
+      "id": "contact_heading",
+      "label": "t:general.heading",
+      "default": "Contact us"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:general.paragraph_contact_info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_info",
+      "label": "t:general.show_email_address_and_phone_number",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:general.newsletter",
+      "info": "t:general.newsletter_info"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_newsletter",
+      "label": "t:general.enable_newsletter",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "newsletter_heading",
+      "label": "t:general.heading",
+      "default": "Newsletter"
+    },
+    {
+      "type": "richtext",
+      "id": "newsletter_description",
+      "label": "t:general.description",
+      "default": "<p>Write a short sentence about what customers can expect from subcribing your newsletter.</p>"
+    },
+    {
+      "type": "color",
+      "id": "newsletter_color_background",
+      "label": "t:general.newsletter_background",
+      "info": "t:general.newsletter_background_info",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "newsletter_color",
+      "label": "t:general.newsletter_content",
+      "info": "t:general.newsletter_content_info",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "header",
+      "content": "t:general.currency_selector",
+      "info": "t:general.currency_selector_info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_currency_selector",
+      "label": "t:general.show_currency_selector",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:general.language_selector",
+      "info": "t:general.language_selector_info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_language_selector",
+      "label": "t:general.show_language_selector",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:general.social_icons"
+    },
+    {
+      "type": "text",
+      "id": "social_heading",
+      "label": "t:general.heading",
+      "default": "Follow us"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:general.paragraph_social_info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_socical_icons",
+      "label": "t:general.show_social_media_icons",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:general.payment_methods",
+      "info": "t:general.payment_methods_info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_methods",
+      "label": "t:general.show_payment",
+      "info": "t:general.show_payment_info",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "t:general.menu",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:general.heading",
+          "default": "Footer menu"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "default": "footer",
+          "label": "t:general.menu",
+          "info": "t:general.menu_items_info"
+        }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      {
+        "type": "menu"
+      }
+    ]
+  }
+}
+{% endschema %}
+

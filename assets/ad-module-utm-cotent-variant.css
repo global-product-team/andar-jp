@@ -1,0 +1,4 @@
+/* JS가 아직 적용 전이면(ready 전) variant 영역은 전부 숨김 */
+[data-mount="utm-content-variant"]:not(.is-variant-ready) [data-variant] {
+  display: none !important;
+}

@@ -1,0 +1,81 @@
+<style>
+.section[data-ui-component="Product Recommendation Section"] { margin: 118px 150px 0px !important;  }
+.recommendation_section { display: none; max-width: 1300px; margin: 0 auto; }
+.product-recommendations { position: relative; }
+.product-recommendations .recommendation_section > div { padding: 0 !important; } 
+.product-recommendations .recommendation-swiper { position: relative; margin-top: 22px; padding-bottom: 130px; overflow: hidden; width: 100%; }
+.product-recommendations .s-header__title{ font-size:var(--font-h1-px-size); color:var(--color-black); font-weight:var(--font-normal); }
+.product-recommendations .vs__item{border-radius:50%; width:20px; height:20px;}
+.product-recommendations .js-carousel-item{margin-right:12px;}
+
+.product-recommendations .recommendation-nav { position: absolute; top: 0px; right: 0; z-index: 10; margin-top:5px;}
+.product-recommendations .recommendation-nav button{ background:none; border:none; height:20px; cursor:pointer; }
+.product-recommendations .recommendation-nav button>img{  width:20px; }
+.product-recommendations .recommendation-prev.swiper-button-disabled,.recommendation-next.swiper-button-disabled {opacity: 0.3;}
+.product-recommendations .recommendation-prev img { transform: rotate(180deg); margin-right:6px;}
+.product-recommendations .variant-swatchs{ margin-top:15px;}
+.product-recommendations .card__heading{ font-size:var(--font-b3-px-size); color:var(--color-black); font-weight:var(--font-normal); margin-top:10px; }
+.product-recommendations .price .price__regular{  font-size:var(--font-b3-px-size); color:var(--color-black); font-weight:var(--font-normal); }
+.product-recommendations .price .subtext{  margin-left: 8px; font-size:var(--font-b3-px-size)!important; color:var(--color-text-light)!important; font-weight:var(--font-normal)!important; }
+.product-recommendations .card__content .price-item { font-size:var(--font-b3-px-size); color:var(--color-black); font-weight:var(--font-normal);}
+.product-recommendations .discount-percent{ margin-left:8px; color:var(--color-accent)!important; font-size:var(--font-b3-px-size); font-weight:var(--font-normal);}
+
+.recommendation-swiper .swiper-pagination { display: none; }
+.recommendation-swiper .swiper-pagination-progressbar-fill { background: #93969d; height: 100%; transform-origin: left; }
+
+.product__recommendations-wrap sht-image-atf{ aspect-ratio: 2 / 3; overflow: hidden;}
+.product__recommendations-wrap sht-image-atf img{width: 100%; height: 100%; object-fit: cover;}
+.product-recommendations .card__badge-container.right .badge{display:none;}
+
+@media (max-width: 768px) {
+   .section[data-ui-component="Product Recommendation Section"] {  margin:48px 0px 120px !important; position:relative!important; z-index:0!important; }
+   .product-recommendations .s-header__title {padding-left:16px; font-size:24px;}
+   .product-recommendations .recommendation-swiper{ padding-bottom: 40px; }
+   .product-recommendations .card__heading{font-size:13px;}
+   .product-recommendations .card__content .price-item{font-size:13px;}
+   {% comment %} .recommendation-swiper .swiper-pagination { display: block;   margin: 400px 16px 0; height: 2px; background: #e8eaed;  width: calc(100% - 32px); height: 2px; background: #e8eaed;  } {% endcomment %}
+   .recommendation-nav{display:none;}
+   .recommendation-swiper .card__content--outer{padding: 0px 16px; }
+   .product-recommendations .js-carousel-item{margin-right:0px;}
+   .product-recommendations .price .subtext{margin-left:6px;}
+}
+
+</style>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const observer = new MutationObserver(() => {
+    const swiperEl = document.querySelector('.recommendation-swiper');
+    const slides = swiperEl?.querySelectorAll('.swiper-slide');
+
+    if (!swiperEl || !slides.length) return;
+
+    observer.disconnect();
+
+    new Swiper(swiperEl, {
+      slidesPerView: 'auto',
+      spaceBetween: 8,
+      slidesOffsetAfter: 0,
+      breakpoints: {
+        768: {
+          slidesPerView: 2,
+          spaceBetween: 0,
+          slidesOffsetAfter: 20
+        }
+      },
+      pagination: {
+          el: '.recommendation-swiper .swiper-pagination',
+          type: 'progressbar'
+      },
+      navigation: {
+        prevEl: '.recommendation-prev',
+        nextEl: '.recommendation-next'
+      },
+      watchOverflow: true
+    });
+  });
+
+  observer.observe(document.body, { childList: true, subtree: true });
+});
+</script>

@@ -1,0 +1,248 @@
+{% comment %} 기존 테마 원본 코드 {% endcomment %}
+{% comment %} <sht-cart-noti id="cartNotificationPanel" class="js-cartNotificationPanel cart-notification w-100 zi-7 no-focus-visible left-0 right-0 d-block p-absolute visible-xs maw-100 opacity-1" tabindex="-1" hidden="true">
+    <div data-type="cart-notification-panel-wrapper" class="js-cart-notification-panel-wrapper p-relative" >
+      <div class="focus-inset js-cart-notification-panel-container" aria-modal="true" aria-label="{{ 'general.cart.item_added' | t }}" role="dialog" tabindex="-1">
+        <div class="d-flex middle-xs between-xs mb-24">
+          <p class="m-zero d-flex middle-xs ">
+            <span class="icon icon--small btn-icon bs-none color-accent-2 fs-0 mr-8">
+              {%- render 'icon-check-mark', size: 16 -%}
+            </span>
+            {{ "general.cart.success_message" | t }}
+          </p>
+          <button type="button" class="btn btn-icon btn-small btn-secondary--animate js-cart-notification-panel-close-btn" aria-label="{{ 'accessibility.close' | t }}" >
+            {% render 'icon-close' %}
+          </button>
+        </div>
+        {% if settings.cart_show_free_shipping_notification and settings.cart_minimum_order_price_for_free_shipping != blank %}
+          <div class="cart-notification-free-shipping js-cart-notification-free-shipping top-xs pb-8 pt-8"></div>
+        {% endif %}
+        <div class="js-cart-notification-panel-content cart-notification-panel-content d-grid top-xs mt-16 mb-24 gap-16 "></div>
+        <div class="cart-notification__links">
+          <a href="{{ routes.cart_url }}" {% if settings.cart_type == 'drawer' %} role="button" onclick="event.preventDefault();try { window.cartNotificationPanel.close(); window.shtCartDrawer.openDrawer(SHTHelper.qs('.js-header-cart-status-btn')); } catch(err) { window.location.assign('{{ routes.cart_url }}');}" {% endif %} aria-haspopup="true" aria-expanded="false" aria-controls="shtCartDrawer" class="btn btn-large btn-secondary--animate w-100 mb-16">
+            <span class="d-block o-hidden p-relative">
+              <span class="btn-secondary__content">
+                {{ "general.cart.view" | t }} (<span class="js-cart-notification-panel-item-count-content"></span>)
+              </span>
+            </span>
+          </a>
+          <form action="{{ routes.cart_url }}" method="post" id="cart-notification-form">
+            <button class="btn btn-large btn-primary--animate w-100 js-cart-notification-panel-btn mb-16" name="checkout">
+              <span class="d-block o-hidden p-relative">
+                <span class="btn-primary__content">
+                  {{ "sections.cart.checkout" | t }}
+                </span>
+              </span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </sht-cart-noti> {% endcomment %}
+
+
+
+
+  
+{% comment %} 라이브 복붙한 코드 {% endcomment %}
+  <sht-cart-noti id="cartNotificationPanel" class="js-cartNotificationPanel cart-notification w-100 zi-7 no-focus-visible left-0 right-0 d-block p-absolute visible-xs maw-100 opacity-1" tabindex="-1" hidden="true">
+    <div data-type="cart-notification-panel-wrapper" class="js-cart-notification-panel-wrapper p-relative" >
+        <div class="cart_button_bar">
+          <button type="button" class="btn btn-icon btn-small btn-secondary js-cart-notification-panel-close-btn" aria-label="{{ 'accessibility.close' | t }}" >
+            {% render 'icon-close-new' %}
+          </button>
+        </div>  
+      <div class="focus-inset js-cart-notification-panel-container" aria-modal="true" aria-label="{{ 'general.cart.item_added' | t }}" role="dialog" tabindex="-1">
+        <div class="d-flex middle-xs between-xs mb-24 cart-added-check-wrap">
+          <p class="m-zero d-flex middle-xs cart-added-check-text">
+            <span class="icon icon--small btn-icon bs-none color-accent-2 fs-0 mr-8">
+              {%- render 'icon-check-mark-new', size: 24 -%}
+            </span>
+            {% comment %}{{ "general.cart.success_message" | t }} {% endcomment %}
+            商品がカートに追加されました！
+          </p>
+
+        </div>
+        {% if settings.cart_show_free_shipping_notification and settings.cart_minimum_order_price_for_free_shipping != blank %}
+          <div class="cart-notification-free-shipping js-cart-notification-free-shipping top-xs pb-8 pt-8"></div>
+        {% endif %}
+
+        <!-- 비회원 로그인 버튼 -->
+        {% unless customer %}
+          <div id="cart-notification-login-btn">
+            <a class="login_redirect" data-source="cartNotification" href="{{ routes.account_login_url }}?return_to={{ request.path }}">ログイン</a>
+            <span>すると、さらに多くの特典を受け取れます。</span>
+          </div>
+        {% endunless %}
+
+
+        <div class="js-cart-notification-panel-content cart-notification-panel-content top-xs"></div>
+
+
+        <div class="cart-notification__btn-wrap">
+          <div class="cart-notification__keep-shopping">
+            <button type="button" class="js-cart-notification-panel-close-btn" aria-label="{{ 'accessibility.close' | t }}">お買い物を続ける</button>
+          </div>
+          <div class="cart-notification__links">
+            <a href="{{ routes.cart_url }}" {% if settings.cart_type == 'drawer' %} role="button" onclick="event.preventDefault();try { window.cartNotificationPanel.close(); window.shtCartDrawer.openDrawer(SHTHelper.qs('.js-header-cart-status-btn')); } catch(err) { window.location.assign('{{ routes.cart_url }}');}" {% endif %} aria-haspopup="true" aria-expanded="false" aria-controls="shtCartDrawer" class="btn btn-large btn-secondary w-100 mb-16">
+              {{ "general.cart.view" | t }} (<span class="js-cart-notification-panel-item-count-content"></span>)
+            </a>
+            <form action="{{ routes.cart_url }}" method="post" id="cart-notification-form">
+              <button class="btn btn-large btn-primary w-100 js-cart-notification-panel-btn mb-16" name="checkout">
+                {{ "sections.cart.checkout" | t }}
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+      
+      {% comment %} {% render 'cross-sell-slider-popup',
+        collection_handle: 'mens-all',
+        title: '大切な人に着てほしい服|ウィメンズ+メンズ同時購入で5%還元',
+      %} {% endcomment %}
+
+      {% comment %} {% render 'cross-sell-slider-popup',
+        collection_handle: 'recommendation-product',
+      %}
+
+      <div class="js-cart-notification-panel-recommendation">{% render 'boost-sd-app', type: 'recommendation', widgetId: 'productpage-822014' %}</div> {% endcomment %}
+
+    </div>
+</sht-cart-noti>
+<div class="cart-notification-back"></div>
+<script>
+// 카트 팝업 하단 버튼 (모바일일 때 Node 변경)
+const isMobile = window.innerWidth <= 767 ? true : false;
+const cartNotificationBtnWrap = document.querySelector('.cart-notification__btn-wrap');
+const cartNotificationPanelRecommendation = document.querySelector('.js-cart-notification-panel-wrapper');
+if (isMobile){
+  cartNotificationPanelRecommendation.parentElement.insertBefore(cartNotificationBtnWrap, cartNotificationPanelRecommendation);
+}
+
+// 세트 상품일 시 옵션 UI 변경
+function extractOptions(text) {
+    // "Included products:" 이후만 쓰되,
+    // 혹시 이미 잘린 문자열만 들어오는 상황도 대비해서 fallback
+    const afterLabel = text.split('Included products:')[1] || text;
+    if (!afterLabel) return [];
+
+    const rawItems = afterLabel
+        .split(',')
+        .map(s => s.trim())
+        .filter(s => s.length > 0);
+
+    const results = [];
+    let idx = 1;
+
+    rawItems.forEach(item => {
+        // 1) 수량 추출: 끝의 x숫자
+        const qtyMatch = item.match(/x(\d+)\s*$/);
+        const qty = qtyMatch ? qtyMatch[1] : '1';
+
+        // 2) 옵션 블록 추출
+        //    로직:
+        //    - 문자열의 마지막 ')' 위치를 찾는다 (closeIdx)
+        //    - 거기서부터 거꾸로 가면서 괄호 밸런스를 맞춰서
+        //      짝이 되는 '(' 위치(openIdx)를 찾는다
+        //    - 그 사이 내용을 그대로 사용 (중첩 괄호 포함)
+        let optionText = '';
+        const closeIdx = item.lastIndexOf(')');
+        if (closeIdx !== -1) {
+            let openIdx = -1;
+            let depth = 0;
+
+            for (let i = closeIdx; i >= 0; i--) {
+                const ch = item[i];
+                if (ch === ')') {
+                    depth++;
+                } else if (ch === '(') {
+                    depth--;
+                    if (depth === 0) {
+                        openIdx = i;
+                        break;
+                    }
+                }
+            }
+
+            if (openIdx !== -1) {
+                // 괄호 안쪽만 ( () 없이 )
+                optionText = item.slice(openIdx + 1, closeIdx).trim();
+            } else {
+                // fallback: 괄호 매칭 실패 시
+                optionText = item.replace(/x\d+\s*$/, '').trim();
+            }
+        } else {
+            // 괄호 자체가 없는 경우 fallback
+            optionText = item.replace(/x\d+\s*$/, '').trim();
+        }
+
+        // 결과 형태로 push
+        results.push(`[${idx}] ${optionText} (${qty})`);
+        idx++;
+    });
+
+    return results;
+}
+
+
+function handleSubtext(pNode) {
+    // 이미 가공된 텍스트인 경우 건너뜀
+    if (/\[\d+\]/.test(pNode.textContent)) return;
+
+    const text = pNode.textContent;
+    const extracted = extractOptions(text);
+    if (extracted.length === 0) return;
+
+    // 기존 옵션 <p> 제거
+    const existing = pNode.parentNode.querySelectorAll('p[class^="option-summary-"]');
+    existing.forEach(el => el.remove());
+
+    // 새로운 옵션 <p> 삽입
+    const fragment = document.createDocumentFragment();
+    let localCount = 1;
+
+    extracted.forEach(line => {
+        const p = document.createElement('p');
+        p.className = `option-summary-${localCount++}`;
+        p.style.fontSize = '13px';
+        p.style.color = '#555';
+        p.textContent = line;
+        fragment.appendChild(p);
+    });
+
+    pNode.parentNode.insertBefore(fragment, pNode.nextSibling);
+}
+
+const observer = new MutationObserver(mutationsList => {
+    for (const mutation of mutationsList) {
+        for (const node of mutation.addedNodes) {
+            if (node.nodeType !== 1) continue;
+
+            if (node.matches?.('.subtext p')) {
+                handleSubtext(node);
+            }
+
+            const p = node.querySelector?.('.subtext p');
+            if (p) {
+                handleSubtext(p);
+            }
+        }
+    }
+});
+
+observer.observe(document.body, {
+    childList: true,
+    subtree: true,
+});
+
+// 장바구니 추천 상품 영역 슬라이더
+const recommendSlides = document.querySelectorAll('.recommend-product-list .swiper-wrapper .product-item');
+recommendSlides.forEach(slide=>slide.classList.add('swiper-slide'));
+
+let newRcommendSwiper = new Swiper('.recommend-product-list',{
+  slidesPerView: 2.5,
+  spaceBetween: 10,
+  slidesOffsetBefore: 16,
+  slidesOffsetAfter: 16,
+});
+</script>

@@ -1,0 +1,249 @@
+<div class="collection-header">
+  <div class="collection_custom_bannerContainer"></div>
+  <h1 class="ts-default h2 m-zero tt-cap visually-hidden">
+    {{- collection.title | escape -}}
+  </h1>
+  <div class="collection-description">
+      {{ collection.description }}
+  </div>
+
+  <div class="common-banner__container" style="display: none;">
+    <div class="common-banner__wrap swiper-container">
+
+      <div class="common-banner__box swiper-wrapper">
+
+        <div class="common-banner__item swiper-slide">
+          <img src="https://cdn.shopify.com/s/files/1/0626/1057/1510/files/gwp.png?v=1775791523" width="auto" height="auto">
+        </div>
+
+        <div class="common-banner__item swiper-slide">
+          <img src="https://cdn.shopify.com/s/files/1/0626/1057/1510/files/gwp.png?v=1775791523" width="auto" height="auto">
+        </div>
+
+        <div class="common-banner__item swiper-slide">
+          <img src="https://cdn.shopify.com/s/files/1/0626/1057/1510/files/gwp.png?v=1775791523" width="auto" height="auto">
+        </div>
+      </div>
+      <div class="common-banner__pagination swiper-pagination"></div>
+
+    </div>
+  </div>
+
+  <div class="container__lnb-breadcrumb">
+    <div class="box__breadcrumb"></div>
+    <div class="box__lnb">
+      <div class="lnb-title"></div>
+      <div class="wrapper__lnb swiper-wrapper"></div>
+    </div>
+  </div>
+</div>
+<style>
+
+  @media (min-width:768px) {
+    .common-banner__container { position: relative; display: block; margin: 24px 150px 60px; }
+    .common-banner__box { display: grid; gap: 12px; grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .section { margin: 0; }
+  .collection-description .banner { display: none; } 
+  .collection-description .banner { width: 100%; margin-bottom: var(--vw100_1400); } 
+  .collection-description .banner .pc { display: block; width: 100%; } 
+  .collection-description .banner .mo { display: none; width: 100%;} 
+  
+  .container { padding: 0; margin: 0; max-width: unset; }
+  .container__lnb-breadcrumb { position: relative; display: block; gap: 15px; flex-direction: column; text-align:left; padding-left: var(--vw150_1400); color:var(--color-text-light); margin-bottom: var(--vw40_1400); margin-top: var(--vw40_1400);  transition: all .3s; }
+  
+  /* breadcrumb */
+  .box__breadcrumb { display: flex; font: var(--font-b3-px); gap: var(--vw8_1400); }
+  .box__breadcrumb .active { color:var(--color-black);  font: var(--font-b3-px); }
+
+  /* lnb */
+  .box__lnb { margin-top: var(--vw40_1400); }
+  .box__lnb .lnb-title { font: var(--font-d1-px); color:var(--color-black); margin-bottom: var(--vw20_1400); }
+  .box__lnb .wrapper__lnb { display: flex; gap: var(--vw24_1400);  font: var(--font-b3-px);  width: auto;}
+  .box__lnb .wrapper__lnb a { color:var(--color-text-light); width: auto; }
+  .box__lnb .wrapper__lnb a.selected { color:var(--color-black);  font: var(--font-b3-strong-px); }
+
+  @media (max-width: 1024px) and (min-width: 769px) {
+    .container__lnb-breadcrumb { padding-left: 16px; }
+  }
+  @media (max-width:768px) {
+    .common-banner__container { margin: 16px 16px 0; }
+    .common-banner__box { position: relative; } 
+    .common-banner__pagination { position: absolute; right: 12px; top: 12px; left: unset; width: auto; height: 22px; background: rgba(0, 0, 0, .4); padding: 3px 12px 0; border-radius: 30px; font-size: 12px; font-family: Gilroy !important; }
+    .common-banner__pagination.swiper-pagination-fraction { color: rgba(255,255,255,.8) !important; }
+    .common-banner__pagination.swiper-pagination-fraction .swiper-pagination-current { color: #fff !important; }
+
+    .collection-description .banner .pc { display: none; } 
+    .collection-description .banner .mo { display: block; } 
+
+    .container__lnb-breadcrumb { padding-left: 0;  margin-bottom: var(--vw40_360); margin-top: var(--vw40_360); }
+    /* breadcrumb */
+    .box__breadcrumb { gap: var(--vw8_360);  padding-left: 16px; }
+    /* lnb */
+    .box__lnb { margin-top: var(--vw20_360);  overflow: hidden; }
+    .box__lnb .lnb-title { font: var(--font-h2-px); margin-bottom: 0;  padding-left: 16px; }
+    .box__lnb .wrapper__lnb {  gap:0;  }
+    .box__lnb .wrapper__lnb:has(.swiper-slide) {  gap:0; margin-top: var(--vw20_360); }
+  }
+</style>
+
+<script>
+// ====================================== 컬렉션 breadCrumb & LNB [ 05/07 - HEEJUN ] ==============================================
+  document.addEventListener("DOMContentLoaded", () => {
+    
+   {% comment %} //배너가 존재할시에만 배너 활성화
+   const collectionBannerContainer = document.querySelector(".collectionBannerContainer");
+   const collectionCustomBannerContainer = document.querySelector(".collection_custom_bannerContainer");
+   if(collectionBannerContainer && !collectionBannerContainer.classList.contains("default") ) {
+       collectionCustomBannerContainer.innerHTML = collectionBannerContainer.innerHTML;
+       if(document.querySelector(".all-banner-section")) document.querySelector(".all-banner-section").remove();
+       let customCollectionBottomBannerPc = document.querySelector(".collection_custom_bannerContainer .mo_hidden a img");
+       let customCollectionBottomBannerMo = document.querySelector(".collection_custom_bannerContainer .pc_hidden a img");
+       if (customCollectionBottomBannerPc !== null) customCollectionBottomBannerPc.src = pcBannerSrc;
+      if (customCollectionBottomBannerMo !== null) customCollectionBottomBannerMo.src = moBannerSrc;
+   }else{
+     if(collectionBannerContainer) collectionCustomBannerContainer.innerHTML = collectionBannerContainer.innerHTML;
+       // collectionCustomBannerContainer.innerHTML = document.querySelector(".all-banner-section .box").innerHTML;
+   } {% endcomment %}
+
+     setTimeout(() => {
+        try {
+          let breadcrumbData = null;
+
+          if (window.breadCrumbs) {
+            breadcrumbData = window.breadCrumbs;
+          }
+          if (breadCrumbs.bigcate) {
+            let category = document.querySelectorAll('.category');
+            let bigCategory = document.querySelectorAll('.data .one-depth');
+            let menuData = []
+            for (let i = 0; i < bigCategory.length; i++) {
+              menuData.push(category[i]);
+            }
+            
+            console.log("🧦",breadCrumbs)
+            //브래드 크럼 LNB 
+            let bigcategory = breadCrumbs.bigcate;
+            let mdicategory = breadCrumbs.middlecate;
+            let smallcategory = breadCrumbs.smallcate;
+            //현재 대카테고리 검색
+            // (2025.09.30 | 포함 조건  → 일치 조건으로 변경 | MEN'S vs WOMEN'S 구분 목적)
+            let nowMenu = menuData.filter(menuData => menuData.querySelector('.one-depth').dataset.name === bigcategory);
+            console.log("🧦🧦nowMenu",menuData,bigcategory)
+            bigcategoryFn(nowMenu, mdicategory);
+            if (nowMenu[0].querySelector('.two-depth')) {
+              //중카테고리
+              nowMenu[0].querySelectorAll('.two-depth').forEach((elem, i) => {
+                
+                if (elem.dataset.name == mdicategory) bigcategoryFn(nowMenu, elem, elem.dataset.name);
+                
+                if (!breadCrumbs.smallcate) { //소카테 없을 때
+                  if (elem.dataset.name == mdicategory) {
+                      document.querySelector('.container__lnb-breadcrumb .wrapper__lnb').innerHTML += `<a class='swiper-slide selected' href='${elem.href}'>${elem.dataset.name}</a>`;
+                  } else {
+                      document.querySelector('.container__lnb-breadcrumb .wrapper__lnb').innerHTML += `<a class='swiper-slide' href='${elem.href}'>${elem.dataset.name}</a>`;
+                  }
+                } else { //소카테있을때
+                  if (elem.dataset.name == mdicategory) {
+                    nowMenu[0].querySelectorAll('.two')[i].querySelectorAll('.dropdown-grandchild a').forEach((third, index) => {
+                      if (third.dataset.name == smallcategory) {                          
+                          document.querySelector('.container__lnb-breadcrumb .wrapper__lnb').innerHTML += `<a class='swiper-slide selected' href='${third.href}'>${third.dataset.name}</a>`;
+                      } else {
+
+                          document.querySelector('.container__lnb-breadcrumb .wrapper__lnb').innerHTML += `<a class='swiper-slide' href='${third.href}'>${third.dataset.name}</a>`;
+                      }
+                      
+                    });
+                  }
+                }
+
+                });
+            }
+            //대카테 노출
+            function bigcategoryFn(nowMenu, middle, name) {
+                const lnbTitle = document.querySelector(".lnb-title")
+                let bigCategoryHtml = document.querySelectorAll('.container__lnb-breadcrumb .box__breadcrumb');
+                bigCategoryHtml.forEach((el, i) => {
+                    if (breadCrumbs.smallcate) {
+                      lnbTitle.textContent = name
+                      el.innerHTML = `<a class='breadcrumb-fisrt' href='${nowMenu[0].querySelector('.one-depth').href}'>${nowMenu[0].querySelector('.one-depth').dataset.name}</a>`;
+                      el.innerHTML += `/ <a class='breadcrumb-second active' href='${middle.href}'>${name}</a>`;
+                    } else {
+                      lnbTitle.textContent = nowMenu[0]?.querySelector('.one-depth').dataset.name
+                      el.innerHTML = `<a href='${nowMenu[0].querySelector('.one-depth').href}'>${nowMenu[0].querySelector('.one-depth').dataset.name}</a>`;
+                    }
+                })
+
+            }
+          }
+
+          const bannerCateA = document.querySelectorAll('.box__breadcrumb a');
+          bannerCateA.forEach((elem, i) => {
+              let menufontText = elem.innerText;
+              if (menufontText.indexOf('#') > -1) {
+                  elem.innerHTML = menufontText.split('#')[1];
+              } else if (menufontText.indexOf('@') > -1) {
+                  elem.innerHTML = menufontText.split('@')[1];
+              }
+          });
+          
+        } catch (e) {
+            console.log("😲no breadCrumbs !",e);
+             document.querySelector('.collection-header').classList.add('noLnb');
+        } finally {
+            if (typeof breadCrumbs !== 'undefined' && breadCrumbs.bigcate === undefined) {
+                console.log("실행")
+                document.querySelector('.collection-header').classList.add('noLnb');
+            }
+        }
+        if (window.innerWidth <= 768) {
+          function moveToSelectedLnb(swiperInstance) {
+            const selectedLink = document.querySelector('.box__lnb .selected');
+            if (!selectedLink) return;
+
+            const selectedSlide = selectedLink.closest('.swiper-slide');
+            if (!selectedSlide) return;
+
+            const slideIndex = Array.from(swiperInstance.slides).indexOf(selectedSlide);
+            if (slideIndex < 0) return;
+
+            swiperInstance.slideTo(slideIndex, 0);
+          }
+          var swiper = new Swiper('.box__lnb', {
+            slidesPerView: "auto",
+            spaceBetween: 24,   
+            slidesOffsetBefore: 16,
+            slidesOffsetAfter: 16,
+            on: {
+              init: function () {
+                moveToSelectedLnb(this);
+              }
+            }
+          });
+        }
+    }, 500);
+    
+  });
+</script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const isMobile = window.innerWidth <= 768;
+
+    if (isMobile) {
+      new Swiper(".common-banner__wrap", {
+        slidesPerView: 1,
+        spaceBetween: 0,
+
+        pagination: {
+          el: ".common-banner__pagination",
+          clickable: true,
+          type: "fraction",
+        },
+        observer: true,
+        observeParents: true,
+      });
+    }
+  });
+</script>

@@ -1,0 +1,56 @@
+<style>
+#mainContent .product-info-box{ width:100%;  padding-left:150px; padding-right:670px; padding-top:80px;}
+#mainContent .product-info-box>div{max-width:100%;}
+#mainContent .prd-feature__wrap{ margin:0 150px;}
+#mensInformation {max-width: none!important;}
+
+@media (min-width: 768px) {
+
+  /* ================= sticky 조건 ================= */
+  .main-product-info-container:not(:has(.product__detail-title.is-3set)):not(.no-limit-box) {
+    position: fixed;
+    top: 100px;
+    transition: none !important;
+    width: 24%; 
+  }
+
+  .main-product-info-container:not(:has(.product__detail-title.is-3set)):not(.no-limit-box).is-stopped {
+    position: absolute;
+    top: auto;
+  }
+
+  @media (max-width: 1439px) {
+    .main-product-info-container:not(:has(.product__detail-title.is-3set)):not(.no-limit-box) {
+      width: 24%;
+      margin-left: 32px;
+    }
+  }
+
+  @media (min-width: 1440px) {
+    .main-product-info-container:not(:has(.product__detail-title.is-3set)):not(.no-limit-box) {
+      {% comment %} width: 26%;  {% endcomment %}
+    }
+  }
+}
+
+/* ==================== 기존 페이지플라이 ==================== */
+
+/* 아코디언 화살표 */
+.pfa-arrow { font-size: 0 !important;line-height: 0 !important; top:50% !important; right:0 !important; margin-right:0 !important; transform:translateY(-50%) rotate(0deg); transform-origin:center; transition:transform .3s ease; }
+.pf-anchor[data-active="true"] .pfa-arrow { transform:translateY(-50%) rotate(180deg) !important; }
+.pfa-chevron-right:before { content:""; display:inline-block; width:16px; height:16px; background-image:url("https://cdn.shopify.com/s/files/1/0758/5454/5210/files/Icons_Outlined_5.png?v=1752028007"); background-size:contain; background-repeat:no-repeat; background-position:center; vertical-align:middle; }
+
+#mainContent .pro-detail-acco>div>button>span {font-size:var(--font-b2-size);}
+
+
+@media (min-width: 1440px) {
+  #mainContent .product-info-box{ padding-right:34.896%; padding-top:30px; padding-top:80px;}
+}
+
+@media (max-width: 768px){
+ #mainContent .product-info-box{width:100%; padding-left:16px; padding-right:16px;}
+ #mainContent .prd-feature__wrap{ margin:0px;}
+}
+
+</style>
+

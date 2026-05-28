@@ -1,0 +1,232 @@
+{{ 'account.css' | asset_url | stylesheet_tag: preload: true }}
+<script src="{{ 'account-login-custom.js' | asset_url }}" defer></script>
+
+<div class="section account__container">
+	<div class="ctnr">
+		<div class="rw">
+			<div class="clm m-auto" style="--w-xs:12;--w-sm:10;--w-md:6">
+				<div class="s-content">
+					<div id="recover" class="d-none" tabindex="-1">
+						<div class="s-header ta-center">
+							<h2	tabindex="-1">{{ 'customer.reset_password.title' | t }}</h2>
+                            <p class="center recover-subtext">
+                              パスワードリセットEメールを送信いたします。
+                            </p>
+						</div>
+						{%- form 'recover_customer_password', class: 'form form--recover d-flex center-xs fd-column' -%}
+							{%- if form.errors -%}
+								<div class="d-flex middle-xs mb-32" tabindex="-1" autofocus>
+									<div class="icon icon--small icon--error" focusable="false" role="presentation">
+										{% render 'icon-error', size: 16 %}
+									</div>
+									<span class="ml-8 flex-1">
+										{% for error in form.errors %}
+											{% if error == 'form' %}
+												{{ form.errors.messages[error] }}
+											{% else %}
+												{{ form.errors.translated_fields[error] }} - {{ form.errors.messages[error] }}
+											{% endif %}
+										{% endfor %}
+									</span>
+								</div>
+							{%- endif -%}
+
+							{% assign recover_success = form.posted_successfully? %}
+							<div>
+								<label for="recoverEmail" class="field__label d-block mb-12">
+									{{ 'customer.login_page.email' | t }}<sup class="ml-4 color-danger">*</sup>
+								</label>
+                <div class="field--animation">
+                  <input
+                    type="email"
+                    value=""
+                    name="email"
+                    id="recoverEmail"
+                    autocorrect="off"
+                    autocapitalize="off"
+                    autocomplete="email"
+                    {% if form.errors %}
+                      aria-invalid="true"
+                      aria-describedby="recoverEmailError"
+                      autofocus
+                    {% endif %}
+                    placeholder="{{ 'customer.placeholder.email' | t }}"
+                    required="required"
+                    aria-required="true"
+                    class="field__text field--focus field--hover{% if form.errors contains 'email' %} field--error{% endif %} w-100"
+                  >
+                </div>
+							</div>
+							<div class="recover-info-btn-wrap">
+								<a href="#login" class="btn btn-link mt-12 m-zero-sm">
+									{{ 'customer.login_page.cancel' | t }}
+								</a>
+								<button class="btn send-email__btn">
+									<span class="d-block p-relative">
+										<span class="btn-primary__content">
+											{{ 'customer.login_page.send' | t }}
+										</span>
+									</span>
+								</button>
+							</div>
+						{%- endform -%}
+					</div>
+					<div id="login">
+						<div class='login__sub-title'>andar公式サイト限定<br>
+							<strong>LINEでかんたん会員登録して<br>今すぐ特典をGET！</strong>
+						</div>
+						
+						<img class='login__banner-img' src='https://cdn.shopify.com/s/files/1/0626/1057/1510/files/1_d8282487-ecb8-4ec4-a190-2096b27e6a92.jpg?v=1744272738' width="auto" height="auto" alt="lineBanner">
+						<div class='login__explanline'>
+							<ul class="explanline__list">
+								<li class='explanline__item pc__only'>*初回友だち追加の300円クーポンはLINEメッセージに送信されます。</li>
+								<li class='explanline__item mo__only'>*初回友だち追加の300円クーポンは<br>LINEメッセージに送信されます。</li>
+								<li class='explanline__item'>(1人1回限り / 購入金額制限なし / クーポン併用可能)</li>
+							</ul>
+						</div>
+						<!-- 라인배너 -->
+
+						<!-- 라인 연계/로그인 버튼 -->
+						<div class='login__line-wrap'>
+							{% render 'socialplus-error-banner' %}
+							{% render 'socialplus-login-button', kind: 'signup', provider: 'line' %}  
+						</div>
+						<!-- 라인 연계/로그인 버튼 -->
+
+						<div class="login__text-divider">または</div>
+
+						{%- if recover_success == true -%}
+							<div class="d-flex middle-xs mb-32" tabindex="-1" role="alert" aria-atomic="true">
+								<div class="icon icon--small icon--success">
+									{% render 'icon-check', size: 16 %}
+								</div>
+								<span class="ml-8 flex-1">
+									{{ 'customer.reset_password.success' | t }}
+								</span>
+							</div>
+						{%- endif -%}
+
+						{%- form 'customer_login', class: 'form form--customer-login' -%}
+							{%- if form.errors -%}
+								<div class="d-flex middle-xs mb-32" tabindex="-1" autofocus>
+									<div class="icon icon--small icon--error" focusable="false" role="presentation">
+										{% render 'icon-error', size: 16 %}
+									</div>
+									<span class="ml-8 flex-1">
+										{% for error in form.errors %}
+											{% if error == 'form' %}
+												{{ form.errors.messages[error] }}
+											{% else %}
+												{{ form.errors.translated_fields[error] }} - {{ form.errors.messages[error] }}
+											{% endif %}
+										{% endfor %}
+									</span>
+								</div>
+							{%- endif -%}
+							<div class="id-input__wrap">
+								<label for="customerEmail" class="field__label d-block mb-12">
+									{{ 'customer.login_page.email' | t }}<sup class="ml-4 color-danger">*</sup>
+								</label>
+								<div class="field--id">
+								<input
+									type="email"
+									name="customer[email]"
+									id="customerEmail"
+									autocomplete="email"
+									autocorrect="off"
+									autocapitalize="off"
+									class="field__text field--focus field--hover w-100"
+									{% if form.errors contains 'form' %}
+									aria-invalid="true"
+									{% endif %}
+									placeholder="{{ 'customer.placeholder.email' | t }}"
+									required="required"
+									aria-required="true"
+								>
+
+								</div>
+							</div>
+							{%- if form.password_needed -%}
+								<div>
+									<!--div class="d-flex between-xs mb-12">
+										<label for="customerPassword" class="field__label">
+											{{ 'customer.login_page.password' | t }}<sup class="ml-4 color-danger">*</sup>
+										</label>
+										<a class="td-underline btn-link p-zero-important" href="#recover">
+											{{ 'customer.login_page.forgot_password' | t }}
+										</a>
+									</div-->
+									<div class="password-input__wrap">
+										<input
+										type="password"
+										value=""
+										name="customer[password]"
+										id="customerPassword"
+										autocomplete="current-password"
+										class="field__text field--focus field--hover w-100"
+										{% if form.errors contains 'form' %}
+											aria-invalid="true"
+										{% endif %}
+										placeholder="{{ 'customer.placeholder.password' | t }}"
+										required="required"
+										aria-required="true"
+										>
+									</div>
+								</div>
+							{%- endif -%}
+							
+								
+							<button class="login__btn">
+								<span class="btn-primary__content">
+									{{ 'customer.login_page.login' | t }}
+								</span>
+							</button>
+
+                            <div class="login-help-wrap">
+                              <a href="{{ routes.account_register_url }}" class="btn btn-link create-account-bt">
+                                  {{ 'customer.login_page.create_account' | t }}
+                              </a>
+                              <span class="line"></span>
+                              <a class="forgot-password-bt" href="#recover">
+                                  パスワードを探す
+                              </a>
+                            </div>
+						{%- endform -%}
+
+						{%- if shop.checkout.guest_login -%}
+							<h2>{{ 'customer.login_page.guest_title' | t }}</h2>
+							<div id="guestLoginForm">
+								{%- form 'guest_login', class: 'form' -%}
+									<button class="btn btn-large btn-primary--animate">
+										<span class="d-block o-hidden p-relative">
+											<span class="btn-primary__content">
+												{{ 'customer.login_page.guest_continue' | t }}
+											</span>
+										</span>
+									</button>
+								{%- endform -%}
+							</div>
+						{%- endif -%}
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+{% schema %}
+{
+  "name": "t:general.account_login",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:general.general"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:general.color_scheme",
+      "default": "scheme-1"
+    }
+  ]
+}
+{% endschema %}

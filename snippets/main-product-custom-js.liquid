@@ -1,0 +1,650 @@
+<script>
+ /* ==================== 피키스토리 앱 반영 시 장바구니 수량 업데이트  ==================== */
+class PickyElementLoader {
+    constructor(elementId, callback) {
+        this.elementId = elementId;
+        this.callback = callback;
+        this.timerInterval = 300; // 0.3초마다 체크
+        this.timeout = 20000;      // 최대 20초까지 대기
+        this.startTime = Date.now();
+    }
+
+    checkAndExecuteCallback() {
+        let currentTime = Date.now();
+        let elapsedTime = currentTime - this.startTime;
+
+        if (elapsedTime <= this.timeout) {
+            let targetElement = document.querySelector(this.elementId);
+            if (targetElement) {
+                console.log("✅ 타겟 버튼을 찾았습니다:", this.elementId);
+                this.callback();
+            } else {
+                setTimeout(() => this.checkAndExecuteCallback(), this.timerInterval);
+            }
+        } else {
+            console.log("❌ 로딩 타임아웃: 버튼을 찾을 수 없습니다.");
+        }
+    }
+}
+
+/**
+ * 2. 헤더 카트 아이콘 및 숫자 업데이트 함수
+ */
+function handleCartIcon() {
+    fetch("/cart.js")
+        .then((response) => response.json())
+        .then((data) => {
+            console.log("📊 최신 카트 수량:", data.item_count);
+            
+            const cartCountWrapper = document.querySelector(".header__cart-count");
+            const cartCountNumber = document.querySelector(".cart-count-number");
+
+            if (data.item_count > 0 && cartCountWrapper && cartCountNumber) {
+                // 숨김 클래스 제거 및 숫자 업데이트
+                cartCountWrapper.classList.remove(
+                    "header-cart-count-0",
+                    "opacity-0",
+                    "hidden-xs"
+                );
+                cartCountNumber.textContent = data.item_count;
+                
+                // 클래스명 숫자 업데이트 (예: header-cart-count-1)
+                cartCountWrapper.className = cartCountWrapper.className.replace(
+                    /header-cart-count-\d+/, 
+                    `header-cart-count-${data.item_count}`
+                );
+            }
+            // 장바구니 드로어 내용도 새로고침
+            refeshCartDrawer();
+        })
+        .catch((error) => console.error("카트 업데이트 에러:", error));
+}
+
+/**
+ * 3. 장바구니 드로어(shtCartDrawer) 새로고침 함수
+ */
+function refeshCartDrawer() {
+    fetch('/cart')
+        .then(response => response.text())
+        .then(html => {
+            const parser = new DOMParser();
+            const newDocument = parser.parseFromString(html, 'text/html');
+            const newForm = newDocument.querySelector('#shtCartDrawer');
+            const currentForm = document.querySelector('#shtCartDrawer');
+
+            if (newForm && currentForm) {
+                currentForm.parentNode.replaceChild(newForm, currentForm);
+                console.log("🔄 장바구니 드로어 갱신 완료");
+            }
+        })
+        .catch(error => console.error('드로어 새로고침 에러:', error));
+}
+
+/**
+ * 4. 버튼 로딩 후 실행될 콜백 함수
+ */
+function loaderCallBack() {
+    console.log("🎯 버튼 감시 시작...");
+
+    // [앱 버튼] Picky 카트 담기 버튼
+    const pickyAddToCart = document.querySelector(".picky-add-selected-to-cart-button");
+    if (pickyAddToCart) {
+        pickyAddToCart.addEventListener("click", () => {
+            console.log("Picky 앱 버튼 클릭됨");
+            setTimeout(handleCartIcon, 1200); // 앱 로직 처리 후 업데이트를 위해 1.2초 대기
+        });
+    }
+
+    // 기타 커스텀 함수 실행 (필요 시)
+    if (typeof pickyMemberPriceNew === "function") {
+        pickyMemberPriceNew();
+    }
+}
+
+
+const pickyLoader = new PickyElementLoader(".picky-add-selected-to-cart-button", loaderCallBack);
+pickyLoader.checkAndExecuteCallback();
+
+
+
+
+ /* ==================== 메인 썸네일  ==================== */
+
+class FindElement {
+  constructor(elementId, callback) {
+    this.elementId = elementId;
+    this.callback = callback;
+    this.timerInterval = 300;
+    this.timeout = 10000;
+    this.startTime = Date.now();
+  }
+
+  checkAndExecuteCallback() {
+    let currentTime = Date.now();
+    let elapsedTime = currentTime - this.startTime;
+
+    if (elapsedTime <= this.timeout) {
+      let targetElement = document.querySelector(this.elementId);
+
+      if (targetElement) {
+        this.callback();
+      } else {
+        setTimeout(() => this.checkAndExecuteCallback(), this.timerInterval);
+      }
+    } else {
+      console.log("...timeout !!!");
+    }
+  }
+}
+
+let currentFourthIndex = 3; 
+
+// [함수] 모바일 전용 프로그레스 바 로직
+function initMobileSlider() {
+  const container = document.querySelector(".product-slideshow__items");
+  const progressBar = document.querySelector(".prd-progress-bar");
+  const items = document.querySelectorAll(".product-slideshow__item");
+
+  if (!container || !progressBar || items.length === 0) return;
+
+
+  items.forEach(item => {
+    item.style.display = "block";
+    item.style.order = ""; 
+  }); 
+
+  const updateProgress = () => {
+    const scrollLeft = container.scrollLeft;
+    const scrollWidth = container.scrollWidth - container.clientWidth;
+    const progress = scrollWidth > 0 ? (scrollLeft / scrollWidth) * 100 : 100;
+    progressBar.style.width = `${progress}%`;
+  };
+
+  container.removeEventListener("scroll", updateProgress); // 중복 등록 방지
+  container.addEventListener("scroll", updateProgress);
+  updateProgress(); // 초기 위치 반영
+}
+
+
+// [함수] 메인 슬라이더 컨트롤러 (PC/MO 분기)
+function initFourthSlider() {
+  const items = document.querySelectorAll(".product-slideshow__item");
+  const titleElement = document.querySelector('.product-meta__title.heading.h3');
+  const titleText = titleElement?.textContent?.toLowerCase() || "";
+  const isNotSetProduct = !titleText.includes('set');
+  
+  // 모바일 환경일 때
+  if (window.innerWidth <= 768) {
+    initMobileSlider();
+    return; 
+  }
+
+  // PC 환경일 때
+  const prev = document.querySelector(".prd-gallery-prev");
+  const next = document.querySelector(".prd-gallery-next");
+
+  if (!items.length) return;
+
+  // 컬러칩 변경 등으로 개수 줄어들 때 인덱스 보정
+  if (currentFourthIndex >= items.length) {
+    currentFourthIndex = Math.max(3, items.length - 1);
+  }
+
+  function updateFourth() {
+    items.forEach((item, i) => {
+      if (i < 3) {
+        item.style.display = "block";
+      } else if (i === currentFourthIndex) {
+        item.style.display = "block";
+      } else {
+        item.style.display = "none";
+      }
+    });
+
+    // PC 레이아웃 순서 조정
+    if (isNotSetProduct) {
+
+        if (items[0]) items[0].style.order = "2";
+        if (items[1]) items[1].style.order = "1";
+        if (items[2]) items[2].style.order = "3";
+        if (items[currentFourthIndex]) items[currentFourthIndex].style.order = "4";
+  
+      } else {
+        // ['set' 포함 상품]일 때: 원래 숫자 순서대로 복구
+        if (items[0]) items[0].style.order = "1";
+        if (items[1]) items[1].style.order = "2";
+        if (items[2]) items[2].style.order = "3";
+        if (items[currentFourthIndex]) items[currentFourthIndex].style.order = "4";
+
+        console.log("세트 상품: 기본 순서(0->1->2->3)로 배치합니다.");
+      }
+  }
+
+  updateFourth();
+
+  // 이벤트 바인딩 (onclick 사용으로 중복 방지)
+  if (next) {
+    next.onclick = (e) => {
+      e.preventDefault();
+      if (currentFourthIndex < items.length - 1) {
+        currentFourthIndex++;
+        updateFourth();
+      }
+    };
+  }
+
+  if (prev) {
+    prev.onclick = (e) => {
+      e.preventDefault();
+      if (currentFourthIndex > 3) {
+        currentFourthIndex--;
+        updateFourth();
+      }
+    };
+  }
+}
+
+// 초기 실행 및 옵저버 설정
+document.addEventListener("DOMContentLoaded", initFourthSlider);
+window.addEventListener("resize", initFourthSlider);
+
+// Shopify 섹션 리로드 대응 (MutationObserver)
+ const productSection = document.getElementById('{{ section.id }}');
+if (productSection) {
+  const observer = new MutationObserver(() => {
+    initFourthSlider();
+  });
+  observer.observe(productSection, { childList: true, subtree: true });
+}
+
+// Picky Loader 실행
+{% comment %} if (typeof PickyElementLoader !== 'undefined') {
+  const pickyLoader = new PickyElementLoader('.picky-add-selected-to-cart-button', loaderCallBack);
+  pickyLoader.checkAndExecuteCallback();
+}  {% endcomment %}
+
+
+/* ==================== 배송 문구 위치 변경  ==================== */
+
+document.addEventListener('DOMContentLoaded', () => {
+  const observer = new MutationObserver(() => {
+    const target = document.querySelector('.picky-add-selected-to-cart-button');
+    const shipping = document.querySelector('.shipping__info-text');
+
+    if (target && shipping && target.previousElementSibling !== shipping) {
+      target.parentNode.insertBefore(shipping, target);
+      observer.disconnect();
+    }
+  });
+
+  observer.observe(document.body, { childList: true, subtree: true });
+});
+
+
+/* ==================== 브레드크럼  ==================== */
+
+document.addEventListener('DOMContentLoaded', function () {
+  if (!window.breadCrumbs) return;
+
+  const { bigcate, middlecate, smallcate } = window.breadCrumbs;
+
+  const target = document.querySelector('.pdp-breadcrumb__inner');
+  if (!target) return;
+
+  let html = '';
+
+  if (bigcate) html += `<span>${bigcate}</span>`;
+  if (middlecate) html += ` <span class="divider">/</span> <span>${middlecate}</span>`;
+  if (smallcate) html += ` <span class="divider">/</span> <span class="active">${smallcate}</span>`;
+
+  target.innerHTML = html;
+
+  // 🔥 여기만 추가
+  const items = target.querySelectorAll('span:not(.divider)');
+  const lastItem = items[items.length - 1];
+
+  if (lastItem && window.collectionUrl) {
+    lastItem.style.cursor = 'pointer';
+
+    lastItem.addEventListener('click', () => {
+      window.location.href = window.collectionUrl;
+    });
+  }
+});
+
+document.addEventListener('DOMContentLoaded', function () {
+  if (window.innerWidth <= 768) {
+    const breadcrumb = document.querySelector('.pdp-breadcrumb');
+    const productMeta = document.querySelector('.product-meta');
+
+    if (breadcrumb && productMeta) {
+      productMeta.insertBefore(breadcrumb, productMeta.children[0]);
+    }
+
+    const target = document.querySelector('.js-sticky-product-info');
+    const textEl = document.querySelector('.product__form-description');
+    const itemEl = document.querySelector('.product-feature__item');
+
+    if (target) {
+      if (textEl) target.appendChild(textEl);
+      if (itemEl) target.appendChild(itemEl); // ✅ 항상 마지막
+    }
+
+
+  }
+});
+
+
+
+
+
+ /* ==================== MO - 바텀 시트  ==================== */
+
+
+window.addEventListener('DOMContentLoaded', () => {
+  if (window.innerWidth > 768) return;
+
+  const variantBlock = document.querySelector('.product__variants');
+  const stickyWrapper = document.querySelector('.js-sticky-product-info');
+  const sheetDim = document.querySelector('.bottom__sheet-dim');
+  const commonFixedContainer = document.querySelector(".common-fxied__container");
+
+  if (!variantBlock || !stickyWrapper) return;
+
+  let isSticky = false;
+
+  const fakeBtnWrap = document.querySelector('.fake__atc-wrap');
+  const fakeBtn = document.querySelector('.fake__atc');
+
+  // close 버튼 생성
+  const closeBtn = document.createElement('button');
+  closeBtn.classList.add('variant-close-btn');
+  closeBtn.innerHTML = `
+    <img src="https://cdn.shopify.com/s/files/1/0626/1057/1510/files/Vector_7941ec83-2bc7-4790-bd3d-e386d713c482.png?v=1775005656" alt="close" />
+  `;
+
+  const closeBtnClone = closeBtn.cloneNode(true);
+
+  stickyWrapper.prepend(closeBtn);
+  variantBlock.prepend(closeBtnClone);
+
+  const triggerPoint = variantBlock.offsetTop + variantBlock.offsetHeight + 300;
+
+  function setSticky(state) {
+    if (state === isSticky) return;
+    isSticky = state;
+    fakeBtnWrap?.classList.toggle('is-sticky', isSticky);
+  }
+
+  function checkScroll() {
+    if (variantBlock.classList.contains('active')) return;
+    const scrollY = window.scrollY;
+    setSticky(scrollY > triggerPoint);
+  }
+
+  function openSheet(e) {
+    e.preventDefault();
+    variantBlock.classList.add('active');
+    stickyWrapper.classList.add('active');
+    sheetDim?.classList.add('active');
+    commonFixedContainer?.classList.add('deactive');
+    document.body.classList.add('no-scroll');
+  }
+
+  function closeAll() {
+    variantBlock.classList.remove('active');
+    stickyWrapper.classList.remove('active');
+    sheetDim?.classList.remove('active');
+    commonFixedContainer?.classList.remove('deactive');
+    document.body.classList.remove('no-scroll');
+    checkScroll();
+  }
+
+  // ✅ 이벤트 위임 (핵심)
+document.addEventListener('click', (e) => {
+  const closeBtn = e.target.closest('.variant-close-btn');
+  const sizeGuide = e.target.closest('.product__variants.active .size__guide-box');
+
+  if (closeBtn || sizeGuide) {
+    closeAll();
+  }
+})
+
+  // 기존 이벤트
+  sheetDim?.addEventListener('click', closeAll);
+  fakeBtn?.addEventListener('click', openSheet);
+  window.addEventListener('scroll', checkScroll);
+
+  checkScroll();
+});
+
+
+
+ /* ==================== 크리마 리뷰 타이틀 재생성 ==================== */
+
+document.addEventListener('DOMContentLoaded', () => {
+  const reviewSection = document.querySelector('.crema-product-reviews');
+  if (!reviewSection) return;
+
+  const title = document.createElement('h2');
+  title.className = 'review__custom-title';
+  title.textContent = 'レビュー';
+
+  reviewSection.prepend(title);
+
+  const reelUp = document.querySelector('.reelUp_product_slider_static');
+  const stampedWidget = document.querySelector('#stamped-main-widget');
+
+  // ReelUp 있으면 → title 아래로 이동
+  if (reelUp) {
+    title.insertAdjacentElement('afterend', reelUp);
+  }
+
+  // stamped 위치 분기
+  if (stampedWidget) {
+    if (reelUp) {
+      // ✅ ReelUp 아래
+      reelUp.insertAdjacentElement('afterend', stampedWidget);
+    } else {
+      // ✅ ReelUp 없으면 title 아래
+      title.insertAdjacentElement('afterend', stampedWidget);
+    }
+  }
+});
+
+
+
+ /* ==================== 릴업 간격 수정 - JS없으면 전체 width값이 고정된 형태  ==================== */
+
+{% comment %} window.addEventListener('load', () => {
+  const getWidth = () => window.innerWidth <= 768 ? 202 : 297;
+  const gap = 10; 
+
+  const update = () => {
+    const slideWidth = getWidth();
+    const step = slideWidth + gap; 
+
+    const items = document.querySelectorAll('.reelUp_slide_wrapper');
+    items.forEach((el, i) => {
+      el.style.setProperty('width', `${slideWidth}px`, 'important');
+      el.style.setProperty('left', `${i * step}px`, 'important');
+      const slide = el.querySelector('.reelUp_slide');
+      if (slide) slide.style.setProperty('width', '100%', 'important');
+    });
+
+    const list = document.querySelector('.reelUp_carousel_list');
+    if (list) {
+      const totalWidth = items.length * step;
+      list.style.setProperty('width', `${totalWidth}px`, 'important');
+    }
+  };
+
+  update();
+  window.addEventListener('resize', update);
+  
+  const target = document.querySelector('#reelUp_playlist_product_page_reels');
+  if (target) {
+    const observer = new MutationObserver(update);
+    observer.observe(target, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] });
+  }
+}); {% endcomment %}
+
+
+
+ /* ====================   ==================== */
+
+document.addEventListener('DOMContentLoaded', () => {
+
+  const moveBtn = () => {
+    const line = document.querySelector('.line__friend-wrap');
+    const gwBtn = document.querySelector('.gw-button-widget');
+
+    if (!line || !gwBtn) return;
+
+    // 이미 이동했으면 중복 방지
+    if (gwBtn.dataset.moved === 'true') return;
+
+    line.insertAdjacentElement('beforebegin', gwBtn);
+    gwBtn.dataset.moved = 'true';
+  };
+
+  moveBtn();
+
+  // 👉 앱이 늦게 렌더링될 경우 대응
+  const observer = new MutationObserver(moveBtn);
+  observer.observe(document.body, {
+    childList: true,
+    subtree: true
+  });
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  const el = document.querySelector('.product__form-description');
+  if (!el) return;
+
+  const text = el.textContent.replace(/\s|&nbsp;/g, '');
+
+  if (!text) {
+    el.classList.add('is-empty');
+  }
+});
+
+
+ /* ==================== 별점 리뷰 이동 및 클릭 시 해당 섹션으로 스크롤  ==================== */
+ 
+const reviewScore = document.querySelector('.stamped-product-reviews-badge');
+const productPrices = document.querySelector('.prices__reviews-wrap');
+const productPricesMo = document.querySelector('.prices__reviews-mo'); // 모바일 컨테이너 추가
+
+if (reviewScore) {
+    if (productPrices) {
+        productPrices.appendChild(reviewScore);
+    }
+
+    if (productPricesMo) {
+        const cloneScore = reviewScore.cloneNode(true);
+        productPricesMo.appendChild(cloneScore);
+        addScrollEvent(cloneScore);
+    }
+
+    // 4. 클릭 이벤트 등록 함수
+    function addScrollEvent(element) {
+        element.style.cursor = 'pointer';
+        element.addEventListener('click', function() {
+            const targetElement = document.querySelector('.review__custom-title');
+            if (targetElement) {
+                const elementPosition = targetElement.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - 100;
+
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    }
+
+    // 원본 요소에 이벤트 등록
+    addScrollEvent(reviewScore);
+}
+
+
+
+ /* ==================== 사이즈 가이드 클릭 시 해당 섹션으로 스크롤  ==================== */
+document.addEventListener('click', function(e) {
+  const guideBox = e.target.closest('.size__guide-box');
+  
+  if (guideBox) {
+    const buttons = document.querySelectorAll('button[data-pf-type="Accordion.Header"]');
+    
+    buttons.forEach(button => {
+      if (!button.textContent.includes('サイズ')) return;
+      if (button.textContent.includes('サイズ')) {
+        if (button.getAttribute('data-active') !== 'true') {
+          button.click();
+        }
+
+        setTimeout(() => {
+          button.scrollIntoView({ 
+            behavior: 'smooth', 
+            block: 'start'      
+          });
+        
+        }, 300); 
+      }
+    });
+  }
+});
+
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (window.innerWidth > 768) return;
+
+  const titleElement = document.querySelector('.product-meta__title.heading.h3');
+  const titleText = titleElement?.textContent?.toLowerCase() || "";
+  const isNotSetProduct = !titleText.includes('set');
+
+  if (isNotSetProduct) {
+    const carouselContainer = document.querySelector('.js-carousel-items');
+    const slides = document.querySelectorAll('sht-carousel-itm.js-carousel-item');
+
+    if (carouselContainer && slides.length >= 2) {
+      const firstSlide = slides[0];
+      const secondSlide = slides[1];
+
+      // 1. 먼저 두 번째 슬라이드로 부드럽게 이동(슬라이드 효과)
+      carouselContainer.scrollTo({
+        left: secondSlide.offsetLeft,
+        behavior: 'smooth'
+      });
+
+        carouselContainer.appendChild(firstSlide);
+        carouselContainer.scrollTo({
+          left: 0,
+          behavior: 'auto' 
+        });
+
+        // 클래스 관리
+        slides.forEach(slide => slide.classList.remove('is-active-item'));
+        secondSlide.classList.add('is-active-item');
+
+        console.log('슬라이드 완료 후 첫 번째 요소를 맨 뒤로 이동했습니다.');
+
+    }
+  }
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  const main = document.querySelector('#mainContent');
+  if (!main) return;
+  const target = document.querySelector('.shopify-section:has(#__pf)');
+  if (!target) return;
+  const secondChild = main.children[1];
+  if (secondChild) {
+    main.insertBefore(target, secondChild);
+  } else {
+    main.appendChild(target);
+  }
+});
+</script>
+

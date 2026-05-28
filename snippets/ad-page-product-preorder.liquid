@@ -1,0 +1,62 @@
+{%- assign ship_date = product.metafields.custom.shipping_schedule -%}
+{%- assign preorder_info = product.metafields.custom.preorder_product -%}
+
+{%- if product.tags contains 'preorder' and ship_date and preorder_info -%}
+<section
+  class="dc-preorder"
+  data-dc-component="product-preorder"
+>
+  <div class="dc-preorder__header">
+    <h3>※必ずご確認ください。お客様へのご案内事項です。</h3>
+  </div>
+
+  <div class="dc-preorder__body">
+    <div class="dc-preorder__title">
+      <img
+        src="https://cdn.shopify.com/s/files/1/0626/1057/1510/files/local_shipping_1.svg?v=1763528584"
+        alt="shipping icon"
+      >
+      <p>本商品の予約販売対象は以下の通りです。</p>
+    </div>
+
+    <ul class="dc-preorder__list">
+      {%- assign preorder_items = preorder_info | split: ',' -%}
+      {%- for item in preorder_items -%}
+        <li class="dc-preorder__list-item">{{ item | strip }}</li>
+      {%- endfor -%}
+    </ul>
+
+    <div class="dc-preorder__date">
+      <p>
+        予約販売商品に関しては、<br>
+        <span>{{ ship_date | date: "%-m/%-d" }}以降に順次発送</span>いたします。
+      </p>
+    </div>
+
+    <div class="dc-preorder__notice">
+      <p>
+        予約販売商品とすでに販売開始されている商品を<br>
+        同時にご購入された場合、<br>
+        すべての商品が{{ ship_date | date: "%-m/%-d" }}以降にまとめて発送される旨ご了承ください。<br>
+        ※ 販売商品を先にお受け取りになられたい場合は、<br>
+        予約販売商品とは別にご注文ください。<br>
+        ※ 予定よりも早い日程での出荷が可能になった場合、<br>
+        メールにて別途ご案内いたします。
+      </p>
+    </div>
+  </div>
+
+  <div class="dc-preorder__toggle">
+    <button
+      type="button"
+      data-dc-action="toggle"
+    >
+      もっと見る
+    </button>
+    <img
+      src="https://cdn.shopify.com/s/files/1/0626/1057/1510/files/chevron_right_24dp_5F6368_FILL0_wght300_GRAD0_opsz24_1_1.svg?v=1763449406"
+      alt="toggle icon"
+    >
+  </div>
+</section>
+{%- endif -%}

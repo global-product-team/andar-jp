@@ -1,0 +1,142 @@
+.dc-preorder {
+  position: relative;
+  margin: 15px 0 30px;
+  cursor: default;
+}
+
+/* header */
+.dc-preorder__header {
+  padding: 10px;
+  border: 1px solid #eee;
+  border-bottom: none;
+  background: #FDF6F2;
+}
+
+.dc-preorder__header h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  color: #8F3D13;
+}
+
+/* body */
+.dc-preorder__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  background: #fff;
+  border: 1px solid #eee;
+  padding: 13px;
+}
+
+.dc-preorder__title {
+  text-align: center;
+}
+
+.dc-preorder__title img {
+  width: 20px;
+}
+
+.dc-preorder__title p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+/* list */
+.dc-preorder__list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.dc-preorder__list-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+}
+
+.dc-preorder__list-item::before {
+  content: "·";
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+/* date */
+.dc-preorder__date {
+  padding: 2% 10%;
+  text-align: center;
+  background: #F2F4F6;
+}
+
+.dc-preorder__date p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dc-preorder__date span {
+  color: #B75622;
+}
+
+/* notice */
+.dc-preorder__notice {
+  max-height: 35px;
+  overflow: hidden;
+  font-size: 13px;
+  text-align: center;
+  transition: max-height 0.3s ease;
+}
+
+.dc-preorder--open .dc-preorder__notice {
+  max-height: 180px;
+}
+
+/* toggle */
+.dc-preorder__toggle {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 13px;
+  cursor: pointer;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.6),
+    rgba(255, 255, 255, 1) 60%
+  );
+  border: 1px solid #eee;
+  border-top: none;
+}
+
+.dc-preorder--open .dc-preorder__toggle {
+  position: static;
+}
+
+.dc-preorder__toggle button {
+  background: none;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.dc-preorder__toggle img {
+  width: 20px;
+  transform: rotate(0);
+  transition: transform 0.3s ease;
+}
+
+.dc-preorder--open .dc-preorder__toggle img {
+  transform: rotate(180deg);
+}

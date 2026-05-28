@@ -1,0 +1,72 @@
+<style>
+ /* 상세페이지 new 앵커 */
+#similar:not(:has(.swiper-slide)) {
+  display: none !important;
+}
+#similar .pf-hide{visibility: visible !important;}
+#similar h2 {font-weight: 500 !important;}
+.__pf [style*="--cw"] { padding: 0; }
+.swiper-button-prev, .swiper-container-rtl .swiper-button-next { background-image: none !important; }
+.swiper-button-next, .swiper-container-rtl .swiper-button-prev { background-image: none !important; }
+.similar-pro-box .swiper-pagination { background-color: #D9DBE0; }
+.similar-pro-box .swiper-pagination-progressbar .swiper-pagination-progressbar-fill { background-color: #212326; }
+.fake-next, .fake-prev {top:26%;}
+@media (min-width:1025px) {
+  .product-third .swiper-slide { max-width: 422px !important; }
+}
+@media (min-width:768px) {
+  .product-third .similar-pro { flex: 1 1 0%; }
+}
+</style>
+  
+<script>
+  /* 스와이퍼 3개 */
+function initProductThirdSwiper() {
+  var ww = window.innerWidth;
+  var productThirdSwiper = window.productThirdSwiper; 
+  var currentIndex = 0; 
+
+  if (productThirdSwiper !== undefined) {
+    currentIndex = productThirdSwiper.activeIndex; 
+  }
+
+  if (ww < 1025) {
+    if (productThirdSwiper === undefined) {
+      productThirdSwiper = new Swiper(".product-third", {
+        slidesPerView: 1.15,
+        loop: false,
+        spaceBetween: 10,
+        initialSlide: currentIndex 
+      });
+      window.productThirdSwiper = productThirdSwiper; 
+    }
+  } else if (ww >= 1025 && productThirdSwiper !== undefined) {
+    productThirdSwiper.destroy();
+    window.productThirdSwiper = undefined; 
+  }
+}
+
+initProductThirdSwiper();
+
+window.addEventListener('resize', function () {
+  initProductThirdSwiper();
+});
+
+  document.addEventListener('DOMContentLoaded', function() {
+    if (document.querySelectorAll('.inner-des').length === 0) {
+        var fakeNextElements = document.querySelectorAll('.fake-next');
+        var fakePrevElements = document.querySelectorAll('.fake-prev');
+        
+        fakeNextElements.forEach(function(element) {
+            element.style.top = '35%';
+        });
+        
+        fakePrevElements.forEach(function(element) {
+            element.style.top = '35%';
+        });
+    }
+});
+
+
+  
+</script>

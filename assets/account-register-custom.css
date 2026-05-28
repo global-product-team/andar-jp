@@ -1,0 +1,326 @@
+:root {
+  --gutter-base: 8px;
+  --size-base: 1rem;
+  --ratio-base: 1.18;
+  --times-base: 1.5;
+  --font-body: Roboto, sans-serif;
+  --font-body-style: normal;
+  --font-body-weight: 400;
+  --font-heading: Roboto, sans-serif;
+  --font-heading-style: normal;
+  --font-heading-weight: 700;
+  --accent-1: #1d1e35;
+  --accent-2: #211e28;
+  --background-1: #fafafa;
+  --background-2: #eae9ec;
+  --heading-text: #282832;
+  --body-text: #282832;
+  --body-light-text: #595959;
+  --color-base: 0, 0, 0;
+  --color-white: 255, 255, 255;
+  --body-light-text-invert: rgba(255, 255, 255, 0.65);
+  --color-error: #e85434;
+  --color-success: #42a368;
+  --dark-base: 9, 12, 38;
+  --button-background: rgb(var(--color-base));
+  --button-text: #ffffff;
+  --button-background-darker-12: #000000;
+  --button-background-darker-16: #000000;
+  --border: rgba(9, 12, 38, 0.12);
+  --text-disabled: rgba(2, 2, 14, 0.3);
+  --ts-on: cubic-bezier(0.5, 0, 0.1, 1);
+  --ts-off: cubic-bezier(0.9, 0, 0.5, 1);
+  --delay: 0.2s;
+}
+
+body {
+  width: 100%;
+  font-weight: 400;
+  color: #333;
+}
+body * {
+  line-height: 1.5em;
+}
+.section {
+  padding: 60px 0 150px;
+}
+.customer-template .section__header {
+  margin: 0;
+}
+#register {
+  position: relative;
+  max-width: 400px;
+  margin: 0 auto;
+}
+#register * {
+  font-family: Gilroy, kazesawa, number !important;
+}
+#register .s-header {
+  padding: 0px;
+}
+#register .section__header h2 {
+  display: none;
+  font-size: 15px;
+  padding-bottom: 0px;
+  color: #979797;
+  margin-bottom: 35px;
+  font-weight: 500;
+}
+#register .bannerImg {
+  max-width: 352px;
+  margin: 0 auto;
+  width: 100%;
+  display: block;
+}
+#register .subTitle {
+  font-size: 20px;
+  font-weight: 400;
+  margin-bottom: 25px;
+  color: #333;
+  line-height: 1.3em;
+}
+#register .subTitle strong {
+  font-weight: bold;
+  color: #000;
+  font-size: 30px;
+  padding-top: 12px;
+  display: block;
+  line-height: 1.4em;
+  letter-spacing: -1px;
+}
+.explanline {
+  margin: 20px auto 0;
+  text-align: center;
+}
+.explanline li {
+  list-style: none;
+  font-size: 13px;
+  color: #999999;
+}
+#register .lineBtmWrap {
+  padding: 25px 0 50px;
+}
+#register .socialplus-login-button-wrapper {
+  width: 100%;
+  margin: 0;
+  max-width: initial;
+}
+#register .lineBtmWrap a img {
+  margin-right: 7px;
+}
+#register .lineBtmWrap a {
+  font-size: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  background: #06c755;
+  color: #fff;
+  text-align: center;
+  padding: 11px 0;
+}
+
+.text-divider {
+  align-items: center;
+  display: flex;
+  color: #999999;
+  font-size: 16px;
+  padding-bottom: 30px;
+  margin: 0;
+  font-weight: 500;
+}
+.text-divider::before,
+.text-divider::after {
+  content: "";
+  height: 1px;
+  flex-grow: 1;
+  background: #dddddd;
+}
+.text-divider::after {
+  margin-left: 3rem;
+}
+.text-divider::before {
+  margin-right: 3rem;
+}
+
+#register label {
+  font-size: 15px;
+  font-weight: 500;
+  color: #000;
+  margin-bottom: 5px;
+}
+#register input {
+  border: 1px solid var(--border);
+  border-radius: 0px;
+  font-size: 15px;
+  height: 44px;
+}
+#register .registerBtn-echo { width: 100%; height: 50px; line-height: 50px; border-radius: 0; font-size: 15px; font-weight: 500; margin-bottom: 0px !important; background-color: #000; color: #fff; }
+#register .mb-24 {
+  margin-bottom: 18px;
+}
+.gotoCotainer {
+  text-align: center;
+  width: 100%;
+}
+.gotoCotainer span {
+  display: inline-block;
+  width: 1px;
+  height: 10px;
+  background: #333;
+  margin: 0 20px;
+}
+.gotoCotainer a {
+  text-decoration: none;
+  display: inline-block;
+  font-size: 15px;
+  color: #333;
+}
+/*   #sht-cart-notification { display:none; } */
+.container {
+  padding: 0 20px;
+}
+.container .row {
+  padding: 0;
+  margin: 0;
+}
+.container .col {
+  padding: 0;
+}
+
+.agreeWrap {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+.agreeWrap .pointText {
+  color: #e55427;
+}
+#register .agreeWrap.last {
+  margin-bottom: 30px;
+}
+#register .agreeWrap.first {
+  margin-top: 35px;
+}
+#register .agreeWrap label {
+  font-size: 13px;
+  color: #333333;
+  font-weight: 400;
+  position: relative;
+  top: 0px;
+  cursor: pointer;
+  margin-bottom: 7px;
+}
+
+/*체크박스 커스텀 */
+.agreeWrap {
+  position: relative;
+}
+.agreeWrap label {
+  padding-left: 20px;
+}
+.agreeWrap input[type="checkbox"] {
+  display: none;
+}
+.agreeWrap .on {
+  width: 15px;
+  height: 15px;
+  background: none;
+  border: 1px solid #999;
+  position: absolute;
+  top: 3px;
+  left: 0;
+}
+input[type="checkbox"]:checked + .on {
+  background: #222222;
+  border: 1px solid #222;
+}
+.on:after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+input[type="checkbox"]:checked + .on:after {
+  display: block;
+}
+.on:after {
+  width: 4px;
+  height: 6px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  -webkit-transform: rotate(45deg);
+  -ms-transform: rotate(45deg);
+  transform: rotate(45deg);
+  position: absolute;
+  left: 3.5px;
+  top: 1px;
+}
+
+.nmRegisterWrap {
+  margin-top: -40px;
+}
+.nmRegisterWrap a {
+  font-size: 15px;
+  background: #fff;
+  color: #555;
+  border: 1px solid #ccc;
+  width: 100%;
+  text-align: center;
+  display: block;
+  line-height: 48px;
+  box-sizing: border-box;
+}
+
+.formCotainer {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  #register .section__header h2 {
+    font-size: 13px;
+    opacity: 0.7;
+    margin-bottom: 25px;
+  }
+  .section {
+    padding: 40px 10px 100px 10px;
+  }
+  #register .bannerImg {
+    width: 100%;
+  }
+  .container .col {
+    width: 100%;
+    margin: 0;
+    flex-basis: unset;
+    flex-grow: unset;
+    max-width: initial;
+  }
+  #register h2.section__header {
+    margin-bottom: 30px;
+  }
+  #register .subTitle {
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+  #register .subTitle strong {
+    font-size: 30px;
+  }
+  #register .lineBtmWrap {
+    padding: 20px 0 50px;
+  }
+
+  .text-divider {
+    font-size: 15px;
+  }
+  .gotoCotainer span {
+    margin: 0 15px;
+  }
+  #register .agreeWrap.first {
+    margin-top: 30px;
+  }
+}
+
+#customer-register-form input::placeholder { color: rgba(9, 12, 38, .35); }
+
+@media (max-width: 768px) {
+    #register { padding: 0 10px; }
+}
