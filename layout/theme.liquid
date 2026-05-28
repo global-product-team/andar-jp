@@ -26,6 +26,12 @@
       {%- endunless -%}
     </title>
 
+    {% if template == 'index' and request.path == '/' %}
+      {% if request.search contains 'page=' %}
+        <meta name="robots" content="noindex">
+      {% endif %}
+    {% endif %}
+
     {% if page_description %}
       <meta name="description" content="{{ page_description | escape }}">
     {% endif %}
@@ -118,6 +124,26 @@
       <script src="{{ 'ad-module-utm-cotent-variant.js' | asset_url }}" defer></script>
     {%- endif -%}
 
+    <!-- Google Tag Manager -->
+    <script>
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','GTM-NHFZRCD');
+    </script>
+    <!-- End Google Tag Manager -->
+
+    <!-- clarity code Start -->
+    <script type="text/javascript">
+      (function(c,l,a,r,i,t,y){
+          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "omw6rwem00");
+    </script>
+    <!-- clarity code End -->
+
      <!-- Fast Simon Code Start -->
     <script>
       localStorage.setItem('isp_horizontal_serp_filters', true)
@@ -134,9 +160,9 @@
       <script src="{{ 'ad-page-product-preorder.js' | asset_url }}" defer></script>
     {% endif %}
 
- {% if template.name == 'collection' %}
+ {% comment %} {% if template.name == 'collection' %}
       {% render 'haw-fast-simon-integration' %}
-    {% endif %}
+    {% endif %} {% endcomment %}
 
     <!-- footer -->
     {{ 'ad-core-footer.css' | asset_url | stylesheet_tag }}
@@ -158,6 +184,7 @@
 
     <!-- 260331 AI Discovery gsc -->
     <meta name="google-site-verification" content="9ZtsM50RDrMjBdGIc21WhCVBxhJ-YM4SQV3hxfDpONU" />
+    <meta name="google-site-verification" content="zYiyM_12i0lMSga56w1AgVxnm2GyTfg4REYYHzwE19Q" />
     <!-- 260331 AI Discovery - Schema 삽입 -->
     {% render 'microdata-schema' %}
 <script type="text/javascript">if(typeof window.hulkappsWishlist === 'undefined') {
@@ -193,8 +220,6 @@
             {% render 'pagefly-render-section',
               pagefly_content_for_layout: pagefly_content
             %}
-      <script>
-      </script>
     </main>
     {%- liquid
       sections 'overlay-group'
@@ -260,85 +285,117 @@
       
 
 
- const limitBox = document.querySelector('.product-info-box');
- const stickySide = document.querySelector('.main-product-info-container');
-
-// 👉 product-info-box 없으면 class 추가
-if (!limitBox && stickySide) {
-  stickySide.classList.add('no-limit-box');
-}
-
-// ✅ 상품 타이틀 가져오기
-const titleEl = document.querySelector('.product__detail-title');
-const titleText = titleEl?.textContent?.trim() || '';
-
-// ✅ SET 여부 체크 (공백/대소문자 대응)
-const isSetProduct = /\b\d+\s*SET\b/i.test(titleText);
-
-// 👉 SET이면 전체 로직 중단
-if (isSetProduct) {
-  console.log('3 SET 상품 → sticky 비활성화');
-} else {
-
-  // 1. 앵커 생성
-  if (limitBox && !document.querySelector('#sticky-bottom-anchor')) {
-    const anchor = document.createElement('div');
-    anchor.id = 'sticky-bottom-anchor';
-    limitBox.parentNode.insertBefore(anchor, limitBox.nextSibling);
-  }
-
-  const stickySide = document.querySelector('.main-product-info-container');
-  const anchor = document.querySelector('#sticky-bottom-anchor');
-  const STICKY_TOP = 130;
-
-  function handleSticky() {
-    if (!anchor || !stickySide) return;
-
-    // 모바일 제외
-    if (window.innerWidth < 768) {
-      stickySide.style.position = '';
-      stickySide.style.top = '';
-      return;
-    }
-
-    const scrollTop = window.scrollY || window.pageYOffset;
-    const anchorRect = anchor.getBoundingClientRect();
-    const anchorAbsoluteTop = anchorRect.top + scrollTop;
-    const stickyHeight = stickySide.offsetHeight;
-    const stopThreshold = anchorAbsoluteTop - stickyHeight;
-
-    if (scrollTop + STICKY_TOP >= stopThreshold) {
-      const newTop = Math.round(stopThreshold - scrollTop);
-      stickySide.style.position = 'fixed';
-      stickySide.style.top = `${newTop}px`;
-    } else {
-      stickySide.style.position = 'fixed';
-      stickySide.style.top = `${STICKY_TOP}px`;
-    }
-  }
-
-  // 이벤트
-  window.addEventListener('scroll', () => {
-    window.requestAnimationFrame(handleSticky);
-  }, { passive: true });
-
-  window.addEventListener('resize', () => {
-    window.requestAnimationFrame(handleSticky);
-  });
-
-  handleSticky();
-}
     </script>
 
 
-    <script>function myInit(){ StampedFn.init({
-apiKey: 'pubkey-WXqH9Cxb420p67R1PMH4Mhn1WSS2px',
-sId: '246600' }); }</script>
 
 
-<script async onload="myInit()" type="text/javascript"
-src="
-https://cdn1.stamped.io/files/widget.min.js
-"></script>
+
+    <!-- Yahoo Traking Code 담당자 유보현 프로님 -->
+    <script async src="https://s.yimg.jp/images/listing/tool/cv/ytag.js"></script>
+    <!-- Yahoo! Japan 유니버셜 태그 -->
+    <script type="text/javascript">
+      (function () {
+        var tagjs = document.createElement("script");
+        var s = document.getElementsByTagName("script")[0];
+        tagjs.async = true;
+        tagjs.src = "//s.yjtag.jp/tag.js#site=jynIrK3";
+        s.parentNode.insertBefore(tagjs, s);
+      }());
+    </script>
+    <noscript>
+      <iframe
+        src="//b.yjtag.jp/iframe?c=jynIrK3"
+        width="1"
+        height="1"
+        frameborder="0"
+        scrolling="no"
+        marginheight="0"
+        marginwidth="0"
+      ></iframe>
+    </noscript>
+
+    <!-- yahoo tag -->
+    <script>
+      window.yjDataLayer = window.yjDataLayer || [];
+      function ytag() { yjDataLayer.push(arguments); }
+      ytag({
+        "type":"yjad_retargeting",
+        "config":{
+          "yahoo_retargeting_id": "1J6RXQPI02",
+          "yahoo_retargeting_label": "",
+          "yahoo_retargeting_page_type": "",
+          "yahoo_retargeting_items":[
+            {item_id: '', category_id: '', price: '', quantity: ''}
+          ]
+        }
+      });
+    </script>
+
+    <!-- Yahoo 파라미터 캡처 & cart attributes 저장 -->
+    <script>
+    (function() {
+      var params = new URLSearchParams(window.location.search);
+      var fields = ['yclid', 'sa_p', 'sa_cc', 'sa_t', 'sa_ra', 
+              'utm_source', 'utm_medium'];
+      var attributes = {};
+
+      fields.forEach(function(key) {
+        var val = params.get(key);
+        if (val) {
+          localStorage.setItem('yahoo_' + key, val);
+          attributes['yahoo_' + key] = val;
+        }
+      });
+
+      if (Object.keys(attributes).length > 0) {
+        attributes['yahoo_user_agent'] = navigator.userAgent;
+        fetch('/cart/update.js', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ attributes: attributes })
+        });
+      }
+    })();
+    </script>
+
+    {% if customer %}
+    <script>
+    (async function() {
+      async function sha256(str) {
+        if (!str) return '';
+        const encoder = new TextEncoder();
+        const data = encoder.encode(str.toLowerCase().trim());
+        const hash = await crypto.subtle.digest('SHA-256', data);
+        return Array.from(new Uint8Array(hash))
+          .map(b => b.toString(16).padStart(2, '0'))
+          .join('');
+      }
+
+      var email = {{ customer.email | json }};
+      var phone = {{ customer.phone | json }};
+
+      var hashedEmail = await sha256(email);
+      var hashedPhone = await sha256(phone);
+
+      if (hashedEmail) localStorage.setItem('hashed_email', hashedEmail);
+      if (hashedPhone) localStorage.setItem('hashed_phone', hashedPhone);
+
+      var attributes = {};
+      if (hashedEmail) attributes['hashed_email'] = hashedEmail;
+      if (hashedPhone) attributes['hashed_phone'] = hashedPhone;
+
+      if (Object.keys(attributes).length > 0) {
+        fetch('/cart/update.js', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ attributes: attributes })
+        });
+      }
+    })();
+    </script>
+    {% endif %}
+    <script>function myInit(){ StampedFn.init({ apiKey: 'pubkey-WXqH9Cxb420p67R1PMH4Mhn1WSS2px', storeUrl: '246600' }); }</script>
+<script async onload="myInit()" type="text/javascript" src="https://cdn1.stamped.io/files/widget.min.js"></script>
   </body>
 </html>

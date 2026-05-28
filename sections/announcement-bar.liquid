@@ -18,7 +18,8 @@
                 assign target_blank_first = 'target = "_blank"'
               endif
             %}
-            <div {{ block.shopify_attributes }} role="group" aria-roledescription="Slide" aria-label="{{ 'accessibility.slide' | t }} {{ forloop.index }}  {{ 'accessibility.of' | t }} {{ forloop.length }}" aria-hidden="true" class="js-anmb-item fs-0 scrollable-aln-start w-100 ta-center" data-item-index="{{ forloop.index }}">
+            <div {{ block.shopify_attributes }} role="group" aria-roledescription="Slide" aria-label="{{ 'accessibility.slide' | t }} {{ forloop.index }}  {{ 'accessibility.of' | t }} {{ forloop.length }}" aria-hidden="true" class="js-anmb-item fs-0 scrollable-aln-start w-100 ta-center" data-item-index="{{ forloop.index }}"
+              {%- if block.settings.message_text contains 'LINE' %} data-brand="line"{% endif %}>
               <a href="{{ block.settings.message_link | default: "#" }}" class="td-underline js-anmb-link-items hide-no-link" {{ target_blank_first }} tabindex="-1">
                 {{- block.settings.message_text -}}
               </a>

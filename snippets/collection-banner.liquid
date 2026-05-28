@@ -1,3 +1,7 @@
+{% assign target_collections = 'gw-underwear,women-underwear-all,women-underwear-seamless-bra-all,women-underwear-set' | split: ',' %}
+
+
+
 <div class="collection-header">
   <div class="collection_custom_bannerContainer"></div>
   <h1 class="ts-default h2 m-zero tt-cap visually-hidden">
@@ -7,21 +11,26 @@
       {{ collection.description }}
   </div>
 
-  <div class="common-banner__container" style="display: none;">
+  <div class="common-banner__container" >
     <div class="common-banner__wrap swiper-container">
 
       <div class="common-banner__box swiper-wrapper">
 
         <div class="common-banner__item swiper-slide">
-          <img src="https://cdn.shopify.com/s/files/1/0626/1057/1510/files/gwp.png?v=1775791523" width="auto" height="auto">
+          {% comment %}{% if target_collections contains collection.handle %}
+            <img src="https://cdn.shopify.com/s/files/1/0626/1057/1510/files/4_8a9d4d76-b14a-4e82-aed7-8052ce64010a.png?v=1776067839"  width="auto" height="auto">
+          {% else %}{% endcomment %}
+            <img src="https://cdn.shopify.com/s/files/1/0626/1057/1510/files/1_ceabce38-5f0a-4e86-a206-bb0e11426a70.png?v=1776241353" width="auto" height="auto">
+          {% comment %} {% endif %}{% endcomment %}
+
         </div>
 
         <div class="common-banner__item swiper-slide">
-          <img src="https://cdn.shopify.com/s/files/1/0626/1057/1510/files/gwp.png?v=1775791523" width="auto" height="auto">
+          <img src="https://cdn.shopify.com/s/files/1/0626/1057/1510/files/2_1_24c14044-48bc-49f4-b71e-73bb16b62957.png?v=1776241353" width="auto" height="auto">
         </div>
 
         <div class="common-banner__item swiper-slide">
-          <img src="https://cdn.shopify.com/s/files/1/0626/1057/1510/files/gwp.png?v=1775791523" width="auto" height="auto">
+          <img src="https://cdn.shopify.com/s/files/1/0626/1057/1510/files/3_1_0b698adf-5072-472c-a53f-c3ed5c7016f1.png?v=1776241353" width="auto" height="auto">
         </div>
       </div>
       <div class="common-banner__pagination swiper-pagination"></div>
@@ -38,9 +47,13 @@
   </div>
 </div>
 <style>
-
+  .common-banner__container  .mo_hidden { display: block; }
+  .common-banner__container  .pc_hidden { display: none; }
   @media (min-width:768px) {
+    .common-banner__container  .mo_hidden { display: none; }
+    .common-banner__container  .pc_hidden { display: block; }
     .common-banner__container { position: relative; display: block; margin: 24px 150px 60px; }
+    {% comment %} .common-banner__box { display: grid; gap: 12px; } {% endcomment %}
     .common-banner__box { display: grid; gap: 12px; grid-template-columns: repeat(3, 1fr); }
   }
 
@@ -77,14 +90,14 @@
     .collection-description .banner .pc { display: none; } 
     .collection-description .banner .mo { display: block; } 
 
-    .container__lnb-breadcrumb { padding-left: 0;  margin-bottom: var(--vw40_360); margin-top: var(--vw40_360); }
+    .container__lnb-breadcrumb { padding-left: 0;  margin-bottom: var(--vw28_360); margin-top: var(--vw28_360); }
     /* breadcrumb */
     .box__breadcrumb { gap: var(--vw8_360);  padding-left: 16px; }
     /* lnb */
-    .box__lnb { margin-top: var(--vw20_360);  overflow: hidden; }
+    .box__lnb { margin-top: var(--vw16_360);  overflow: hidden; }
     .box__lnb .lnb-title { font: var(--font-h2-px); margin-bottom: 0;  padding-left: 16px; }
     .box__lnb .wrapper__lnb {  gap:0;  }
-    .box__lnb .wrapper__lnb:has(.swiper-slide) {  gap:0; margin-top: var(--vw20_360); }
+    .box__lnb .wrapper__lnb:has(.swiper-slide) {  gap:0; margin-top: var(--vw16_360); }
   }
 </style>
 

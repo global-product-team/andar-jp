@@ -1,36 +1,23 @@
 <style>
-#mainContent .product-info-box{ width:100%;  padding-left:150px; padding-right:670px; padding-top:80px;}
+#mainContent { display: flex; flex-direction: column; } 
+div.shopify-section { order:3; }
+div.shopify-section:has(.crema-product-reviews) { order:2; }
+div.shopify-section[id*="__product-recommendation"] { order:4; }
+div.shopify-section[id*="__main"] { order:1; }
+
+#mainContent .product-info-box{ width:100%;  padding-left:150px; padding-right:150px; padding-top:80px;}
 #mainContent .product-info-box>div{max-width:100%;}
-#mainContent .prd-feature__wrap{ margin:0 150px;}
+#mainContent .prd-feature__wrap{ margin:0 150px; }
 #mensInformation {max-width: none!important;}
 
+#mainContent div.shopify-section div[data-pf-type="Layout"] { display: flex; flex-direction: column;  }
+.prd-feature__wrap { order:1; }
+#mainContent .product-info-box {order:2;}
+
+#mensSize { max-width:unset!important;  width: 100%; }
 @media (min-width: 768px) {
-
-  /* ================= sticky 조건 ================= */
-  .main-product-info-container:not(:has(.product__detail-title.is-3set)):not(.no-limit-box) {
-    position: fixed;
-    top: 100px;
-    transition: none !important;
-    width: 24%; 
-  }
-
-  .main-product-info-container:not(:has(.product__detail-title.is-3set)):not(.no-limit-box).is-stopped {
-    position: absolute;
-    top: auto;
-  }
-
-  @media (max-width: 1439px) {
-    .main-product-info-container:not(:has(.product__detail-title.is-3set)):not(.no-limit-box) {
-      width: 24%;
-      margin-left: 32px;
-    }
-  }
-
-  @media (min-width: 1440px) {
-    .main-product-info-container:not(:has(.product__detail-title.is-3set)):not(.no-limit-box) {
-      {% comment %} width: 26%;  {% endcomment %}
-    }
-  }
+  #mensSize {  margin: 0 150px!important;  }
+  .prd-feature__title {  margin: 100px 0 24px !important}
 }
 
 /* ==================== 기존 페이지플라이 ==================== */
@@ -44,12 +31,15 @@
 
 
 @media (min-width: 1440px) {
-  #mainContent .product-info-box{ padding-right:34.896%; padding-top:30px; padding-top:80px;}
+  {% comment %} #mainContent .product-info-box{ padding-right:34.896%; padding-top:30px; padding-top:80px;} {% endcomment %}
+    #mainContent .product-info-box{ padding-right:150px; padding-top:30px; padding-top:80px;}
 }
 
 @media (max-width: 768px){
- #mainContent .product-info-box{width:100%; padding-left:16px; padding-right:16px;}
- #mainContent .prd-feature__wrap{ margin:0px;}
+  
+ #mainContent .product-info-box{width:100%; padding-left:16px; padding-right:16px; padding-top:0px; }
+ #mainContent .prd-feature__wrap{ margin:0px 0px 36px 0px;}
+ .prd-feature__title {  margin: 36px 0 24px !important}
 }
 
 </style>

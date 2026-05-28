@@ -34,6 +34,12 @@ endcapture
   endif
 -%}
 
+{% comment %} gwp 상품의 경우 quntity 조절 불가능 {% endcomment %}
+{% assign is_gwp_tag_item = false %}
+{% if line_item.product.tags contains 'gwp' %}
+  {% assign is_gwp_tag_item = true %}
+{% endif %}
+
 <div class="main-cart" id="mainCart" data-ui-component="Main Cart Section">
   <div class="ctnr" id="mainCartContainer">
 
@@ -295,60 +301,62 @@ endcapture
                           {%- endif -%}
                         </div>
                       </div>
-                      <div class="cart-item__quantity padding--start ml-16 m-zero-md visible-mobile">
-                        <div class="d-flex middle-xs">
-                          <label class="visually-hidden" for="quantity-{{ line_item.index | plus: 1 }}">
-                            {{ 'products.product.quantity.label' | t }}
-                          </label>
-                          <sht-qty-inp class="field_quantity d-inline-flex middle-xs center-xs btn-small mr-12">
-                            <button
-                              class="js-quantity-btn js-quantity-btn-minus qty-element--sm btn btn-icon btn-plain no-js-hidden"
-                              name="minus" data-name="minus" type="button" aria-label="{{ 'accessibility.minus' | t }}">
-                              {{ icon_minus }}
-                            </button>
-                            <input class="js-quantity-input input-number qty-element--sm b-zero ta-center" type="number"
-                              name="updates[]" value="{{ line_item.quantity }}"
-                              data-cart-quantity="{{ cart | item_count_for_variant: line_item.variant.id }}" min="0"
-                              aria-label="{{ 'products.product.quantity.input_label' | t: product: line_item.product.title | escape }}"
-                              id="quantity-{{ line_item.index | plus: 1 }}"
-                              data-index="{{ line_item.index | plus: 1 }}">
-                            <button
-                              class="js-quantity-btn js-quantity-btn-plus qty-element--sm btn btn-icon btn-plain no-js-hidden"
-                              name="plus" data-name="plus" type="button" aria-label="{{ 'accessibility.plus' | t }}">
-                              {{ icon_plus }}
-                            </button>
-                          </sht-qty-inp>
+                      {% unless is_gwp_item %}
+                        <div class="cart-item__quantity padding--start ml-16 m-zero-md visible-mobile">
+                          <div class="d-flex middle-xs">
+                            <label class="visually-hidden" for="quantity-{{ line_item.index | plus: 1 }}">
+                              {{ 'products.product.quantity.label' | t }}
+                            </label>
+                            <sht-qty-inp class="field_quantity d-inline-flex middle-xs center-xs btn-small mr-12">
+                              <button
+                                class="js-quantity-btn js-quantity-btn-minus qty-element--sm btn btn-icon btn-plain no-js-hidden"
+                                name="minus" data-name="minus" type="button" aria-label="{{ 'accessibility.minus' | t }}">
+                                {{ icon_minus }}
+                              </button>
+                              <input class="js-quantity-input input-number qty-element--sm b-zero ta-center" type="number"
+                                name="updates[]" value="{{ line_item.quantity }}"
+                                data-cart-quantity="{{ cart | item_count_for_variant: line_item.variant.id }}" min="0"
+                                aria-label="{{ 'products.product.quantity.input_label' | t: product: line_item.product.title | escape }}"
+                                id="quantity-{{ line_item.index | plus: 1 }}"
+                                data-index="{{ line_item.index | plus: 1 }}">
+                              <button
+                                class="js-quantity-btn js-quantity-btn-plus qty-element--sm btn btn-icon btn-plain no-js-hidden"
+                                name="plus" data-name="plus" type="button" aria-label="{{ 'accessibility.plus' | t }}">
+                                {{ icon_plus }}
+                              </button>
+                            </sht-qty-inp>
 
-                          <!-- GWP 상품 옵션 변경 버튼 -->
-                          {%- if is_gwp_item or is_ny25_shinchou_gift_1 or is_ny25_shinchou_gift_2 -%}
-                          <button type="button" class="open-option-popup-button mo"
-                            data-product-handle="{{ line_item.product.handle }}"
-                            data-product-title="{{ line_item.product.title }}" data-line-key="{{ line_item.key }}"
-                            data-current-variant-id="{{ line_item.variant.id }}">
-                            オプションを変更
-                          </button>
-                          {%- endif -%}
-                          {%- unless is_gwp_item or is_gift_item or is_ny25_shinchou_gift_1 or is_ny25_shinchou_gift_2 -%}
-                          <sht-cart-rmv-btn data-index="{{ line_item.index | plus: 1 }}">
-                            <a href="{{ line_item.url_to_remove }}"
-                              class="btn btn-icon btn-secondary qty-element--sm d-inline-flex middle-xs center-xs item-remove-btn"
-                              aria-label="{{ 'accessibility.delete' | t }}">
-                              {% comment %} {{ icon_remove }} {% endcomment %}
-                              <img
-                                src="https://cdn.shopify.com/s/files/1/0626/1057/1510/files/delete_24dp_5F6368_FILL0_wght300_GRAD0_opsz24_1.svg?v=1742810285"
-                                alt="remove_icon" width="24" height="24" />
-                            </a>
-                          </sht-cart-rmv-btn>
-                          {%- endunless -%}
-                        </div>
-                        <div class="d-none-important d-flex mt-16 center-cs middle-xs "
-                          id="line-item-error-{{ line_item.index | plus: 1 }}" role="alert">
-                          <div class="icon icon--small icon--error fs-0 mr-8">
-                            {% render 'icon-error', size: 16 %}
+                            <!-- GWP 상품 옵션 변경 버튼 -->
+                            {%- if is_gwp_item or is_ny25_shinchou_gift_1 or is_ny25_shinchou_gift_2 -%}
+                            <button type="button" class="open-option-popup-button mo"
+                              data-product-handle="{{ line_item.product.handle }}"
+                              data-product-title="{{ line_item.product.title }}" data-line-key="{{ line_item.key }}"
+                              data-current-variant-id="{{ line_item.variant.id }}">
+                              オプションを変更
+                            </button>
+                            {%- endif -%}
+                            {%- unless is_gwp_item or is_gift_item or is_ny25_shinchou_gift_1 or is_ny25_shinchou_gift_2 -%}
+                            <sht-cart-rmv-btn data-index="{{ line_item.index | plus: 1 }}">
+                              <a href="{{ line_item.url_to_remove }}"
+                                class="btn btn-icon btn-secondary qty-element--sm d-inline-flex middle-xs center-xs item-remove-btn"
+                                aria-label="{{ 'accessibility.delete' | t }}">
+                                {% comment %} {{ icon_remove }} {% endcomment %}
+                                <img
+                                  src="https://cdn.shopify.com/s/files/1/0626/1057/1510/files/delete_24dp_5F6368_FILL0_wght300_GRAD0_opsz24_1.svg?v=1742810285"
+                                  alt="remove_icon" width="24" height="24" />
+                              </a>
+                            </sht-cart-rmv-btn>
+                            {%- endunless -%}
                           </div>
-                          <small class="js-cart-form-item-error-message"></small>
+                          <div class="d-none-important d-flex mt-16 center-cs middle-xs "
+                            id="line-item-error-{{ line_item.index | plus: 1 }}" role="alert">
+                            <div class="icon icon--small icon--error fs-0 mr-8">
+                              {% render 'icon-error', size: 16 %}
+                            </div>
+                            <small class="js-cart-form-item-error-message"></small>
+                          </div>
                         </div>
-                      </div>
+                      {% endunless %}
                       {% if line_item.variant.inventory_quantity <= 5 and line_item.variant.inventory_management %} <div
                         class="low-stock-wrapper">
                         <img
@@ -360,59 +368,61 @@ endcapture
                     {% endif %}
                   </div>
                 </div>
-                <div class="cart-item__quantity padding--start ml-16 m-zero-md visible-desktop">
-                  <div class="d-flex middle-xs">
-                    <label class="visually-hidden" for="quantity-{{ line_item.index | plus: 1 }}">
-                      {{ 'products.product.quantity.label' | t }}
-                    </label>
-                    <sht-qty-inp class="field_quantity d-inline-flex middle-xs center-xs btn-small mr-12">
-                      <button
-                        class="js-quantity-btn js-quantity-btn-minus qty-element--sm btn btn-icon btn-plain no-js-hidden"
-                        name="minus" data-name="minus" type="button" aria-label="{{ 'accessibility.minus' | t }}">
-                        {{ icon_minus }}
-                      </button>
-                      <input class="js-quantity-input input-number qty-element--sm b-zero ta-center" type="number"
-                        name="updates[]" value="{{ line_item.quantity }}"
-                        data-cart-quantity="{{ cart | item_count_for_variant: line_item.variant.id }}" min="0"
-                        aria-label="{{ 'products.product.quantity.input_label' | t: product: line_item.product.title | escape }}"
-                        id="quantity-{{ line_item.index | plus: 1 }}" data-index="{{ line_item.index | plus: 1 }}">
-                      <button
-                        class="js-quantity-btn js-quantity-btn-plus qty-element--sm btn btn-icon btn-plain no-js-hidden"
-                        name="plus" data-name="plus" type="button" aria-label="{{ 'accessibility.plus' | t }}">
-                        {{ icon_plus }}
-                      </button>
-                    </sht-qty-inp>
+                {% unless is_gwp_item %}
+                  <div class="cart-item__quantity padding--start ml-16 m-zero-md visible-desktop">
+                    <div class="d-flex middle-xs">
+                      <label class="visually-hidden" for="quantity-{{ line_item.index | plus: 1 }}">
+                        {{ 'products.product.quantity.label' | t }}
+                      </label>
+                      <sht-qty-inp class="field_quantity d-inline-flex middle-xs center-xs btn-small mr-12">
+                        <button
+                          class="js-quantity-btn js-quantity-btn-minus qty-element--sm btn btn-icon btn-plain no-js-hidden"
+                          name="minus" data-name="minus" type="button" aria-label="{{ 'accessibility.minus' | t }}">
+                          {{ icon_minus }}
+                        </button>
+                        <input class="js-quantity-input input-number qty-element--sm b-zero ta-center" type="number"
+                          name="updates[]" value="{{ line_item.quantity }}"
+                          data-cart-quantity="{{ cart | item_count_for_variant: line_item.variant.id }}" min="0"
+                          aria-label="{{ 'products.product.quantity.input_label' | t: product: line_item.product.title | escape }}"
+                          id="quantity-{{ line_item.index | plus: 1 }}" data-index="{{ line_item.index | plus: 1 }}">
+                        <button
+                          class="js-quantity-btn js-quantity-btn-plus qty-element--sm btn btn-icon btn-plain no-js-hidden"
+                          name="plus" data-name="plus" type="button" aria-label="{{ 'accessibility.plus' | t }}">
+                          {{ icon_plus }}
+                        </button>
+                      </sht-qty-inp>
 
-                    {% comment %} <!-- GWP 상품 옵션 변경 버튼 -->
-                    {%- if is_gwp_item or is_ny25_shinchou_gift_1 or is_ny25_shinchou_gift_2 -%}
-                    <button type="button" class="open-option-popup-button pc"
-                      data-product-handle="{{ line_item.product.handle }}"
-                      data-product-title="{{ line_item.product.title }}" data-line-key="{{ line_item.key }}"
-                      data-current-variant-id="{{ line_item.variant.id }}">
-                      オプションを変更
-                    </button>
-                    {%- endif -%}
-                    {%- unless is_gwp_item or is_gift_item or is_ny25_shinchou_gift_1 or is_ny25_shinchou_gift_2 -%} {% endcomment %}
-                    <sht-cart-rmv-btn data-index="{{ line_item.index | plus: 1 }}">
-                      <a href="{{ line_item.url_to_remove }}"
-                        class="btn btn-icon btn-secondary qty-element--sm d-inline-flex middle-xs center-xs item-remove-btn"
-                        aria-label="{{ 'accessibility.delete' | t }}">
-                        {% comment %} {{ icon_remove }} {% endcomment %}
-                        <img
-                          src="https://cdn.shopify.com/s/files/1/0626/1057/1510/files/delete_24dp_5F6368_FILL0_wght300_GRAD0_opsz24_1.svg?v=1742810285"
-                          alt="remove_icon" width="24" height="24" />
-                      </a>
-                    </sht-cart-rmv-btn>
-                    {% comment %} {%- endunless -%} {% endcomment %}
-                  </div>
-                  <div class="d-none-important d-flex mt-16 center-cs middle-xs"
-                    id="line-item-error-{{ line_item.index | plus: 1 }}" role="alert">
-                    <div class="icon icon--small icon--error fs-0 mr-8">
-                      {% render 'icon-error', size: 16 %}
+                      {% comment %} <!-- GWP 상품 옵션 변경 버튼 -->
+                      {%- if is_gwp_item or is_ny25_shinchou_gift_1 or is_ny25_shinchou_gift_2 -%}
+                      <button type="button" class="open-option-popup-button pc"
+                        data-product-handle="{{ line_item.product.handle }}"
+                        data-product-title="{{ line_item.product.title }}" data-line-key="{{ line_item.key }}"
+                        data-current-variant-id="{{ line_item.variant.id }}">
+                        オプションを変更
+                      </button>
+                      {%- endif -%}
+                      {%- unless is_gwp_item or is_gift_item or is_ny25_shinchou_gift_1 or is_ny25_shinchou_gift_2 -%} {% endcomment %}
+                      <sht-cart-rmv-btn data-index="{{ line_item.index | plus: 1 }}">
+                        <a href="{{ line_item.url_to_remove }}"
+                          class="btn btn-icon btn-secondary qty-element--sm d-inline-flex middle-xs center-xs item-remove-btn"
+                          aria-label="{{ 'accessibility.delete' | t }}">
+                          {% comment %} {{ icon_remove }} {% endcomment %}
+                          <img
+                            src="https://cdn.shopify.com/s/files/1/0626/1057/1510/files/delete_24dp_5F6368_FILL0_wght300_GRAD0_opsz24_1.svg?v=1742810285"
+                            alt="remove_icon" width="24" height="24" />
+                        </a>
+                      </sht-cart-rmv-btn>
+                      {% comment %} {%- endunless -%} {% endcomment %}
                     </div>
-                    <small class="js-cart-form-item-error-message"></small>
+                    <div class="d-none-important d-flex mt-16 center-cs middle-xs"
+                      id="line-item-error-{{ line_item.index | plus: 1 }}" role="alert">
+                      <div class="icon icon--small icon--error fs-0 mr-8">
+                        {% render 'icon-error', size: 16 %}
+                      </div>
+                      <small class="js-cart-form-item-error-message"></small>
+                    </div>
                   </div>
-                </div>
+                {% endunless %}
                 <div class="cart-item__price-wrapper ta-right visible-desktop">
                   <div class="wb-break-word d-flex cart-item__price-inner">
                     {%- if line_item.original_line_price != line_item.final_line_price -%}
@@ -755,7 +765,7 @@ endcapture
   });
 </script>
 
-<!-- 크로스셀링 영역 위치 지정 스크립트 -->
+{% comment %} <!-- 크로스셀링 영역 위치 지정 스크립트 -->
 <script>
   // boostRecommendation 나오면 crosssellArea를 바로 뒤로 이동
   document.addEventListener("DOMContentLoaded", function () {
@@ -778,7 +788,7 @@ endcapture
     }, 300); // 0.3초마다 검사
     
   });
-</script>
+</script> {% endcomment %}
 
 <script>
     document.addEventListener('DOMContentLoaded', () => {

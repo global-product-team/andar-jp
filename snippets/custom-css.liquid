@@ -6,4 +6,9 @@
 
 .shopify-section .section:has(#fast-simon-serp-app) { overflow: visible !important; height: auto; }
 body > button.wishlist-btn { display:none !important; opacity:0; }
+
+{% comment %} 260410 카트페이지에서만 GNB 미노출건 {% endcomment %}
+{% if request.page_type == 'cart' %}
+.subHeader { display:none !important; }
+{% endif %}
 </style>

@@ -2,14 +2,20 @@
     .common-fxied__container { position: fixed; right: 30px; bottom: 30px; display: block; z-index:20; opacity: 1; visibility: visible; transition: all .5s; }
     .common-fxied__container.deactive { opacity: 0; visibility: hidden; }
     .common-fxied__container .fixed-top__box { width: 44px; height: 44px; margin: 0 0 4px; }
-    .common-fxied__container .fixed-top__box .fixed-top__btn { width: 100%; height: 100%; cursor: pointer; opacity: 1; visibility: visible; transition: all .5s; box-shadow: 0 0 16px 0 rgba(0, 0, 0, 0.10); border-radius: 16px; }
-    .common-fxied__container .fixed-top__box .fixed-top__btn.deactive { opacity: 0; visibility: hidden; }
-    .common-fxied__container .fixed-line__box { width: 44px; height: 44px; cursor: pointer; margin: 0 0 4px; }
-    .common-fxied__container .fixed-chat__box { width: 44px; height: 44px; cursor: pointer; }
+    .common-fxied__container .fixed-top__box .fixed-top__btn { width: 100%; height: 100%; cursor: pointer; transition: all .5s; box-shadow: 0 0 16px 0 rgba(0, 0, 0, 0.10); border-radius: 16px; }
+    {% comment %} .common-fxied__container .fixed-top__box .fixed-top__btn.deactive { opacity: 0; visibility: hidden; } {% endcomment %}
+    .common-fxied__container .fixed-line__box { width: 44px; height: 44px; cursor: pointer; margin: 0 0 4px; display: none; }
+    .common-fxied__container .fixed-chat__box { width: 44px; height: 44px; cursor: pointer;  }
+    .common-fxied__container .fixed-point__box { width: 44px; height: 44px; cursor: pointer; margin: 0 0 4px; }
+    .common-fxied__container .fixed-point__box button { background: none; border: 0; width: 100%; height: 100%; padding: 0; cursor: pointer; border-radius: 16px; box-shadow: 0 0 16px 0 rgba(0, 0, 0, 0.10); }
     .chat-active { display: none; box-shadow: 0 0 16px 0 rgba(0, 0, 0, 0.10); border-radius: 16px; }
 
-    .fixed-chat__box { opacity: 0; visibility: hidden; transition: opacity .3s ease; }
-    .fixed-chat__box.show { opacity: 1; visibility: visible;}
+    .fixed-chat__box, .common-fxied__container .fixed-top__box .fixed-top__btn { opacity: 0; visibility: hidden; transition: all .5s; }
+    .fixed-chat__box.show, .common-fxied__container .fixed-top__box .fixed-top__btn.show { opacity: 1; visibility: visible;}
+    .fixed-chat__box, .common-fxied__container .fixed-point__box { opacity: 0; visibility: hidden; transition: all .5s; }
+    .fixed-chat__box.show, .common-fxied__container .fixed-point__box.show { opacity: 1; visibility: visible;}
+
+    .stamped-rewards-launcher { display: none !important; }
 
     /* 채널 톡 버튼 숨김 */
     #ch-plugin-entry { display: none; }
@@ -21,6 +27,7 @@
         .common-fxied__container .fixed-top__box { width: 40px; height: 40px; }
         .common-fxied__container .fixed-line__box { width: 40px; height: 40px; }
         .common-fxied__container .fixed-chat__box { width: 40px; height: 40px; }
+        .common-fxied__container .fixed-point__box { width: 40px; height: 40px; }
         .chat-active { display: none !important; }
     }
 </style>
@@ -37,6 +44,12 @@
         <a href="https://line.me/R/ti/p/@941jukpa" target="_blank">
             <img src="https://cdn.shopify.com/s/files/1/0626/1057/1510/files/line_1.png?v=1775638550" width="auto" height="auto" alt="line friend button">
         </a>
+    </div>
+
+    <div class="fixed-point__box">
+        <button onclick="StampedFn.toggleRewardsModal()">
+            <img src="https://cdn.shopify.com/s/files/1/0626/1057/1510/files/stamped_1.png?v=1776319622" width="auto" height="auto" alt="stamped point button">
+        </button>
     </div>
 
     <div class="fixed-chat__box">
@@ -57,16 +70,40 @@
         });
     });
 
+    let lastScrollY = window.scrollY;
     function handleScroll() {
         const isTop = window.scrollY <= 0;
-
+        const currentScrollY = window.scrollY;
+       
         topBtns.forEach(btn => {
-            if (isTop) {
+            {% comment %} if (isTop) {
                 btn.classList.add('deactive');
-            } else {
+            }  else {
                 btn.classList.remove('deactive');
+            }  {% endcomment %}
+
+             if (currentScrollY > lastScrollY) {
+                btn.classList.remove("show"); // 스크롤 다운
+            } else {
+                btn.classList.add("show"); // 스크롤 업
             }
         });
+
+        const chatBox = document.querySelector(".fixed-chat__box");
+        const pointBox = document.querySelector(".fixed-point__box");
+        if (!chatBox) return;
+        if (!pointBox) return;
+
+
+        if (currentScrollY > lastScrollY) {
+            chatBox.classList.remove("show");
+            pointBox.classList.remove("show");
+        } else {
+            chatBox.classList.add("show");
+            pointBox.classList.add("show");
+        }
+
+        lastScrollY = currentScrollY;
     }
     handleScroll();
     window.addEventListener('scroll', handleScroll);

@@ -31,11 +31,11 @@
    .section[data-ui-component="Product Recommendation Section"] {  margin:48px 0px 120px !important; position:relative!important; z-index:0!important; }
    .product-recommendations .s-header__title {padding-left:16px; font-size:24px;}
    .product-recommendations .recommendation-swiper{ padding-bottom: 40px; }
-   .product-recommendations .card__heading{font-size:13px;}
-   .product-recommendations .card__content .price-item{font-size:13px;}
+   .product-recommendations .card__heading{font-size:var(--font-b3-px-size); font-weight:var(--font-strong); }
+   .product-recommendations .card__content .price-item{font-size:var(--font-b4-px-size); font-weight:var(--font-strong); }
    {% comment %} .recommendation-swiper .swiper-pagination { display: block;   margin: 400px 16px 0; height: 2px; background: #e8eaed;  width: calc(100% - 32px); height: 2px; background: #e8eaed;  } {% endcomment %}
    .recommendation-nav{display:none;}
-   .recommendation-swiper .card__content--outer{padding: 0px 16px; }
+   .recommendation-swiper .card__content--outer{padding: 0px 0px; }
    .product-recommendations .js-carousel-item{margin-right:0px;}
    .product-recommendations .price .subtext{margin-left:6px;}
 }
@@ -59,9 +59,10 @@ document.addEventListener('DOMContentLoaded', () => {
       slidesOffsetAfter: 0,
       breakpoints: {
         768: {
-          slidesPerView: 2,
-          spaceBetween: 0,
-          slidesOffsetAfter: 20
+          slidesPerView: 2.5,
+          spaceBetween: 8,
+          slidesOffsetBefore: 16,
+          slidesOffsetAfter: 16,
         }
       },
       pagination: {

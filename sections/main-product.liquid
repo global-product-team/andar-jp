@@ -31,12 +31,18 @@
     {{ product.media | where: 'media_type', 'model' | json }}
   </script>
 {%- endif -%}
+
+{% assign is_gwp_tag_item = false %}
+{% if product.tags contains 'gwp' %}
+  {% assign is_gwp_tag_item = true %}
+{% endif %}
+
 <div class="main-product{{ settings.enable_breadcrumb | default: '' | replace: 'true', ' has-breadcrumb' }} has-animation section color-{{- section.settings.color_scheme }} {{ section.settings.remove_padding_top | replace: 'true', 'section-top-zero' | replace: section.settings.remove_padding_top, '' }} {{ section.settings.remove_padding_bottom | replace: 'true', 'section-bottom-zero' | replace: section.settings.remove_padding_bottom, '' }}" id="{{ section.id }}" data-ui-component="Main Product Section">
   <div class="product-details top-xs d-flex fd-row-md fd-column p-relative zi-1">
       <product-meta class="product-meta mo-only">
         <div class="product-meta__title-wrap">
           <h2 class="product-meta__title heading h3">{{ product.title }}</h2>
-            {% render 'wishlist-share', product: product, enable_share: block.settings.enable_share %}
+            {% comment %} {% render 'wishlist-share', product: product, enable_share: block.settings.enable_share %} {% endcomment %}
         </div>
           <div class="product__prices prices__reviews-mo">
             <div
@@ -177,7 +183,7 @@
               <div class="d-flex middle-xs between-xs">
                 {% assign set_text = product.title | split: ']' | first | remove: '[' %}
                 <h1 class="h2 m-zero mr-8 wb-break-word large-bold product__detail-title {% if set_text contains 'SET' %}is-3set{% endif %}">{{ product.title | escape }}</h1>
-                {% render 'wishlist-share', product: product, enable_share: block.settings.enable_share %}
+                {% comment %} {% render 'wishlist-share', product: product, enable_share: block.settings.enable_share %} {% endcomment %}
               </div>
             </div>
             {%- when 'social_share'-%}
@@ -549,68 +555,71 @@
                       <p class="product__total">{{ product.price | money }}</p>
                      </div>
                   </div>
-                  <sht-prd-frm class="sht-product__form product-form d-grid " data-section="{{ section.id }}">
-                    <div class="form--error js-product-form-error-wrapper" data-type="error-wrapper" role="alert" hidden>
-                      <span class="d-flex middle-xs">
-                        <span class="icon--error icon icon--small mr-8 fs-0">{%- render 'icon-error', size: 16 -%}</span>
-                        <span class="js-product-form-error-message" data-type="error-message"></span>
-                      </span>
-                    </div>
-                    <p class="shipping__info-text">会員様ならいつでも送料・返品交換が無料</p>
-                    {%- form 'product', product, id: product_form_id, class: 'form form__fields', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
-                      <div class="form__field"><input type="hidden" class="form__control" name="id" value="{{ product.selected_or_first_available_variant.id }}" disabled></div>
-                  
-                      <div class="product-form__buttons d-flex top-xs fd-column">
-                        {%-liquid
-                          if block.settings.show_gift_card_recipient and product.gift_card?
-                            render 'gift-card-recipient-form', product: product, form: form, section: section
-                          endif
-                         -%}
-                        <div class="gap-16 d-flex w-100 middle-xs">
-                          {% comment %} <div class="product__quantity{% if block.settings.show_quantity_selector == 'never' or block.settings.show_quantity_selector == 'add-to-cart' %}
-                             d-none{% endif %}" id="productQuantity-{{ section.id }}" data-show="{{ block.settings.show_quantity_selector }}">
-                            <label class="field__label visually-hidden" for="productQuantityInput-{{ section.id }}">{{ 'products.product.quantity.label' | t }}:</label>
-                            <sht-qty-inp class="field_quantity d-inline-flex middle-xs center-xs">
-                              <button class="no-js-hidden js-quantity-btn js-quantity-btn-minus btn btn-icon btn-large btn-plain" aria-label="{{ 'accessibility.minus' | t }}" name="minus" data-name="minus" type="button">{%- render 'icon-minus', size: 20 -%}</button>
-                              <input class="js-quantity-input qty-element input-number b-zero ta-center" type="number" name="quantity" aria-label="{{ 'products.product.quantity.input_label' | t: product: product.title | escape }}" id="productQuantityInput-{{ section.id }}" min="1" value="1" form="{{ product_form_id }}">
-                              <button class="no-js-hidden js-quantity-btn js-quantity-btn-plus btn btn-icon btn-large btn-plain" aria-label="{{ 'accessibility.plus' | t }}" name="plus" data-name="plus" type="button">{%- render 'icon-plus', size: 20 -%}</button>
-                            </sht-qty-inp>
-                          </div> {% endcomment %}
-                          {% comment %} 장바구니버튼 {% endcomment %}
-                          <button type="submit" name="add" onclick="addTocartFn()"  id="AddToCart" class="js-product-form-submit-btn product-btn-atc btn {% if product.selected_or_first_available_variant.available == false %} btn-secondary {% else %} btn-secondary--animate {% endif %} btn-large w-100"
-                            {% if product.selected_or_first_available_variant.available == false %}
-                              disabled
-                              {% assign add_to_cart_btn_lbl = 'products.product.sold_out' | t %}
-                            {% else %}
-                              {% assign add_to_cart_btn_lbl = 'products.product.add_to_cart' | t %}
-                            {% endif %}>
-                            <span class="d-block o-hidden p-relative">
-                              <span class="p-relative d-flex middle-xs center-xs ta-center btn-secondary__content">
-                                  <span class="js-product-form-spinner product-form-spinner p-absolute icon">{% render 'icon-spinner' %}</span>
-                                  {% comment %}   {% endcomment %}
-                                  <span class="js-product-form-submit-btn-text wb-break-word">{{ add_to_cart_btn_lbl }}</span>
-                              </span>
-                            </span>
-                          </button>
-                        </div>
-                        {% if block.settings.show_dynamic_checkout_buttons %}
-                          {{ form | payment_button }}
-                        {% endif %}
+                  {% unless is_gwp_tag_item %} 
+                    <sht-prd-frm class="sht-product__form product-form d-grid " data-section="{{ section.id }}">
+                      <div class="form--error js-product-form-error-wrapper" data-type="error-wrapper" role="alert" hidden>
+                        <span class="d-flex middle-xs">
+                          <span class="icon--error icon icon--small mr-8 fs-0">{%- render 'icon-error', size: 16 -%}</span>
+                          <span class="js-product-form-error-message" data-type="error-message"></span>
+                        </span>
                       </div>
-                    {%- endform -%}
-                  </sht-prd-frm>
-                  <div class="line__friend-wrap">
-                      <a class="line__friend-btn" href="https://lin.ee/ggtQiaw" target="_blank">
-                          <span class="line-text">初回購入なら？【300円クーポン】</span>
-                      </a>
-                  </div> 
+                      <p class="shipping__info-text">会員様ならいつでも送料・返品交換が無料</p>
+                      {%- form 'product', product, id: product_form_id, class: 'form form__fields', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+                        <div class="form__field"><input type="hidden" class="form__control" name="id" value="{{ product.selected_or_first_available_variant.id }}" disabled></div>
+                    
+                        <div class="product-form__buttons d-flex top-xs fd-column">
+                          {%-liquid
+                            if block.settings.show_gift_card_recipient and product.gift_card?
+                              render 'gift-card-recipient-form', product: product, form: form, section: section
+                            endif
+                          -%}
+                          <div class="gap-16 d-flex w-100 middle-xs">
+                            {% comment %} <div class="product__quantity{% if block.settings.show_quantity_selector == 'never' or block.settings.show_quantity_selector == 'add-to-cart' %}
+                              d-none{% endif %}" id="productQuantity-{{ section.id }}" data-show="{{ block.settings.show_quantity_selector }}">
+                              <label class="field__label visually-hidden" for="productQuantityInput-{{ section.id }}">{{ 'products.product.quantity.label' | t }}:</label>
+                              <sht-qty-inp class="field_quantity d-inline-flex middle-xs center-xs">
+                                <button class="no-js-hidden js-quantity-btn js-quantity-btn-minus btn btn-icon btn-large btn-plain" aria-label="{{ 'accessibility.minus' | t }}" name="minus" data-name="minus" type="button">{%- render 'icon-minus', size: 20 -%}</button>
+                                <input class="js-quantity-input qty-element input-number b-zero ta-center" type="number" name="quantity" aria-label="{{ 'products.product.quantity.input_label' | t: product: product.title | escape }}" id="productQuantityInput-{{ section.id }}" min="1" value="1" form="{{ product_form_id }}">
+                                <button class="no-js-hidden js-quantity-btn js-quantity-btn-plus btn btn-icon btn-large btn-plain" aria-label="{{ 'accessibility.plus' | t }}" name="plus" data-name="plus" type="button">{%- render 'icon-plus', size: 20 -%}</button>
+                              </sht-qty-inp>
+                            </div> {% endcomment %}
+                            {% comment %} 장바구니버튼 {% endcomment %}
+                            <button type="submit" name="add" onclick="addTocartFn()"  id="AddToCart" class="js-product-form-submit-btn product-btn-atc btn {% if product.selected_or_first_available_variant.available == false %} btn-secondary {% else %} btn-secondary--animate {% endif %} btn-large w-100"
+                              {% if product.selected_or_first_available_variant.available == false %}
+                                disabled
+                                {% assign add_to_cart_btn_lbl = 'products.product.sold_out' | t %}
+                              {% else %}
+                                {% assign add_to_cart_btn_lbl = 'products.product.add_to_cart' | t %}
+                              {% endif %}>
+                              <span class="d-block o-hidden p-relative">
+                                <span class="p-relative d-flex middle-xs center-xs ta-center btn-secondary__content">
+                                    <span class="js-product-form-spinner product-form-spinner p-absolute icon">{% render 'icon-spinner' %}</span>
+                                    {% comment %}   {% endcomment %}
+                                    <span class="js-product-form-submit-btn-text wb-break-word">{{ add_to_cart_btn_lbl }}</span>
+                                </span>
+                              </span>
+                            </button>
+                          </div>
+                          {% if block.settings.show_dynamic_checkout_buttons %}
+                            {{ form | payment_button }}
+                          {% endif %}
+                        </div>
+                      {%- endform -%}
+                    </sht-prd-frm>
+                    <div class="line__friend-wrap">
+                        <a class="line__friend-btn" href="https://lin.ee/ggtQiaw" target="_blank">
+                            <img src="https://cdn.shopify.com/s/files/1/0626/1057/1510/files/image_829_7bf1ec96-31ce-4c36-8e83-8b330a8d724e.png?v=1776145477">
+                            <span class="line-text">初回購入なら？【300円クーポン】</span>
+                        </a>
+                    </div>
+                  {% endunless %} 
                 </div>
               </div>
             </sht-sticky-prd-info>          
       
             <div class="bottom__sheet-dim mo-only"></div>
             <div class="fake__atc-wrap mo-only">
-              {% render 'wishlist-share', product: product, enable_share: block.settings.enable_share %}
+              {% comment %} {% render 'wishlist-share', product: product, enable_share: block.settings.enable_share %} {% endcomment %}
               <button class="fake__atc">カートに入れる</button>
             </div>
             {%- when 'extra_information' -%}
@@ -1032,6 +1041,15 @@
   </div>
 </div>
 
+<div id="tab-bar-placeholder"></div>
+ 
+<div id="custom-tab-bar">
+  <div class="tab-bar-inner">
+    <button class="tab-item active" data-target="review__custom-title">レビュー</button>
+    <button class="tab-item" data-target="prd-feature__title">商品詳細</button>
+    <button class="tab-item" data-target="product-recommendations">おすすめ</button>
+  </div>
+</div>
 
 {%- liquid
   if section.settings.show_sticky_purchasing_bar

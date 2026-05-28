@@ -1,13 +1,16 @@
 <style>
+#mainContent .main-product{margin-bottom:80px;}
+
+
 /* ==================== 좌측 메인 썸네일 ==================== */
 .product__media--layout-grid .product-slideshow__items { display:flex; flex-wrap:wrap;gap:8px;}
 .product__media--layout-grid .product-slideshow__item { flex: 1 1 calc(50% - 0.5%); max-width: calc(50% - 0.5%); }
-.prd-gallery-prev {  left: calc(50% + -1px); }
-.prd-gallery-next { right: 0.85% !important;}
+.prd-gallery-prev {  left: calc(50% + 0px); }
+.prd-gallery-next { right: 0.55%;}
 
 @media(max-width:1920px){
     .prd-gallery-prev {  left: calc(50% + 1px); }
-    .prd-gallery-next { right: 0.5%; }
+    .prd-gallery-next { right: 0.85%; }
     .product__media--layout-grid .product-slideshow__item { flex: 1 1 calc(50% - 0.8%); max-width: calc(50% - 0.8%); }
 }
 .product__media--layout-grid .product-slideshow__item:nth-child(n+5) { display:none; }
@@ -43,7 +46,7 @@
 /* decscription */
 #mainContent .product__form-description.is-empty{height:0;padding:0;margin:0;overflow:hidden;}
 #mainContent .product__form-description{margin-bottom:0px;}
-#mainContent .prd__desc-text{ font-size:var(--font-b3-px-size); font-weight:var( --font-normal); color:var(--color-black); margin-bottom:40px !important;}
+#mainContent .prd__desc-text{ font-size:var(--font-b3-px-size); font-weight:var( --font-normal); color:var(--color-black); margin-bottom:40px !important; line-height: var(--font-lh-6); }
 #mainContent .product-feature__title{ font-size:var(--font-b4-px-size);  font-weight:var(--font-strong); color:var(--color-black); margin-bottom: 5px; }
 #mainContent .compression-wrap { margin:0px 0px 50px 0px; }
 #mainContent .compression-title { font-size:var(--font-b3-px-size);  font-weight:var( --font-normal); color:var(--color-black);  margin-bottom:12px; }
@@ -72,13 +75,13 @@
 
 /* 옵션 */
 #mainContent .product-option__name{ margin-bottom:6px !important; color:var(--color-black); font-size:var(--font-b4-px-size); font-weight:var(--font-strong); }
-#mainContent .product-option .js-variant-radio-option-name{ font-size:var(--font-b4-px-size); font-weight:var(--font-normal); color:var(--color-text-medium);}
-#mainContent .product-option .form__label{ font-weight:var(--font-normal); font-size:var(--font-b4-px-size); color:var(--color-black); border: 1px solid var(--color-border-light); }
+#mainContent .product-option .js-variant-radio-option-name{ font-size:var(--font-b2-px-size); font-weight:var(--font-strong); color:var(--color-text-medium);}
+#mainContent .product-option .form__label{ font-weight:var(--font-strong); font-size:var(--font-b2-px-size); color:var(--color-black); border: 1px solid var(--color-border-light); }
 #mainContent .input--variant:checked + .product-option__label{ border: 1px solid var(--color-black);  }
 #mainContent .product__variants--radios{ gap: 36px; }
 #mainContent .product__variants{}
 #mainContent button[onclick*="dialogSizeGuide"]{display:none;}
-#mainContent .product-option__name span{ font-size:var(--font-b4-px-size); font-weight:var(--font-strong); color:var(--color-black); }
+#mainContent .product-option__name span{ font-size:var(--font-b2-px-size); font-weight:var(--font-strong); color:var(--color-black); }
 #mainContent .product-option__list{ gap:7px; white-space: nowrap; }
 .product-option__name:has([data-option-name="サイズ"]) + .product-option__list { display:grid; grid-template-columns:repeat(6,1fr);}
 .product-option__name:has([data-option-name="サイズ"]) + .product-option__list li { display:flex; justify-content:center; }
@@ -127,14 +130,15 @@
 #mainContent .shopify-payment-button{display:none;}
 #mainContent .product__form .shipping__info-text{ margin-top:60px!important; font-size:var(--font-caption-px-size); color: var(--color-point); font-weight:var(--font-normal); text-align:center; margin-bottom:16px!important;}
 #mainContent #AddToCart { margin-bottom:16px; width:100%; background:var(--color-black); font-size:var(--font-b3-px-size); font-weight:var(--font-strong); color:var(--color-white); height:56px; display:flex; align-items:center; justify-content:center;  }
-#mainContent .line__friend-wrap{width:100%; height:56px; display:flex; align-items:center; justify-content:center; border:1px solid var(--color-border-light); background-color:#fff; }
-#mainContent .line__friend-wrap .line-text{ color:var(--color-black); font-size:var(--font-b4-px-size); font-weight:var(--font-normal); }
+#mainContent .line__friend-wrap{width:100%; height:56px; display:flex; align-items:center; justify-content:center; border:1px solid var(--color-black); background-color:#fff; }
+#mainContent .line__friend-wrap .line-text{ color:var(--color-black); font-size:var(--font-b3-px-size); font-weight:var(--font-strong); }
+#mainContent .line__friend-btn img{ width:20px; height:auto; margin-right:7px;}
 
 /* 번들 상품 */
-#mainContent .ComboProductCard_options-wrap_M3GDZ{display:flex; flex-direction:column; gap:35px;}
-#mainContent .ComboProductCard_title_2yy75{ font-size:var(--font-b3-px-size); color:var(--color-black)!important; font-weight:var(--font-normal); margin-bottom:33px; }
-#mainContent .ComboSlide_picky-combo-slide-container_ZrAxF .ComboSlide_picky-combo-slide-content_1e7bJ{gap:60px !important;}
-#mainContent .ProductSwatchButton_picky-options-ttl_12W2J,#mainContent .ProductSwatchColors_picky-options-ttl_2sH8S{  font-size:var(--font-b4-px-size); color:var(--color-black)!important; opacity: 1!important; margin-bottom:14px; }
+#mainContent .ComboProductCard_options-wrap_M3GDZ{display:flex; flex-direction:column; gap:20px;}
+#mainContent .ComboProductCard_title_2yy75{ font:var(--font-b3-strong-px); color:var(--color-black)!important;  margin-bottom:16px; }
+#mainContent .ComboSlide_picky-combo-slide-container_ZrAxF .ComboSlide_picky-combo-slide-content_1e7bJ{gap:32px !important;}
+#mainContent .ProductSwatchButton_picky-options-ttl_12W2J,#mainContent .ProductSwatchColors_picky-options-ttl_2sH8S{  font-size:var(--font-b2-px-size); color:var(--color-black)!important; opacity: 1!important; margin-bottom:14px; margin-top:0; font-weight:var(--font-strong); }
 #mainContent .ProductSwatchButton_picky-option-size-container_3S2i6{ grid-template-columns: repeat(auto-fill, 67.43px) !important; }
 
 #mainContent .picky-widget .picky-swatch-circle, #mainContent .picky-widget .picky-swatch-square{ width: 36px!important; height: 36px!important;}
@@ -151,31 +155,33 @@
 #mainContent .ProductSwatchButton_picky-option-size-container_3S2i6 .ProductSwatchButton_item-option_1Qxzp .ProductSwatchButton_out-of-stock_1e_Qt{ text-decoration:none!important;}
 #mainContent .ProductSwatchButton_out-of-stock_1e_Qt { position: relative; display: inline-block;  }
 #mainContent .ProductSwatchButton_item-option_1Qxzp:has(.ProductSwatchButton_out-of-stock_1e_Qt)::after { content: ''; position: absolute; top: 50%; left: -11%; width: 120%; height: 1px; background: var(--color-border-light); transform: rotate(-33deg); }
-#mainContent .ProductSwatchButton_picky-option-size-container_3S2i6 .ProductSwatchButton_item-option_1Qxzp .ProductSwatchButton_value_2MOpm{font-size:var(--font-b4-px-size); color:var(--color-black)!important; font-weight:var(--font-strong);}
+#mainContent .ProductSwatchButton_picky-option-size-container_3S2i6 .ProductSwatchButton_item-option_1Qxzp .ProductSwatchButton_value_2MOpm{font-size:var(--font-b2-px-size); color:var(--color-black)!important; font-weight:var(--font-strong);}
 #mainContent .picky-compare-at-price.picky-compare-at-price_is-new { margin-bottom:2px; font-size:var(--font-b2-px-size); color:var(--color-text-light); margin-left:6px; opacity:1!important;  }
 #mainContent .ComboSlide_atc-button-wrap_2dlwy .shipping__info-text{margin-top:0px;}
 
 /* ==================== 크리마 리뷰 ==================== */
-#mainContent .crema-product-reviews {width: 100% !important; padding: 0 150px!important; margin-top: 150px !important; box-sizing: border-box; }
-#mainContent .review__custom-title{ font-size:var(--font-h1-px-size); font-weight:var(--font-normal); color:var(--color-black)!important;}
+#mainContent .crema-product-reviews { display:none; width: 100% !important; padding: 0 150px!important; margin-top: 150px !important; box-sizing: border-box; }
+
 #mainContent .crema_product_reviews_score__container{ text-decoration: underline; text-underline-offset: 2px;  font-size:var(--font-b4-px-size); color:var(--color-black)!important; }
 #mainContent .crema-product-reviews-score .crema_product_reviews_score_star_wrapper{width:16px!important; height:16px!important;}
 
 
 /* ==================== 릴업 ==================== */
-.reelUp_cards_carousel.reelUp_carousel{align-items: flex-start; margin-bottom:0px!important;}
+.reelUp_cards_carousel.reelUp_carousel{ z-index:0; align-items: flex-start; margin-bottom:0px!important; margin:0px 150px !important;}
 .reelUp_card, .reelUp_card_body, .reelUp_card_video, .reelUp_card_video_wrapper .reelUp_card_video>*:not(.reelUp_play_btn_wrapper) {border-radius:0px !important;}
 {% comment %} .reelUp_carousel_wrapper .reelUp_carousel_list{ max-width: none !important; height: 528px!important;}
 #reelUp_playlist_product_page_reels .reelUp_slide, 
 .reelUp_product_slider_static .reelUp_slide_wrapper , #reelUp_playlist_product_page_reels .reelUp_slide .reelUp_card{width: 297px !important;  height: 528px!important;}  {% endcomment %}
 
-
 /* ==================== 스탬프드 리뷰 ==================== */
 div.stamped-container[data-widget-style], div[data-widget-style] div.stamped-container{max-width:none!important;}
-#stamped-main-widget{margin-top:20px!important;}
 #mainContent .stamped-product-reviews-badge{  color:var(--color-black)!important; }
 .stamped-badge-caption, .fa-star, .fa-star-checked, .fa-star-half-o, .fa-star-o, .stamped-fa-star, .stamped-fa-star-checked, .stamped-fa-star-half-o, .stamped-fa-star-o{ color:var(--color-black)!important; }
-
+.stamped-badge-caption { text-decoration: underline; font-weight: 400; }
+#mainContent .review__custom-title{ font-size:var(--font-h1-px-size); font-weight:var(--font-normal); color:var(--color-black)!important; margin: 80px 0px 40px 150px;}
+#mainContent #stamped-main-widget{margin:0px 150px; padding-top:0px !important; z-index:0; position:relative;}
+#mainContent .stamped-badge{ white-space: nowrap; }
+#mainContent .stamped-header .stamped-review-options {display:none;}
 
 .product__gallery-mo{display:none;}
 .product__gallery-pc{display:block;}
@@ -205,7 +211,9 @@ div.stamped-container[data-widget-style], div[data-widget-style] div.stamped-con
     #mainContent .variant-swatch{ gap:10px!important;}
     
     #mainContent .product__info-wrapper .product__title, #mainContent .product__info-wrapper .product__prices{ display:none; }
-    #mainContent .product__form-description{ margin-bottom:0px; margin-top:0px;}
+    #mainContent .product__form-description{ margin-bottom:0px; margin-top:0px; display:flex; flex-direction: column;}
+    #mainContent .product__form-description .prd__desc-wrap{ order:2;}
+    #mainContent .product__form-description .compression-wrap {order:1;}
     #mainContent .product__form-description .prd__desc-text{ margin-top:36px!important; margin-bottom:0px!important;}
     #mainContent .support-title{ font-size:var(--font-b3-px-size); }
     #mainContent .support-wrap{margin-bottom:0px; margin-top:36px;}
@@ -217,20 +225,35 @@ div.stamped-container[data-widget-style], div[data-widget-style] div.stamped-con
     #mainContent .virtusize-wrapper{margin-top:20px!important;}
     
     /* decscription */
-    #mainContent .compression-wrap{margin-bottom:0px;}
+    .picky-combo-container #mainContent .compression-wrap{margin-bottom:0px; margin-top: 0px; }
+    #mainContent .compression-wrap{margin-bottom:0px; margin-top: 32px; }
 
     /* 썸네일 프로그레스바 */
     .product__media--layout-grid .product-slideshow__items { display:flex!important; flex-wrap:nowrap!important; overflow-x:auto!important; scroll-snap-type:x mandatory; scroll-behavior:smooth; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
     .product__media--layout-grid .product-slideshow__items::-webkit-scrollbar { display:none; }
     .product__media--layout-grid .product-slideshow__item { min-width:100%!important; flex:0 0 100%!important; max-width:100%!important; display:block!important; scroll-snap-align:start; order:unset!important; }
-    .prd-progress-wrap { height:6px!important; background: #E8EAED;}
+    .prd-progress-wrap { height:6px!important; background: #E8EAED; display:none;}
     .prd-progress-wrap .prd-progress-container { display:block; }
     .prd-gallery-nav { display:none!important; }
     .product-slideshow__item .open-gallery-icon { display:none!important; }
     
     .product__media-wrapper--gallery-grid .thumbnail__horizoltal{display:none}
     .product__media-wrapper--gallery-grid .carousel__btn{display: none;}
-    .product__media-wrapper--gallery-grid .carousel__counter {display:none;}
+    .product__media-wrapper--gallery-grid .carousel__counter { left: unset;
+        right: 16px;
+        bottom: 16px;
+        transform: unset;
+        background: rgba(0, 0, 0, 0.4);
+        border: none;
+        color: #B5B8BE;
+        z-index: 3;
+        box-shadow: none;
+        font-size: 11px;
+        letter-spacing: 0px;
+        padding: 4px 10px;}
+    .product__media-wrapper--gallery-grid .carousel__counter > span:nth-child(2) {color: rgba(172, 174, 178, 1); padding: 0 1px; font-weight: 100; }
+    .product__media-wrapper--gallery-grid .carousel__counter .js-carousel-counter-current {color: #fff; font-size: 11px; font-weight: 300;  }
+    .product-slideshow__slider .js-carousel-counter-total {color: rgba(172, 174, 178, 1);  font-weight: 300;}
     #mainContent sht-zoom {pointer-events: none;}
 
     #mainContent #AddToCart, #mainContent .line__friend-wrap{height:54px;}
@@ -241,11 +264,14 @@ div.stamped-container[data-widget-style], div[data-widget-style] div.stamped-con
     #mainContent .ProductSwatchButton_item-option_1Qxzp:has(.ProductSwatchButton_out-of-stock_1e_Qt)::after{ left: -14%; width: 128%; transform: rotate(-39deg);}
     #mainContent .picky-compare-at-price{ color:var(--color-text-muted); margin-left:0px; opacity:1!important; }
 
+
     /* ==================== 크리마 리뷰 ==================== */
-    #mainContent .crema-product-reviews{ padding: 0px!important; margin-top:72px !important; z-index: 0; position: relative;}
-    #mainContent .review__custom-title{padding-left:16px; font-size:24px; margin-bottom:15px;}
+    #mainContent .crema-product-reviews{ padding: 0px!important; margin-top:68px !important; z-index: 0; position: relative;}
+    #mainContent .review__custom-title{padding-left:16px; font-size:24px; margin:36px 0px 15px 0px;}
     #mainContent .prices__reviews-mo{display:flex; justify-content:space-between;}
 
+   /* ==================== 스탬프드 리뷰 ==================== */
+    #mainContent #stamped-main-widget{margin: 0px 16px;}
 
     /* ==================== 릴업 ==================== */
     .reelUp_cards_carousel.reelUp_carousel{margin:5px 16px -30px!important; width:90%!important;}
@@ -268,7 +294,7 @@ div.stamped-container[data-widget-style], div[data-widget-style] div.stamped-con
     .product__variants { display: block; }
     .js-sticky-product-info.active:not(:has(.picky-product-card-container)) .variant-close-btn { display: none; }
     .product__variants .variant-close-btn { display: none; }
-    .js-sticky-product-info.active:has(.picky-product-card-container) { padding-bottom:200px !important; }
+    .js-sticky-product-info.active:has(.picky-product-card-container) { padding-bottom:230px !important; }
     .js-sticky-product-info.active .product__form{position:fixed; bottom:90px; width:91%;}
     .js-sticky-product-info.active .product__form:has(.picky-product-card-container){position: static; bottom: auto; width: auto;}
     .product__variants.active { margin-bottom: 50px; max-height:70vh; overflow-y:auto; padding: 0px 16px; padding-bottom:250px; position: fixed; bottom: 0; left: 0; width: 100%; background: var(--color-white); z-index: 13; padding-top: 19px; }
@@ -302,5 +328,31 @@ div.stamped-container[data-widget-style], div[data-widget-style] div.stamped-con
     .crema-pc { display: none; }
     .crema-mo { display: block; }
   }
-</style>
 
+{% if request.path contains '/products/' %}
+    @media screen and (max-width: 768px) {
+      .subHeader { display: none !important; }
+    }
+{% endif %}
+
+/* ==================== 탭바 ==================== */
+
+#mainContent #custom-tab-bar { margin:0px 150px; background:var(--color-white); border-bottom:1px solid #e0e0e0; z-index:2; }
+#mainContent #custom-tab-bar.is-sticky { position:fixed; top:60px; max-width: calc(100% - 300px);  width: calc(100% - 300px);  left: 50%;
+  transform: translateX(-50%); margin: 0 !important; }
+#mainContent #custom-tab-bar .tab-bar-inner { display:flex;  }
+#mainContent #custom-tab-bar .tab-item { flex:1; text-align:center; padding:24px 0; font-size:var(--font-b1-px-size); color:var(--color-text-light); cursor:pointer; position:relative; background:none; border:none; outline:none; }
+#mainContent #custom-tab-bar .tab-item::after { content:''; display:block; position:absolute; bottom:0; left:0%; width:100%; height:2px; background:var(--color-black); transform:scaleX(0);  }
+#mainContent #custom-tab-bar .tab-item.active { color:var(--color-black);  }
+#mainContent #custom-tab-bar .tab-item.active::after { transform:scaleX(1); }
+#tab-bar-placeholder { display:none; }
+
+
+@media (max-width: 768px) {
+    #mainContent .main-product{margin-bottom:32px;}
+    #mainContent #custom-tab-bar { margin:0px; } 
+    #mainContent #custom-tab-bar .tab-item {  color:var(--color-text-light); padding:16px 0; }
+    #mainContent #custom-tab-bar .tab-item::after { height:2px;}
+    #mainContent #custom-tab-bar.is-sticky { position:fixed; top:60px; max-width:100%;  width:100%; margin:0px;  top:50px;  }
+}
+</style>

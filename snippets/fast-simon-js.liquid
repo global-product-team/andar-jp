@@ -46,7 +46,7 @@
     .custom-svg-in-wishlist-icon-wrapper svg circle { fill: none !important; }
     .custom-svg-in-wishlist-icon-wrapper svg path { fill: var(--color-white) !important;  }
 
-    .title.fs-result-page-mihllj { letter-spacing: var(--font-ls-05); font-weight:500; -webkit-line-clamp: 2 !important; font: var(--font-b3-px); color: var(--color-black) !important; }
+    .title.fs-result-page-mihllj { letter-spacing: var(--font-ls-05); font-weight:500; -webkit-line-clamp: 2 !important; font: var(--font-b2-strong-px); color: var(--color-black) !important; }
     .info-container .title-wrapper  { padding-top: 4px; margin-bottom: 8px; letter-spacing: var(--font-ls-05) !important; }
     .buttons-wrapper.fs-result-page-j6l4zq { opacity: 0; transition: opacity 0.3s ease; gap: 10px; }
     .buttons-wrapper.fs-result-page-j6l4zq.visible { opacity: 1; gap: 20px; }
@@ -62,9 +62,9 @@
     .price-container { display: flex; gap: 8px; flex-wrap: nowrap; white-space: nowrap;  align-items: center; margin-bottom: 4px; 
        {% comment %} margin-top: -4px; {% endcomment %}
       }
-    .info-container .price { color: var(--color-black);padding: 0 !important; line-height: 1.4; font: var(--font-b3-strong-px); }
-    .info-container .compare-container { color: var(--color-text-light) !important; font: var(--font-b3-px);  padding: 0 !important; letter-spacing: var(--font-ls-05); display: flex; gap: 8px; }
-    .info-container .compare-container .discount-rate { color: var(--color-accent) !important; font: var(--font-b3-strong-px);  padding: 0 !important; letter-spacing: var(--font-ls-05);  }
+    .info-container .price { color: var(--color-black);padding: 0 !important; line-height: 1.4; font: var(--font-b2-strong-px); }
+    .info-container .compare-container { color: var(--color-text-light) !important; font: var(--font-b2-px);  padding: 0 !important; letter-spacing: var(--font-ls-05); display: flex; gap: 8px; }
+    .info-container .compare-container .discount-rate { color: var(--color-accent) !important; font: var(--font-b2-strong-px);  padding: 0 !important; letter-spacing: var(--font-ls-05);  }
     .show-more-button { padding: 0 !important; }
     .show-more-button-text { position: relative; display: inline-block; color: var(--color-black) !important; border: 0 !important; font-size: 13px; padding: 18px 0 0 0 !important; white-space: nowrap; }
     .show-more-button-text::after { content: ""; position: absolute; left: 0; bottom: 0; width: 88%; height: .5px; background: var(--color-black); }
@@ -77,7 +77,7 @@
     .filters-container .category-container.fs-category-container.active .size-guide-filter { display: flex; }
     .filters-container .category-container.fs-category-container .category-items:not(.collapsed) + .size-guide-filter { display: flex; }
     .filters-container .category-container.fs-category-container .category-title-wrapper.active + .size-guide-filter { display: flex; }
-    .product-card-items-wrapper .compare-container .compare { position: relative; text-decoration: unset; font:var(--font-b3-px); color: var(--color-text-light); }
+    .product-card-items-wrapper .compare-container .compare { position: relative; text-decoration: unset; font:var(--font-b2-px); color: var(--color-text-light); }
     .product-card-items-wrapper .compare-container .compare::before { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: block; width: 100%; height: .5px; background: #7F7F7F; }
     {% comment %} .product-card-items-wrapper .compare-container .compare::after { content: "円"; font: var(--font-b3-px); color: var(--color-text-light); } {% endcomment %}
 
@@ -136,6 +136,7 @@
     #fs_filter_waist .category-items { display: flex; gap:2px;}
     #fs_filter_waist .checkbox .checkbox-label { align-self: start; border: 1px solid #E8EAED; justify-content: center; max-width: fit-content; padding: 6px 0px; min-width: 144px; }
     #fs_filter_waist .checkbox.fs-result-page-p4c5lu.fs-result-page-p4c5lu.fs-result-page-p4c5lu { margin-bottom: 0px; margin-top: 0 !important; padding-right: 0 !important; }
+    .checkbox.fs-result-page-p4c5lu .checkbox-label.fs-result-page-p4c5lu.fs-result-page-p4c5lu { text-transform: unset; }
     #fs_filter_waist .fs-selected-checkbox .checkbox-label { border: 1px solid var(--color-black); background-color: var(--color-black); }
     #fs_filter_waist .fs-selected-checkbox .filters-option-text { color: var(--color-white) !important; font-weight: 400; }
     #fs_filter_category .checkbox { margin-top: 0 !important; margin-bottom: 14px; }
@@ -159,6 +160,9 @@
     #fs_filter_type .checkbox { margin: 0 0 14px 0; }
       
     .description-wrapper .description { font: var(--font-b4-px); color: var(--color-text-light); letter-spacing: var(--font-ls-05); display:block; line-height: 1.4;}
+    {% comment %} .vendor-container { display: none; } {% endcomment %}
+    .vendor.fs-product-vendor {padding: 0; font: var(--font-b3-px);color: var(--color-point); }
+    .vendor.fs-product-vendor.vendor-custom {padding: 4px 0; }
     .hash-tag-list { height: 0; }
     .hash-tag-list ul { margin: 0 !important; }
     .prd-tag-list, .prd-tag-list2 { font-family: var(--font-family-default) !important; }
@@ -204,7 +208,7 @@
     .filters-container .category-container .category-items.collapsed { opacity: 0; }
     .filters-container .category-container .category-items { opacity: 1; transition: .5s opacity; }
 
-    .reviews-count.fs-result-page-2opwz { font: var(--font-b4-px); color: var(--color-text-medium); }
+    .reviews-count.fs-result-page-2opwz { font: var(--font-b3-strong-px); color: var(--color-text-medium); }
     .reviews-count.fs-result-page-2opwz.fs-reviews-avg { display: none; }
     .reviews-count.fs-result-page-2opwz.fs-reviews-count::after { content: ' reviews'; }
     .image-container:hover .set-title { opacity: 0; }
@@ -227,7 +231,6 @@
         .image-container img.original-img { opacity:0; }
         .image-container img.second-clone-img { opacity:1; position: absolute !important; }
 
-        .boost-sd__product-filter-fallback { max-width: unset !important; margin: 0; padding-inline: 0 !important; }
         .searchResultsWrapper .filters-grid-wrapper { grid-column-gap: 26px !important; justify-content: flex-end; }
         .filters-grid-wrapper .filters-container { width: 100%; display:block; height: calc(100vh - 187px); }
         input.fs-result-page-1b3bi0, .update-button.fs-result-page-1b3bi0 { border-radius: unset !important; }
@@ -248,7 +251,8 @@
         .ban.fs-result-page-rybz61 { top: 0 !important; left: 0 !important; }
         .ban.fs-result-page-rybz61 svg { width: 13px !important; height: 13px !important; }
         #fs_filter_color .swatches.fs-result-page-x2wvha { grid-template-columns: repeat(7, 1fr) !important; gap: 5px 0; }
-        .fs-heart-icon-wrapper {  padding: 0 !important; bottom: 22px; right: 22px; width: 40px; height: 40px;min-width: unset !important; display: unset !important; }
+        {% comment %} 위시리시트 임시 none처리 - 26.04.16 {% endcomment %}
+        .fs-heart-icon-wrapper {  padding: 0 !important; bottom: 22px; right: 22px; width: 40px; height: 40px;min-width: unset !important; display: none !important; }
         .fs-heart-icon-wrapper svg { width: 40px; height: 40px; }
         .select .custom-options { border-radius: unset !important; }
         .select-wrapper .select .custom-option { padding: 9px 8px 7px !important; font: var(--font-b3-px); color: var(--color-black); }
@@ -305,15 +309,15 @@
       .select.fs-result-page-3zl3hm { width: unset !important; }
       .summary-and-tags-wrapper { justify-content: space-between !important; }
       .searchResultsWrapper.fs-result-page-1401w5l { padding: 0 0 50px 0; overflow: hidden; }
-      .title.fs-result-page-mihllj { color: var(--color-black) !important; font: var(--font-b4-strong-px) !important; -webkit-line-clamp: unset !important; letter-spacing: var(--font-ls-05); }
+      .title.fs-result-page-mihllj { color: var(--color-black) !important; font: var(--font-b2-strong-px) !important; -webkit-line-clamp: unset !important; letter-spacing: var(--font-ls-05); }
       .info-container .title-wrapper { margin-bottom: 6px; padding-top: 6px; }
-      .product-card-items-wrapper .info-container { padding: 4px 0px 30px 16px !important; }
-      .info-container .price {  font: var(--font-b4-strong-px); }
-      .price-container { gap: 2px 5px; flex-wrap: wrap; }
-      .info-container .compare-container { gap: 6px }
-      .product-card-items-wrapper .compare-container .compare { font: var(--font-b4-px); }
-      .info-container .compare-container .discount-rate { font: var(--font-b4-strong-px); }
-      .reviews-count.fs-result-page-2opwz { font: var(--font-caption-px); }
+      .product-card-items-wrapper .info-container { padding: 4px 8px 30px 8px !important; }
+      .info-container .price {  font: var(--font-b2-strong-px); }
+      .price-container { gap: 2px 4px; flex-wrap: nowrap; }
+      .info-container .compare-container { gap: 2px }
+      .product-card-items-wrapper .compare-container .compare { font: var(--font-b2-px); }
+      .info-container .compare-container .discount-rate { font: var(--font-b2-strong-px); }
+      .reviews-count.fs-result-page-2opwz { font: var(--font-b3-strong-px); }
 
 
       .products-grid.fs-result-page-158897m { padding-right: 0px !important; grid-template-columns: repeat(2, calc(50% - 4px))!important; }
@@ -329,7 +333,10 @@
       #fs_filter_bralength .checkbox .checkbox-label, #fs_filter_brapads .checkbox .checkbox-label, #fs_filter_waist .checkbox .checkbox-label { min-width: 126.5px; }
       .filter-close { position: absolute; right: 5px; top: 13px; z-index: 10; width: 24px; height: 24px; }
       {% comment %} .fs-heart-button-wrapper-product.fs-result-page-g7t66g { z-index:1; } {% endcomment %}
-      .fs-heart-icon-wrapper.fs-result-page-g7t66g { top: unset; bottom:12px; right: 14px; padding: 0 !important; width: 36px; height: 36px; z-index:1; }
+
+      {% comment %} 위시리시트 임시 none처리 - 26.04.16  {% endcomment %}
+      .fs-heart-icon-wrapper{display:none !important;}
+      .fs-heart-icon-wrapper.fs-result-page-g7t66g { top: unset; bottom:8px; right: 10px; padding: 0 !important; width: 36px; height: 36px; z-index:1; }
       .custom-svg-not-in-wishlist-icon-wrapper { width: 100%; height: 100%; }
       .custom-svg-not-in-wishlist-icon-wrapper svg path { transform: scale(1); }
       .custom-svg-in-wishlist-icon-wrapper svg path { transform: scale(1); }
@@ -402,7 +409,7 @@
 
 
     #fs-serp-page .removable-tags-wrapper .removable-tag { position: relative; display: flex; justify-content: space-between; gap: 8px; background: var(--color-bg-light); color: var(--color-black); border: 0; padding: 6px 13px 6px 10px; margin: 0; border-radius: 0; box-shadow: none; }
-    #fs-serp-page .removable-tags-wrapper .removable-tag .fs-removable-tag-text { font: var(--font-b4-px); padding: 0; margin: 0; }
+    #fs-serp-page .removable-tags-wrapper .removable-tag .fs-removable-tag-text { text-transform: none; font: var(--font-b4-px); padding: 0; margin: 0; }
     #fs-serp-page .removable-tags-wrapper .removable-tag-remove-button { width: 8px; height: 8px; filter: brightness(0.5); background: url('https://cdn.shopify.com/s/files/1/0888/0835/8258/files/Vector_3681f002-2c80-4f56-8620-d382157a46d3.png?v=1763523367') no-repeat; background-size: cover; }
     #fs-serp-page .removable-tags-wrapper .removable-tag-remove-button svg { display: none; }
     #fs-serp-page .removable-tags-wrapper .clear-all-button { font: var(--font-caption-px); flex: 0 0 100%; text-transform: uppercase; text-underline-offset: 8px; text-decoration: underline; padding: 0; margin: 17px 0 24px; transition: unset; border: 0; opacity: 1; }
@@ -445,6 +452,7 @@
   __fast_options.disable_shadow_root = false;  
   __fast_options.with_product_attributes = true;
   __fast_options.with_product_attributes = true;
+  __fast_options.hulk_wishlist_batching = true;
 
   function Getattributevalue(att, name) {
     if (typeof att !== "undefined" && att !== null) {
@@ -613,14 +621,17 @@
           const data = products[productID]; // 이게 각 옵션에 속성 볼수 있는 변수
           const subtext = Getattributevalue(data?.attributes, "custom.subtext");
           const settext = Getattributevalue(data?.attributes, "custom.settext");         
+          const saletext = Getattributevalue(data?.attributes, "custom.saletext");         
           const rating = Getattributevalue(data?.attributes, "reviews.rating");
+          
           const ratingCount = Getattributevalue(data?.attributes, "reviews.rating_count");
-           console.log("별점!?",productID, ratingCount)
-          {% comment %} console.log("cleanSubtext",subtext) {% endcomment %}
+           {% comment %} console.log("별점!?",productID, ratingCount) {% endcomment %}
           const imgContainer = productElement.querySelector(".image-container");
           const descriptionContainer = productElement.querySelector(".description-container");
           const description = descriptionContainer ? descriptionContainer.querySelector(".description") : null;
           const reviewContainer = productElement.querySelector('.fs-reviews-count')
+          const vendorContainer = productElement.querySelector('.vendor-container')
+          const vendor = vendorContainer ?  vendorContainer.querySelector('.fs-product-vendor') : null;
           if (description) {
               if (subtext) {
                 const cleanSubtext = subtext.trim();
@@ -648,6 +659,16 @@
           {% comment %} if (reviewContainer && ratingCount) {
              reviewContainer.textContent = ratingCount;
           } {% endcomment %}
+
+          if (vendor) {
+            if (saletext) {
+                const cleanSaletext = saletext.trim();
+                vendor.innerText = cleanSaletext;
+                vendor.classList.add("vendor-custom")
+              } else {
+                vendor.innerText = ""; // 공백으로
+              }
+          }
 
           // ================================= MO shor more 버튼 토글 기능 삽입  [ 05/13 - HEEJUN ] =================================
           const showMoreNode = productElement.querySelector(".show-more-swatches");
@@ -770,15 +791,28 @@
           const priceElement = priceContainer?.querySelector(".price");
           const compareElement = priceContainer?.querySelector(".fs-compare");
 
-          if (!priceContainer || !priceElement) return;
+          if (!priceContainer || !priceElement || !compareElement) return;
 
           const salePrice = parseInt(priceElement.textContent.replace(/[^\d]/g, ""), 10);
-          const originalPrice = parseInt(compareContainer.querySelector(".fs-compare").textContent.replace(/[^\d]/g, ""), 10);
+          const originalPrice = parseInt(compareElement.textContent.replace(/[^\d]/g, ""), 10);
 
           if (!salePrice || !originalPrice || originalPrice <= salePrice) return;
 
-          {% comment %} console.log("😲",salePrice, originalPrice) {% endcomment %}
-          const discount = Math.round((1 - salePrice / originalPrice) * 100);
+          const rawDiscount = ((originalPrice - salePrice) * 100) / originalPrice;
+          const roundedDiscount = Math.round(rawDiscount);
+
+          const discount =
+            Math.abs(rawDiscount - roundedDiscount) < 0.000001
+              ? roundedDiscount
+              : Math.floor(rawDiscount);
+              // 정수 직전 오차만 round 처리 나머지는 floor 처리
+              // 19.999999999   → 20과 차이 = 0.000000001 → round
+              // 20.000000001   → 20과 차이 = 0.000000001 → round
+              // 29.999999998   → round
+
+              // 24.657         → 25와 차이 = 0.343 → floor
+              // 18.2           → 18과 차이 = 0.2 → floor
+              // 19.99          → 20과 차이 = 0.01 → floor
 
           let discountEl = priceContainer.querySelector(".discount-rate");
 
@@ -789,8 +823,8 @@
           }
 
           discountEl.textContent = `${discount}%`;
-          priceElement.textContent = `${salePrice.toLocaleString()} 円`
-          compareElement.textContent = `${originalPrice.toLocaleString()} 円`
+          priceElement.textContent = `${salePrice.toLocaleString()} 円`;
+          compareElement.textContent = `${originalPrice.toLocaleString()} 円`;
         });
         
 

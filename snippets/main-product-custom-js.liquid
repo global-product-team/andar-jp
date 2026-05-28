@@ -216,7 +216,7 @@ function initFourthSlider() {
         if (items[2]) items[2].style.order = "3";
         if (items[currentFourthIndex]) items[currentFourthIndex].style.order = "4";
 
-        console.log("세트 상품: 기본 순서(0->1->2->3)로 배치합니다.");
+        // console.log("세트 상품: 기본 순서(0->1->2->3)로 배치합니다.");
       }
   }
 
@@ -420,35 +420,23 @@ document.addEventListener('click', (e) => {
 
 
 
- /* ==================== 크리마 리뷰 타이틀 재생성 ==================== */
+ /* ====================  스탬프드 리뷰 타이틀 재생성 ==================== */
 
 document.addEventListener('DOMContentLoaded', () => {
-  const reviewSection = document.querySelector('.crema-product-reviews');
-  if (!reviewSection) return;
+  const stampedWidget = document.querySelector('#stamped-main-widget');
+  if (!stampedWidget) return;
 
-  const title = document.createElement('h2');
-  title.className = 'review__custom-title';
-  title.textContent = 'レビュー';
+  const stampedTitle = document.createElement('h2');
+  stampedTitle.className = 'review__custom-title';
+  stampedTitle.textContent = 'レビュー';
 
-  reviewSection.prepend(title);
+  stampedWidget.insertAdjacentElement('beforebegin', stampedTitle);
 
   const reelUp = document.querySelector('.reelUp_product_slider_static');
-  const stampedWidget = document.querySelector('#stamped-main-widget');
 
-  // ReelUp 있으면 → title 아래로 이동
+  // ReelUp 있으면 title 아래로 이동
   if (reelUp) {
-    title.insertAdjacentElement('afterend', reelUp);
-  }
-
-  // stamped 위치 분기
-  if (stampedWidget) {
-    if (reelUp) {
-      // ✅ ReelUp 아래
-      reelUp.insertAdjacentElement('afterend', stampedWidget);
-    } else {
-      // ✅ ReelUp 없으면 title 아래
-      title.insertAdjacentElement('afterend', stampedWidget);
-    }
+    stampedTitle.insertAdjacentElement('afterend', reelUp);
   }
 });
 
@@ -646,5 +634,79 @@ document.addEventListener('DOMContentLoaded', () => {
     main.appendChild(target);
   }
 });
+
+
+(function() {
+  const tabBar = document.getElementById('custom-tab-bar');
+  const placeholder = document.getElementById('tab-bar-placeholder');
+  const tabs = tabBar.querySelectorAll('.tab-item');
+  let tabBarOriginTop = tabBar.getBoundingClientRect().top + window.pageYOffset;
+
+  function stick() {
+    placeholder.style.height = tabBar.offsetHeight + 'px';
+    placeholder.style.display = 'block';
+    tabBar.classList.add('is-sticky');
+  }
+
+  function unstick() {
+    placeholder.style.display = 'none';
+    tabBar.classList.remove('is-sticky');
+  }
+
+  // 타겟 요소를 안전하게 가져오는 공통 함수
+  function getTargetElement(targetName) {
+    let el = document.querySelector('.' + targetName);
+    // 만약 지정된 target이 'prd-feature__title'인데 해당 요소가 없다면?
+    if (targetName === 'prd-feature__title' && !el) {
+      el = document.querySelector('.product-info-box'); // 여기로 대체
+    }
+    return el;
+  }
+
+  function onScroll() {
+    if (window.pageYOffset >= tabBarOriginTop) {
+      stick();
+    } else {
+      unstick();
+    }
+
+    const scrollY = window.pageYOffset;
+    const tabH = tabBar.offsetHeight;
+    let activeIdx = 0;
+
+    Array.from(tabs).forEach((tab, i) => {
+      const el = getTargetElement(tab.dataset.target);
+      // 여유값 +85 적용 (active 씹힘 방지)
+      if (el && scrollY + tabH + 85 >= el.getBoundingClientRect().top + scrollY) {
+        activeIdx = i;
+      }
+    });
+
+    tabs.forEach((tab, i) => tab.classList.toggle('active', i === activeIdx));
+  }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const el = getTargetElement(tab.dataset.target);
+      if (!el) return;
+
+      const top =
+        el.getBoundingClientRect().top +
+        window.pageYOffset -
+        tabBar.offsetHeight - 80;
+
+      window.scrollTo(0, top);
+    });
+  });
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  window.addEventListener('resize', () => {
+    tabBarOriginTop =
+      placeholder.style.display === 'none'
+        ? tabBar.getBoundingClientRect().top + window.pageYOffset
+        : tabBarOriginTop;
+  });
+})();
 </script>
 

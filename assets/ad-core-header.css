@@ -74,6 +74,8 @@ header .header__icons .allMenuBtn { width: 19px; height: 19px; display: block; p
 
 .allMenu .menu-link .orange { color: #c66333; }
 .allMenu .menu-link .bigcate { position: relative; display: block; }
+.allMenu .menu-link .bigcate[data-name="GW READY"] { position: relative; padding-left: 42px; color: var(--color-point); font-weight: 500; }
+.allMenu .menu-link .bigcate[data-name="GW READY"]::before { content: ""; position: absolute; left: 20px; top: 50%; transform: translateY(-50%); display: block; width: 18px; height: 18px; background: url(/cdn/shop/files/ICON_d3809dd9-5279-402c-bf21-595cb19275f3.png?v=1776063749) no-repeat; background-size: cover; }
 .allMenu .menu-link .bigcate > span { position: relative; }
 .allMenu .menu-link .dot { position: relative; }
 .allMenu .menu-link .dot:after { content: ""; position: absolute; right: -8px; top: -1px; display: block; width: 5px; height: 5px; border-radius: 50%; background-color: #e55427; }
@@ -87,7 +89,13 @@ header .header__icons .allMenuBtn { width: 19px; height: 19px; display: block; p
 .renewalNav > ul.menu { display:flex; font-size:15px; gap: 30px; }
 .renewalNav > ul.menu > li.menu-link { position:relative; padding-bottom: 30px; }
 .renewalNav > ul.menu > li.menu-link > a { display:block; color:#000; font-weight:500; }
-.renewalNav > ul.menu > li.menu-link > ul { position:absolute; background:#fff; display:none; width:auto; top: 48px; left: 50%; transform: translate(-50%, 0px); text-align: center; padding: 20px 24px; flex-direction: column; gap: 20px; }
+.renewalNav > ul.menu > li.menu-link > a[href="/collections/gw-ready"] { position: relative; padding-left: 22px; }
+.renewalNav > ul.menu > li.menu-link > a[href="/collections/gw-ready"] > div { color: var(--color-point); font-weight: 500; }
+.renewalNav > ul.menu > li.menu-link > a[href="/collections/gw-ready"]::before { content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%); display: block; width: 18px; height: 18px; background: url("https://cdn.shopify.com/s/files/1/0626/1057/1510/files/ICON_d3809dd9-5279-402c-bf21-595cb19275f3.png?v=1776063749") no-repeat; background-size: cover; }
+.renewalNav > ul.menu > li.menu-link[data-title="OUTLET"] { display: none;}
+
+
+.renewalNav > ul.menu > li.menu-link > ul { z-index:15; position:absolute; background:#fff; display:none; width:auto; top: 48px; left: 50%; transform: translate(-50%, 0px); text-align: center; padding: 20px 24px; flex-direction: column; gap: 20px; }
 .renewalNav > ul.menu > li:hover.menu-link > a > div { color: #C86733; }
 .renewalNav > ul.menu > li:hover.menu-link > ul { display:flex; }
 .renewalNav > ul.menu > li.menu-link > ul > li {  padding: 0; width:auto; }
@@ -104,29 +112,40 @@ header .header__icons .allMenuBtn { width: 19px; height: 19px; display: block; p
 
 @media screen and (max-width: 1640px) {
   .allMenu .dropdown-child li { font-size: 13px; max-width: 130px; } 
+  .renewalNav > ul.menu { gap: 15px; }
+  .menuStyleBox a > div { font-size: 14px; }
 }
 
 @media screen and (max-width: 1590px) {
   .allMenu .dropdown-child li { font-size: 12px; max-width: 120px; width: 7.4vw; } 
 }
 @media screen and (max-width: 1440px) {
-  .renewalNav > ul.menu { gap: 20PX; }
-  .menuStyleBox a > div { font: var(--font-b4-px); }
   .allMenu .dropdown-child li { font-size: 10px; max-width: 120px; width: 6.4vw; } 
+}
+
+@media screen and (max-width: 1400px) {
+  .menuStyleBox a > div { font-size: 12px; }
 }
   
 @media screen and (max-width: 1320px) {
-  .menu--horizontal .header__menu { justify-content: center; align-items: center; }
+  .menu--horizontal .header__menu { justify-content: center; align-items: center; left: 270px; }
   .allMenu .dropdown-child { left: 330px; }
   .allMenu .dropdown-child li { font-size: 8px; width: 6vw; }
   .allMenu > div > ul > li > .depth-view-all__box { left: 330px; }
+  .renewalNav > ul.menu { gap: 10px; }
+  .menuStyleBox a > div { font-size: 11px; }
 }
   
 @media screen and (max-width: 1280px) {
+  .menuStyleBox a > div { font-size: 10px; }
   .menu--horizontal .header__menu { left: 235px; }
-  .renewalNav > ul.menu { gap: 15px; }
   .renewalNav > ul.menu > li.menu-link > a { font-size:13px; }
 }
+
+@media screen and (max-width: 1240px) {
+
+}
+
 @media screen and (max-width: 1200px) {
   .allMenu .dropdown-child { left: 295px; }
   .allMenu > div > ul > li > .depth-view-all__box { left: 295px; }
@@ -134,12 +153,9 @@ header .header__icons .allMenuBtn { width: 19px; height: 19px; display: block; p
   .allMenu > div > ul > li > .one-depth { width: 130px; }
 }
 @media screen and (max-width: 1180px) {
-  .menuStyleBox a > div { font-size: 11px; }
   .renewalNav > ul.menu > li.menu-link > a { font-size: 11px; }
 }
 @media screen and (max-width: 1080px) {
-  .menuStyleBox a > div { font-size: 10px; }
-  .renewalNav > ul.menu { gap: 10px; }
   .renewalNav > ul.menu > li.menu-link > a { font-size: 10px; }
 }
 
@@ -157,8 +173,13 @@ header .header__icons .allMenuBtn { width: 19px; height: 19px; display: block; p
   .subHeader .scroll > div .menu { display: flex; gap: 16px; white-space: nowrap; overflow: scroll; padding: 0; height: 42px; align-items: center; -ms-overflow-style: none; scrollbar-width: none; padding: 0 16px; }
   .subHeader .scroll > div .menu::after { content: ""; position:absolute; display:flex; align-items: center; height:calc(100% - 1px); right:0; top:0; background:linear-gradient(-90deg, white 28%, transparent); padding:0 20px 0 38px; pointer-events: none; }
   .subHeader .scroll > div .menu li { display:inline-block; }
+  .subHeader .scroll > div .menu li[data-title="OUTLET"] { display: none; }
   .subHeader .scroll > div .menu li .orange { color: #c66333; }
-  .subHeader .scroll > div .menu li a { display:block; font: var(--font-b3-strong-px);}
+  .subHeader .scroll > div .menu li a { display:block; font: var(--font-b2-px);}
+  .subHeader .scroll > div .menu li a[href="/collections/gw-ready"] { position: relative; padding-left: 22px; color: var(--color-point); font-weight: 500; }
+  .subHeader .scroll > div .menu li a[href="/collections/gw-ready"]::before { content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%); display: block; width: 18px; height: 18px; background: url("https://cdn.shopify.com/s/files/1/0626/1057/1510/files/ICON_d3809dd9-5279-402c-bf21-595cb19275f3.png?v=1776063749") no-repeat; background-size: cover;  }
+
+
   .subHeader .scroll > div .menu li a span {position: relative;}
   .subHeader .scroll > div .menu li a .dot { position: relative; display: block; }
   .subHeader .scroll > div .menu li a .dot:after { content:''; position: absolute; right: -5px; top: 8px; display: block; width: 4px; height: 4px; border-radius: 50%; background-color: #E55427; }
@@ -334,9 +355,9 @@ header .header__icons .allMenuBtn { width: 19px; height: 19px; display: block; p
     box-sizing: border-box;
 }
 
-html {
+/* html {
     scroll-behavior: smooth;
-}
+} */
 
 body {
     -webkit-font-smoothing: antialiased;
@@ -420,13 +441,19 @@ h1,h2,h3,h4,h5,h6 { line-height: 1.3em; color:#000; }
 
 /* 어나운스 먼트바 */
 #qab_container { display: none !important; }
-.announcement__container { font: var(--font-b4-px); background: #1e1e20; color: #fff; }
-.announcement__container a { text-decoration: none; font: var(--font-b4-px); }
+.announcement__container { font: var(--font-b2-px); background: #1e1e20; color: #fff; }
+.announcement__container>div{padding:14px 0px;}
+.announcement__container img { width: 16px; }
+.announcement__container a { text-decoration: none; font: var(--font-b2-px); }
 .announcement__container button { display: none; }
+.announcement__container:has([data-brand="line"].anmb-item--active) {
+  background: #4CC764;
+}
 
 @media (max-width: 768px) {
-  .announcement__container { height: 39px; display: flex; justify-content: center; align-items: center; }
-  .announcement__container .ctnr { padding: 0; }
+  .announcement__container { height: 50px; display: flex; justify-content: center; align-items: center;  }
+  .announcement__container a {   }
+  .announcement__container .ctnr { padding: 14px 0px; }
 }
 
 /* pc , mo 보이기 안보이기 */
@@ -529,6 +556,10 @@ summary.menu__link > div p { color: #E55427; font-weight: 500; }
 
 #menuDrawer .main__menu > .menu__item-wrapper .menu__link-lv1 { display: flex; padding: 16px; justify-content: space-between; }
 #menuDrawer .main__menu > .menu__item-wrapper .menu__link-lv1 .arrow-right { width: 14px; height: 14px; transition: transform .3s; }
+#menuDrawer .main__menu > .menu__item-wrapper .menu__link-lv1[data-title="GW"] { position: relative; padding-left: 38px; color: var(--color-point); font-weight: 500; }
+#menuDrawer .main__menu > .menu__item-wrapper .menu__link-lv1[data-title="GW"]::before { content: ""; position: absolute; left: 16px; top: 50%; transform: translateY(-50%); display: block; width: 18px; height: 18px; background: url("https://cdn.shopify.com/s/files/1/0626/1057/1510/files/ICON_d3809dd9-5279-402c-bf21-595cb19275f3.png?v=1776063749") no-repeat; background-size: cover; }
+#menuDrawer .main__menu > .menu__item-wrapper .menu__link-lv1[data-title="GW"] > div { font-weight: 500; }
+
 .menu__link-lv2__box { max-height: 0; overflow: hidden; transition: max-height 0.5s }
 .menu__link-lv1.active .arrow-right { transform: rotate(45deg); }
 
@@ -730,7 +761,7 @@ li.submenu__item:has(a[href*="/collections/ladies"]){
   #channelTalk-btn-wrap {display:flex; flex-direction:column;}
   #channelTalk-toggle-btn {width:56px;height:56px;background-color:transparent;border:none; cursor: pointer; padding:0;}
   @media screen and (min-width: 768px) {
-    #ch-plugin-script {margin-right: 100px !important;}
+    /* #ch-plugin-script {margin-right: 100px !important;} */
   }
    @media screen and (max-width: 768px){
     #channelTalk-toggle-btn {width:48px;height:48px;background-color:transparent;border:none;} 
@@ -880,7 +911,8 @@ span.icon.icon--small.btn-icon.bs-none.color-accent-2.fs-0.mr-8 {width: 25px; he
 .js-cart-notification-panel-container .cart-added-check-wrap button {width: 25px; height: 24px; box-shadow: none;}
 .js-cart-notification-free-shipping.cart-notification-free-shipping {padding: 0;}
 .js-cart-notification-free-shipping.cart-notification-free-shipping .js-free-shipping-message {font-size: 13px; line-height:13px; font-weight: 500;}
-.js-cart-notification-free-shipping.cart-notification-free-shipping .gwp {font-size: 13px; line-height:13px; font-weight: 500; display: block; margin: 12px 0}
+.js-cart-notification-free-shipping.cart-notification-free-shipping .gwp {font-size: 12px; line-height:1.6; font-weight: 400; display: block; margin: 12px 0}
+.js-cart-notification-free-shipping.cart-notification-free-shipping .gwp .notice {font-size: 12px; line-height:1.6; font-weight: 400; display: block; color: var(--color-text-light)}
 .js-cart-notification-free-shipping .cart-freeship-progress span.js-free-shipping-progress-content {font-size: 13px; color: #5B5D63;}
 #cart-notification-login-btn {font-size:13px; line-height: 16.25px; margin-top: 10px;}
 #cart-notification-login-btn a.login_redirect {color: #8E1F29; border-bottom: 1px solid #8E1F29;}
@@ -1053,10 +1085,6 @@ span.icon.icon--small.btn-icon.bs-none.color-accent-2.fs-0.mr-8 {width: 25px; he
 /* 25.11.06 포인트 버튼 숨김 & 위젯 위치 조정 */
 .stamped-launcher-button {
     display: none !important;
-}
-.stamped-rewards-base  { 
-    right: 110px !important;
-    bottom: 133px !important;
 }
 
 @media (max-width: 768px) {

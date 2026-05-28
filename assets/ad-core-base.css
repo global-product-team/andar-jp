@@ -6515,7 +6515,7 @@ a[href="#"].pe-no-link {
   }
 }
 @media (max-width: 768px) {
-  .shopify-section.fixed #cartNotificationPanel { top: 18.24%; bottom:0;}
+  .shopify-section.fixed #cartNotificationPanel { top: unset; bottom:0;}
   .menu-collection .mega-menu-wrapper {
     padding-inline: 0;
   }

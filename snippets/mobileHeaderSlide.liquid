@@ -4,7 +4,7 @@
       <div>
         <ul class="menu ">
           {% for link in linklists.new_menu_20260224.links %}
-            <li class="menu-link"> <a class='menust' href="{{ link.url }}"><span>{{ link.title }}</span></a></li>
+            <li class="menu-link" data-title='{{ link.title }}'> <a class='menust' href="{{ link.url }}"><span>{{ link.title }}</span></a></li>
           {% endfor %}
         </ul>
         <h2>カテゴリ一覧</h2>

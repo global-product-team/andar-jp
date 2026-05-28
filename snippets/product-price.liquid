@@ -55,6 +55,9 @@
       </span>
     {%- endif -%}
     {%- if compare_at_price > price -%}
+      <script>
+        console.log("🎁", {{compare_at_price }}, "/", {{ price }})
+      </script>
       {%- liquid
         assign discount_cost = compare_at_price | minus: price
         assign discount_percent = discount_cost | times: 100 | divided_by: compare_at_price | round

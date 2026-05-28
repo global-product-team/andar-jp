@@ -42,6 +42,8 @@
   {% endunless %}
 
   {% if request.page_type == 'index' %}
+  
+          {% comment %}
     <div class="header__icon header__icon--wishlist pc_hidden">
       <a href="{{ wishlist_url }}" class="btn btn-plain btn-large btn-icon header__link" aria-label="Wishlist" style="padding-bottom: 3px;">
         <img class="wishlist_icon-black" src="https://cdn.shopify.com/s/files/1/0626/1057/1510/files/Vector_6.png?v=1773908672" alt="wishlist" width="24" height="24">
@@ -54,6 +56,8 @@
         <img src="https://cdn.shopify.com/s/files/1/0626/1057/1510/files/Vector_6.png?v=1773908672" alt="wishlist" width="24" height="24">
       </a>
     </div>
+    
+          {% endcomment %}
   {% endif %}
 
   <div class="header__icon header__icon--account">
@@ -144,7 +148,7 @@
           <nav class="header__nav js-header-navigation flex-1 w-100 renewalNav mo_hidden">
               <ul class="menu menuStyleBox">
                 {% for link in section.settings.menu.links %}
-                  <li class="menu-link">
+                  <li class="menu-link" data-title='{{ link.title }}'>
                     <a href="{{ link.url }}">
                       <div>{{ link.title }}</div>
                     </a>
@@ -226,7 +230,7 @@
                     {%- if link.links.size > 0 -%}
                       <sht-menu-header>
                         <div data-level="1">
-                          <div class="menu__link menu__link-lv1" aria-expanded="false" aria-controls="menuHeaderMenuList-{{ forloop.index }}">
+                          <div class="menu__link menu__link-lv1" aria-expanded="false" aria-controls="menuHeaderMenuList-{{ forloop.index }}" data-title={{ link.title }}>
                             <div>{{ link.title }}</div>
                             <img class="arrow-right" src="https://cdn.shopify.com/s/files/1/0626/1057/1510/files/Icons_2.png?v=1773972614" alt="arrow-icon" >
                           </div>
@@ -290,11 +294,15 @@
         <!-- Header Icons Right -->
         <div class="header__icons header__icons--right d-flex end-xs middle-xs {{ section.settings.logo_position | replace: 'top-center', '' | replace: section.settings.logo_position, 'ml-12' }}">
           <p class="promoChat"><span>会員登録時の特典</span></p>
-          <a class="header__icon mo_hidden" href="{% if customer %}/apps/advanced-wishlist{% else %}/account/login{% endif %}">
+
+          {% comment %}
+          <a class="header__icon header__wishlist-pc mo_hidden" href="{% if customer %}/apps/advanced-wishlist{% else %}/account/login{% endif %}">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M12.5 20L11.5124 19.1335C10.0293 17.8202 8.80272 16.6917 7.83283 15.748C6.86293 14.8042 6.09436 13.9642 5.52709 13.228C4.95983 12.492 4.56354 11.8205 4.33821 11.2136C4.11274 10.6068 4 9.99105 4 9.36637C4 8.12705 4.42813 7.08945 5.28439 6.25358C6.14081 5.41786 7.2039 5 8.47368 5C9.25479 5 9.99295 5.17829 10.6882 5.53488C11.3834 5.89147 11.9873 6.40284 12.5 7.069C13.0127 6.40284 13.6166 5.89147 14.3118 5.53488C15.0071 5.17829 15.7452 5 16.5263 5C17.7961 5 18.8592 5.41786 19.7156 6.25358C20.5719 7.08945 21 8.12705 21 9.36637C21 9.99105 20.8873 10.6068 20.6618 11.2136C20.4365 11.8205 20.0402 12.492 19.4729 13.228C18.9056 13.9642 18.1385 14.8042 17.1714 15.748C16.2045 16.6917 14.9766 17.8202 13.4876 19.1335L12.5 20ZM12.5 18.2301C13.9316 16.9729 15.1096 15.8953 16.0342 14.9972C16.9588 14.0994 17.6895 13.3193 18.2263 12.6571C18.7632 11.9948 19.136 11.4068 19.3447 10.8928C19.5535 10.3791 19.6579 9.87025 19.6579 9.36637C19.6579 8.49309 19.3596 7.76537 18.7632 7.18318C18.1667 6.601 17.4211 6.30991 16.5263 6.30991C15.8198 6.30991 15.1668 6.50552 14.5673 6.89675C13.968 7.28812 13.4934 7.83254 13.1435 8.52999H11.8565C11.5008 7.82686 11.0247 7.28106 10.4282 6.8926C9.83175 6.50414 9.18023 6.30991 8.47368 6.30991C7.58461 6.30991 6.84042 6.601 6.24109 7.18318C5.64177 7.76537 5.34211 8.49309 5.34211 9.36637C5.34211 9.87025 5.44649 10.3791 5.65526 10.8928C5.86404 11.4068 6.23684 11.9948 6.77368 12.6571C7.31053 13.3193 8.04123 14.098 8.96579 14.9931C9.89035 15.8882 11.0684 16.9672 12.5 18.2301Z" fill="#0F0F10"/>
             </svg>
           </a>  
+          {% endcomment %}
+
           {{ header_search }}
           {{ user_account }}
           <div class="header__icon header__icon--cart">
@@ -639,7 +647,7 @@
   <div>
     <ul class="menu data">
       {% for link in section.settings.menu.links %}
-        <li class="menu-link category {% if forloop.first %}active{% endif %}">
+        <li class="menu-link category {% if forloop.first %}active{% endif %}" data-title='{{ link.title }}'>
           <a class="one-depth bigcate" href="{{ link.url }}" data-name="{{ link.title | strip_html | escape }}">{{ link.title }}</a>
           <div class="depth-view-all__box">
             <a href="{{ link.url }}" class="depth-view-all">{{ link.title }} 全てを見る</a>
